@@ -1,0 +1,310 @@
+{
+ "setup": {
+  "donor": "qwen3b",
+  "depth": 0.4,
+  "rank": 32,
+  "lam_c": [
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "n_facts": 6555
+ },
+ "pairs": {
+  "qwen3b->qwen0.5b": {
+   "lr": 10,
+   "donor_layer": 14,
+   "n_edit_rows": 402,
+   "lam_c": 1.0,
+   "val": {
+    "0.001": {
+     "miss_val": {
+      "all": 0.0306,
+      "dark": 0.027,
+      "absent": 0.0417,
+      "n": 98
+     },
+     "known_val": {
+      "kept": 0.7468,
+      "n": 79
+     },
+     "score": -17.003999999999998
+    },
+    "0.01": {
+     "miss_val": {
+      "all": 0.051,
+      "dark": 0.0541,
+      "absent": 0.0417,
+      "n": 98
+     },
+     "known_val": {
+      "kept": 0.8481,
+      "n": 79
+     },
+     "score": -7.002100000000004
+    },
+    "0.1": {
+     "miss_val": {
+      "all": 0.0714,
+      "dark": 0.0811,
+      "absent": 0.0417,
+      "n": 98
+     },
+     "known_val": {
+      "kept": 0.8987,
+      "n": 79
+     },
+     "score": -1.0054999999999952
+    },
+    "1.0": {
+     "miss_val": {
+      "all": 0.051,
+      "dark": 0.0676,
+      "absent": 0.0,
+      "n": 98
+     },
+     "known_val": {
+      "kept": 0.962,
+      "n": 79
+     },
+     "score": 1.9959999999999969
+    }
+   },
+   "fold_dense": {
+    "miss_train": {
+     "all": 0.0572,
+     "dark": 0.0649,
+     "absent": 0.0319,
+     "n": 402
+    },
+    "miss_test": {
+     "all": 0.0275,
+     "dark": 0.0317,
+     "absent": 0.0179,
+     "n": 182
+    },
+    "known_test": {
+     "kept": 0.9474,
+     "n": 133
+    }
+   },
+   "fold_rank32": {
+    "miss_train": {
+     "all": 0.0373,
+     "dark": 0.0455,
+     "absent": 0.0106,
+     "n": 402
+    },
+    "miss_test": {
+     "all": 0.033,
+     "dark": 0.0397,
+     "absent": 0.0179,
+     "n": 182
+    },
+    "known_test": {
+     "kept": 0.9699,
+     "n": 133
+    }
+   },
+   "fold_shuffled_targets": {
+    "miss_train": {
+     "all": 0.0124,
+     "dark": 0.0162,
+     "absent": 0.0,
+     "n": 402
+    },
+    "miss_test": {
+     "all": 0.0165,
+     "dark": 0.0159,
+     "absent": 0.0179,
+     "n": 182
+    },
+    "known_test": {
+     "kept": 0.985,
+     "n": 133
+    }
+   },
+   "no_edit": {
+    "miss_train": {
+     "all": 0.0,
+     "dark": 0.0,
+     "absent": 0.0,
+     "n": 402
+    },
+    "miss_test": {
+     "all": 0.0,
+     "dark": 0.0,
+     "absent": 0.0,
+     "n": 182
+    },
+    "known_test": {
+     "kept": 1.0,
+     "n": 133
+    }
+   },
+   "dW_fro_over_W_fro": 0.2473,
+   "runtime_unlock_with_donor": {
+    "miss_train": {
+     "all": 0.1095,
+     "dark": 0.1136,
+     "absent": 0.0957,
+     "n": 402
+    },
+    "miss_test": {
+     "all": 0.0714,
+     "dark": 0.0714,
+     "absent": 0.0714,
+     "n": 182
+    }
+   }
+  },
+  "qwen3b->qwen1.5b": {
+   "lr": 11,
+   "donor_layer": 14,
+   "n_edit_rows": 240,
+   "lam_c": 1.0,
+   "val": {
+    "0.001": {
+     "miss_val": {
+      "all": 0.1034,
+      "dark": 0.1304,
+      "absent": 0.0,
+      "n": 58
+     },
+     "known_val": {
+      "kept": 0.9362,
+      "n": 141
+     },
+     "score": -2.9985999999999953
+    },
+    "0.01": {
+     "miss_val": {
+      "all": 0.1207,
+      "dark": 0.1522,
+      "absent": 0.0,
+      "n": 58
+     },
+     "known_val": {
+      "kept": 0.9574,
+      "n": 141
+     },
+     "score": 0.9940000000000042
+    },
+    "0.1": {
+     "miss_val": {
+      "all": 0.1207,
+      "dark": 0.1522,
+      "absent": 0.0,
+      "n": 58
+     },
+     "known_val": {
+      "kept": 0.9433,
+      "n": 141
+     },
+     "score": -0.994099999999996
+    },
+    "1.0": {
+     "miss_val": {
+      "all": 0.0862,
+      "dark": 0.1087,
+      "absent": 0.0,
+      "n": 58
+     },
+     "known_val": {
+      "kept": 0.9787,
+      "n": 141
+     },
+     "score": 1.996300000000002
+    }
+   },
+   "fold_dense": {
+    "miss_train": {
+     "all": 0.0875,
+     "dark": 0.0943,
+     "absent": 0.0357,
+     "n": 240
+    },
+    "miss_test": {
+     "all": 0.0714,
+     "dark": 0.0864,
+     "absent": 0.0,
+     "n": 98
+    },
+    "known_test": {
+     "kept": 0.9802,
+     "n": 253
+    }
+   },
+   "fold_rank32": {
+    "miss_train": {
+     "all": 0.0667,
+     "dark": 0.0755,
+     "absent": 0.0,
+     "n": 240
+    },
+    "miss_test": {
+     "all": 0.051,
+     "dark": 0.0617,
+     "absent": 0.0,
+     "n": 98
+    },
+    "known_test": {
+     "kept": 0.9842,
+     "n": 253
+    }
+   },
+   "fold_shuffled_targets": {
+    "miss_train": {
+     "all": 0.05,
+     "dark": 0.0566,
+     "absent": 0.0,
+     "n": 240
+    },
+    "miss_test": {
+     "all": 0.0816,
+     "dark": 0.0988,
+     "absent": 0.0,
+     "n": 98
+    },
+    "known_test": {
+     "kept": 0.9842,
+     "n": 253
+    }
+   },
+   "no_edit": {
+    "miss_train": {
+     "all": 0.0,
+     "dark": 0.0,
+     "absent": 0.0,
+     "n": 240
+    },
+    "miss_test": {
+     "all": 0.0,
+     "dark": 0.0,
+     "absent": 0.0,
+     "n": 98
+    },
+    "known_test": {
+     "kept": 1.0,
+     "n": 253
+    }
+   },
+   "dW_fro_over_W_fro": 0.1525,
+   "runtime_unlock_with_donor": {
+    "miss_train": {
+     "all": 0.1833,
+     "dark": 0.1934,
+     "absent": 0.1071,
+     "n": 240
+    },
+    "miss_test": {
+     "all": 0.1837,
+     "dark": 0.1975,
+     "absent": 0.1176,
+     "n": 98
+    }
+   }
+  }
+ }
+}

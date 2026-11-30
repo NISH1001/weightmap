@@ -1,0 +1,2002 @@
+[
+ {
+  "id": 0,
+  "out": "1984",
+  "ok": true
+ },
+ {
+  "id": 1,
+  "out": "2017-03-18",
+  "ok": false
+ },
+ {
+  "id": 2,
+  "out": "1981",
+  "ok": false
+ },
+ {
+  "id": 3,
+  "out": "Ghee",
+  "ok": false
+ },
+ {
+  "id": 4,
+  "out": "Tina Majorino",
+  "ok": false
+ },
+ {
+  "id": 5,
+  "out": "5",
+  "ok": false
+ },
+ {
+  "id": 6,
+  "out": "Experimental and observational.",
+  "ok": false
+ },
+ {
+  "id": 7,
+  "out": "Cylinder.",
+  "ok": false
+ },
+ {
+  "id": 8,
+  "out": "1948",
+  "ok": false
+ },
+ {
+  "id": 9,
+  "out": "Aria Montgomery",
+  "ok": false
+ },
+ {
+  "id": 10,
+  "out": "691 CE",
+  "ok": true
+ },
+ {
+  "id": 11,
+  "out": "Great Britain",
+  "ok": true
+ },
+ {
+  "id": 12,
+  "out": "William Herschel",
+  "ok": false
+ },
+ {
+  "id": 13,
+  "out": "1819",
+  "ok": false
+ },
+ {
+  "id": 14,
+  "out": "AFC",
+  "ok": false
+ },
+ {
+  "id": 15,
+  "out": "Corey, Corey, Core, Correy",
+  "ok": true
+ },
+ {
+  "id": 16,
+  "out": "4",
+  "ok": false
+ },
+ {
+  "id": 17,
+  "out": "20 years",
+  "ok": false
+ },
+ {
+  "id": 18,
+  "out": "Lewis Hamilton",
+  "ok": false
+ },
+ {
+  "id": 19,
+  "out": "Gastrocnemius",
+  "ok": true
+ },
+ {
+  "id": 20,
+  "out": "Tampa, Florida",
+  "ok": false
+ },
+ {
+  "id": 21,
+  "out": "Spain",
+  "ok": true
+ },
+ {
+  "id": 22,
+  "out": "7",
+  "ok": false
+ },
+ {
+  "id": 23,
+  "out": "No limit specified.",
+  "ok": false
+ },
+ {
+  "id": 24,
+  "out": "Juan Mar\u00eda de Salinas",
+  "ok": false
+ },
+ {
+  "id": 25,
+  "out": "International Border",
+  "ok": true
+ },
+ {
+  "id": 26,
+  "out": "Scotland",
+  "ok": false
+ },
+ {
+  "id": 27,
+  "out": "May 26, 2021",
+  "ok": false
+ },
+ {
+  "id": 28,
+  "out": "Sujatha",
+  "ok": false
+ },
+ {
+  "id": 29,
+  "out": "Sigmund Freud",
+  "ok": true
+ },
+ {
+  "id": 30,
+  "out": "Substitute good",
+  "ok": true
+ },
+ {
+  "id": 31,
+  "out": "bottom",
+  "ok": false
+ },
+ {
+  "id": 32,
+  "out": "Maitri",
+  "ok": false
+ },
+ {
+  "id": 33,
+  "out": "Enamel",
+  "ok": false
+ },
+ {
+  "id": 34,
+  "out": "October 1, 2023",
+  "ok": false
+ },
+ {
+  "id": 35,
+  "out": "2021",
+  "ok": false
+ },
+ {
+  "id": 36,
+  "out": "22",
+  "ok": false
+ },
+ {
+  "id": 37,
+  "out": "Dan Castellaneta",
+  "ok": false
+ },
+ {
+  "id": 38,
+  "out": "James Blunt",
+  "ok": false
+ },
+ {
+  "id": 39,
+  "out": "Not available for release",
+  "ok": false
+ },
+ {
+  "id": 40,
+  "out": "100 ml",
+  "ok": false
+ },
+ {
+  "id": 41,
+  "out": "Red Rum",
+  "ok": false
+ },
+ {
+  "id": 42,
+  "out": "2013",
+  "ok": true
+ },
+ {
+  "id": 43,
+  "out": "Barack Obama",
+  "ok": false
+ },
+ {
+  "id": 44,
+  "out": "Tom Savini",
+  "ok": false
+ },
+ {
+  "id": 45,
+  "out": "2018",
+  "ok": false
+ },
+ {
+  "id": 46,
+  "out": "June 1998",
+  "ok": true
+ },
+ {
+  "id": 47,
+  "out": "Varahagiri Venkata Giri",
+  "ok": false
+ },
+ {
+  "id": 48,
+  "out": "Orchestral",
+  "ok": false
+ },
+ {
+  "id": 49,
+  "out": "Guides provide structure, sheets enforce consistency.",
+  "ok": false
+ },
+ {
+  "id": 50,
+  "out": "Mission: Impossible Fallout",
+  "ok": false
+ },
+ {
+  "id": 51,
+  "out": "2009",
+  "ok": false
+ },
+ {
+  "id": 52,
+  "out": "Shenzi",
+  "ok": true
+ },
+ {
+  "id": 53,
+  "out": "Bob Dylan",
+  "ok": false
+ },
+ {
+  "id": 54,
+  "out": "Mexico",
+  "ok": false
+ },
+ {
+  "id": 55,
+  "out": "Migos",
+  "ok": false
+ },
+ {
+  "id": 56,
+  "out": "New York University",
+  "ok": false
+ },
+ {
+  "id": 57,
+  "out": "Immortal snail",
+  "ok": false
+ },
+ {
+  "id": 58,
+  "out": "2024",
+  "ok": false
+ },
+ {
+  "id": 59,
+  "out": "Michael Bates",
+  "ok": false
+ },
+ {
+  "id": 60,
+  "out": "Dave Grohl",
+  "ok": false
+ },
+ {
+  "id": 61,
+  "out": "Wyoming",
+  "ok": false
+ },
+ {
+  "id": 62,
+  "out": "Jab We Met 2",
+  "ok": false
+ },
+ {
+  "id": 63,
+  "out": "Pattie Boyd",
+  "ok": false
+ },
+ {
+  "id": 64,
+  "out": "Arm.",
+  "ok": false
+ },
+ {
+  "id": 65,
+  "out": "South Carolina",
+  "ok": true
+ },
+ {
+  "id": 66,
+  "out": "2017",
+  "ok": false
+ },
+ {
+  "id": 67,
+  "out": "England",
+  "ok": true
+ },
+ {
+  "id": 68,
+  "out": "Goose Creek, Texas",
+  "ok": false
+ },
+ {
+  "id": 69,
+  "out": "Kristen Bell",
+  "ok": false
+ },
+ {
+  "id": 70,
+  "out": "250",
+  "ok": false
+ },
+ {
+  "id": 71,
+  "out": "To condense steam.",
+  "ok": true
+ },
+ {
+  "id": 72,
+  "out": "Ellie Brooker",
+  "ok": false
+ },
+ {
+  "id": 73,
+  "out": "Nobody",
+  "ok": false
+ },
+ {
+  "id": 74,
+  "out": "Kingdom of Saudi Arabia",
+  "ok": false
+ },
+ {
+  "id": 75,
+  "out": "William Bradford",
+  "ok": false
+ },
+ {
+  "id": 76,
+  "out": "Pepsin",
+  "ok": true
+ },
+ {
+  "id": 77,
+  "out": "163",
+  "ok": false
+ },
+ {
+  "id": 78,
+  "out": "Sociology",
+  "ok": false
+ },
+ {
+  "id": 79,
+  "out": "downmixing",
+  "ok": false
+ },
+ {
+  "id": 80,
+  "out": "June 19, 2003",
+  "ok": false
+ },
+ {
+  "id": 81,
+  "out": "Distance",
+  "ok": false
+ },
+ {
+  "id": 82,
+  "out": "South America",
+  "ok": false
+ },
+ {
+  "id": 83,
+  "out": "Northern California.",
+  "ok": false
+ },
+ {
+  "id": 84,
+  "out": "Bobby Vinton",
+  "ok": false
+ },
+ {
+  "id": 85,
+  "out": "Bruce Johnson",
+  "ok": false
+ },
+ {
+  "id": 86,
+  "out": "Merengue",
+  "ok": true
+ },
+ {
+  "id": 87,
+  "out": "Glenys Johns",
+  "ok": false
+ },
+ {
+  "id": 88,
+  "out": "corporate supermarket chain",
+  "ok": false
+ },
+ {
+  "id": 89,
+  "out": "John Stockton",
+  "ok": false
+ },
+ {
+  "id": 90,
+  "out": "NFL Network",
+  "ok": false
+ },
+ {
+  "id": 91,
+  "out": "Drew Barrymore",
+  "ok": false
+ },
+ {
+  "id": 92,
+  "out": "Nagano, Japan",
+  "ok": false
+ },
+ {
+  "id": 93,
+  "out": "Rajasthan",
+  "ok": false
+ },
+ {
+  "id": 94,
+  "out": "1997",
+  "ok": false
+ },
+ {
+  "id": 95,
+  "out": "Amelia Bell",
+  "ok": false
+ },
+ {
+  "id": 96,
+  "out": "Forbidding work, fasting, certain sexual activities, and confession.",
+  "ok": false
+ },
+ {
+  "id": 97,
+  "out": "To maintain party discipline.",
+  "ok": false
+ },
+ {
+  "id": 98,
+  "out": "Central Valley and Northern California sources.",
+  "ok": false
+ },
+ {
+  "id": 99,
+  "out": "London",
+  "ok": true
+ },
+ {
+  "id": 100,
+  "out": "2015",
+  "ok": false
+ },
+ {
+  "id": 101,
+  "out": "Mae Whitman",
+  "ok": false
+ },
+ {
+  "id": 102,
+  "out": "In the brainstem.",
+  "ok": false
+ },
+ {
+  "id": 103,
+  "out": "Major Barritt",
+  "ok": false
+ },
+ {
+  "id": 104,
+  "out": "The Beatles",
+  "ok": true
+ },
+ {
+  "id": 105,
+  "out": "It starts in Minnesota and ends in Texas.",
+  "ok": false
+ },
+ {
+  "id": 106,
+  "out": "Anthony Hopkins",
+  "ok": true
+ },
+ {
+  "id": 107,
+  "out": "Pitbull",
+  "ok": false
+ },
+ {
+  "id": 108,
+  "out": "2008",
+  "ok": false
+ },
+ {
+  "id": 109,
+  "out": "Roanoke",
+  "ok": true
+ },
+ {
+  "id": 110,
+  "out": "Mike Myers",
+  "ok": false
+ },
+ {
+  "id": 111,
+  "out": "Behind the retina.",
+  "ok": false
+ },
+ {
+  "id": 112,
+  "out": "Judd Nelson",
+  "ok": false
+ },
+ {
+  "id": 113,
+  "out": "Vincenzo Peruggia",
+  "ok": true
+ },
+ {
+  "id": 114,
+  "out": "Chava Aquino",
+  "ok": false
+ },
+ {
+  "id": 115,
+  "out": "Queen Elizabeth II",
+  "ok": false
+ },
+ {
+  "id": 116,
+  "out": "Fayetteville, Arkansas",
+  "ok": false
+ },
+ {
+  "id": 117,
+  "out": "Sclera",
+  "ok": false
+ },
+ {
+  "id": 118,
+  "out": "2019",
+  "ok": false
+ },
+ {
+  "id": 119,
+  "out": "Resources, carbon storage, wildlife habitat, tourism, medicine.",
+  "ok": false
+ },
+ {
+  "id": 120,
+  "out": "2014",
+  "ok": false
+ },
+ {
+  "id": 121,
+  "out": "Not available in advance",
+  "ok": false
+ },
+ {
+  "id": 122,
+  "out": "Tony Sheridan",
+  "ok": false
+ },
+ {
+  "id": 123,
+  "out": "2004",
+  "ok": false
+ },
+ {
+  "id": 124,
+  "out": "2011",
+  "ok": false
+ },
+ {
+  "id": 125,
+  "out": "6 and 3 respectively.",
+  "ok": false
+ },
+ {
+  "id": 126,
+  "out": "Mexico",
+  "ok": false
+ },
+ {
+  "id": 127,
+  "out": "Not available in advance.",
+  "ok": false
+ },
+ {
+  "id": 128,
+  "out": "2020",
+  "ok": false
+ },
+ {
+  "id": 129,
+  "out": "Baloo",
+  "ok": false
+ },
+ {
+  "id": 130,
+  "out": "Elizabeth Montgomery",
+  "ok": false
+ },
+ {
+  "id": 131,
+  "out": "1881-1885",
+  "ok": false
+ },
+ {
+  "id": 132,
+  "out": "2015",
+  "ok": false
+ },
+ {
+  "id": 133,
+  "out": "Hudson River",
+  "ok": false
+ },
+ {
+  "id": 134,
+  "out": "Antarctica",
+  "ok": false
+ },
+ {
+  "id": 135,
+  "out": "2018",
+  "ok": false
+ },
+ {
+  "id": 136,
+  "out": "Toby Stephens",
+  "ok": false
+ },
+ {
+  "id": 137,
+  "out": "Kelly Jones",
+  "ok": false
+ },
+ {
+  "id": 138,
+  "out": "October 16, 2017",
+  "ok": false
+ },
+ {
+  "id": 139,
+  "out": "2009",
+  "ok": false
+ },
+ {
+  "id": 140,
+  "out": "Chris Medlin",
+  "ok": false
+ },
+ {
+  "id": 141,
+  "out": "Barbra Streisand",
+  "ok": false
+ },
+ {
+  "id": 142,
+  "out": "1983",
+  "ok": false
+ },
+ {
+  "id": 143,
+  "out": "The Dome of the Rock",
+  "ok": true
+ },
+ {
+  "id": 144,
+  "out": "October 26, 2019",
+  "ok": false
+ },
+ {
+  "id": 145,
+  "out": "Ship's Service",
+  "ok": false
+ },
+ {
+  "id": 146,
+  "out": "New York City",
+  "ok": false
+ },
+ {
+  "id": 147,
+  "out": "Washington State",
+  "ok": true
+ },
+ {
+  "id": 148,
+  "out": "29",
+  "ok": false
+ },
+ {
+  "id": 149,
+  "out": "Bee Gees",
+  "ok": false
+ },
+ {
+  "id": 150,
+  "out": "Neil Diamond",
+  "ok": false
+ },
+ {
+  "id": 151,
+  "out": "Governor of West Virginia",
+  "ok": true
+ },
+ {
+  "id": 152,
+  "out": "2014",
+  "ok": false
+ },
+ {
+  "id": 153,
+  "out": "Marathi",
+  "ok": false
+ },
+ {
+  "id": 154,
+  "out": "February 9, 2018",
+  "ok": false
+ },
+ {
+  "id": 155,
+  "out": "The Guptas",
+  "ok": false
+ },
+ {
+  "id": 156,
+  "out": "Motown group The Temptations",
+  "ok": false
+ },
+ {
+  "id": 157,
+  "out": "Chris Brown",
+  "ok": false
+ },
+ {
+  "id": 158,
+  "out": "1594",
+  "ok": false
+ },
+ {
+  "id": 159,
+  "out": "John Smith",
+  "ok": true
+ },
+ {
+  "id": 160,
+  "out": "birth of Jesus Christ",
+  "ok": false
+ },
+ {
+  "id": 161,
+  "out": "165,000",
+  "ok": false
+ },
+ {
+  "id": 162,
+  "out": "Sucheta Kriplani",
+  "ok": false
+ },
+ {
+  "id": 163,
+  "out": "cheerleaders",
+  "ok": false
+ },
+ {
+  "id": 164,
+  "out": "2003",
+  "ok": false
+ },
+ {
+  "id": 165,
+  "out": "2023",
+  "ok": false
+ },
+ {
+  "id": 166,
+  "out": "Nashville, Tennessee.",
+  "ok": true
+ },
+ {
+  "id": 167,
+  "out": "6",
+  "ok": false
+ },
+ {
+  "id": 168,
+  "out": "2011",
+  "ok": false
+ },
+ {
+  "id": 169,
+  "out": "Hudson River and Croton Aqueducts.",
+  "ok": false
+ },
+ {
+  "id": 170,
+  "out": "27",
+  "ok": false
+ },
+ {
+  "id": 171,
+  "out": "Iggy Pop",
+  "ok": false
+ },
+ {
+  "id": 172,
+  "out": "419",
+  "ok": false
+ },
+ {
+  "id": 173,
+  "out": "Delhi, Shanghai, Mumbai",
+  "ok": true
+ },
+ {
+  "id": 174,
+  "out": "Gordon Ramsey",
+  "ok": false
+ },
+ {
+  "id": 175,
+  "out": "10th globally",
+  "ok": false
+ },
+ {
+  "id": 176,
+  "out": "June 24, 2007",
+  "ok": false
+ },
+ {
+  "id": 177,
+  "out": "1858",
+  "ok": false
+ },
+ {
+  "id": 178,
+  "out": "Ratio of hydrogen ion concentration to its conjugate base.",
+  "ok": false
+ },
+ {
+  "id": 179,
+  "out": "Gregory Greene",
+  "ok": false
+ },
+ {
+  "id": 180,
+  "out": "Hindi, English, and Bengali.",
+  "ok": true
+ },
+ {
+  "id": 181,
+  "out": "Meredith Vane",
+  "ok": false
+ },
+ {
+  "id": 182,
+  "out": "The Very Last Episode aired on May 18, 2007.",
+  "ok": false
+ },
+ {
+  "id": 183,
+  "out": "4",
+  "ok": false
+ },
+ {
+  "id": 184,
+  "out": "Puerto Rico",
+  "ok": false
+ },
+ {
+  "id": 185,
+  "out": "1955",
+  "ok": false
+ },
+ {
+  "id": 186,
+  "out": "Coal",
+  "ok": false
+ },
+ {
+  "id": 187,
+  "out": "California",
+  "ok": false
+ },
+ {
+  "id": 188,
+  "out": "Brigham Young University",
+  "ok": false
+ },
+ {
+  "id": 189,
+  "out": "Reopens the last closed tab.",
+  "ok": false
+ },
+ {
+  "id": 190,
+  "out": "Idina Menzel",
+  "ok": false
+ },
+ {
+  "id": 191,
+  "out": "T-Mobile Park",
+  "ok": false
+ },
+ {
+  "id": 192,
+  "out": "1891",
+  "ok": false
+ },
+ {
+  "id": 193,
+  "out": "1604",
+  "ok": false
+ },
+ {
+  "id": 194,
+  "out": "200 million USD",
+  "ok": false
+ },
+ {
+  "id": 195,
+  "out": "2015",
+  "ok": false
+ },
+ {
+  "id": 196,
+  "out": "Off the northeast coast of Australia",
+  "ok": false
+ },
+ {
+  "id": 197,
+  "out": "Ferrari 488 GTB",
+  "ok": false
+ },
+ {
+  "id": 198,
+  "out": "The Blue Man Group",
+  "ok": false
+ },
+ {
+  "id": 199,
+  "out": "Injury during a battle.",
+  "ok": false
+ },
+ {
+  "id": 200,
+  "out": "Jeremy Irons",
+  "ok": false
+ },
+ {
+  "id": 201,
+  "out": "Shoulder.",
+  "ok": false
+ },
+ {
+  "id": 202,
+  "out": "God",
+  "ok": false
+ },
+ {
+  "id": 203,
+  "out": "North Carolina",
+  "ok": false
+ },
+ {
+  "id": 204,
+  "out": "Constitution-based governance.",
+  "ok": false
+ },
+ {
+  "id": 205,
+  "out": "1978",
+  "ok": false
+ },
+ {
+  "id": 206,
+  "out": "Indian folklore",
+  "ok": false
+ },
+ {
+  "id": 207,
+  "out": "Source: source of River Thames in Oxfordshire, England; ends in the North Sea.",
+  "ok": false
+ },
+ {
+  "id": 208,
+  "out": "1765",
+  "ok": false
+ },
+ {
+  "id": 209,
+  "out": "British idiomatic expression.",
+  "ok": false
+ },
+ {
+  "id": 210,
+  "out": "Prince Henry the Navigator",
+  "ok": true
+ },
+ {
+  "id": 211,
+  "out": "Giorgio Vasari",
+  "ok": true
+ },
+ {
+  "id": 212,
+  "out": "NFL teams",
+  "ok": false
+ },
+ {
+  "id": 213,
+  "out": "Earth",
+  "ok": false
+ },
+ {
+  "id": 214,
+  "out": "Beyonc\u00e9",
+  "ok": false
+ },
+ {
+  "id": 215,
+  "out": "Arizona",
+  "ok": false
+ },
+ {
+  "id": 216,
+  "out": "91",
+  "ok": false
+ },
+ {
+  "id": 217,
+  "out": "Ernie Col\u00f3n",
+  "ok": false
+ },
+ {
+  "id": 218,
+  "out": "Nebraska",
+  "ok": false
+ },
+ {
+  "id": 219,
+  "out": "2006",
+  "ok": false
+ },
+ {
+  "id": 220,
+  "out": "$100",
+  "ok": true
+ },
+ {
+  "id": 221,
+  "out": "King Abdullah University of Science and Technology",
+  "ok": false
+ },
+ {
+  "id": 222,
+  "out": "Derek Eberhard Thomas",
+  "ok": false
+ },
+ {
+  "id": 223,
+  "out": "Strategic location and trade hub.",
+  "ok": false
+ },
+ {
+  "id": 224,
+  "out": "Melissa Joan Hart",
+  "ok": false
+ },
+ {
+  "id": 225,
+  "out": "Germany",
+  "ok": true
+ },
+ {
+  "id": 226,
+  "out": "The Louvre Museum, Paris.",
+  "ok": false
+ },
+ {
+  "id": 227,
+  "out": "The Rolling Stones",
+  "ok": false
+ },
+ {
+  "id": 228,
+  "out": "Scotland",
+  "ok": false
+ },
+ {
+  "id": 229,
+  "out": "Josh Gad",
+  "ok": false
+ },
+ {
+  "id": 230,
+  "out": "7",
+  "ok": false
+ },
+ {
+  "id": 231,
+  "out": "2018 finale",
+  "ok": false
+ },
+ {
+  "id": 232,
+  "out": "John Travolta, Jamie Redknapp, Christopher Eccleston",
+  "ok": false
+ },
+ {
+  "id": 233,
+  "out": "Alan Menken",
+  "ok": false
+ },
+ {
+  "id": 234,
+  "out": "Matthew Broderick",
+  "ok": true
+ },
+ {
+  "id": 235,
+  "out": "Louis Cosby",
+  "ok": false
+ },
+ {
+  "id": 236,
+  "out": "Diet, exercise, genetics, pollution.",
+  "ok": false
+ },
+ {
+  "id": 237,
+  "out": "Louis Pasteur",
+  "ok": false
+ },
+ {
+  "id": 238,
+  "out": "white disc",
+  "ok": false
+ },
+ {
+  "id": 239,
+  "out": "Michele Kwan, Todd Murray, and Alisa Camplin.",
+  "ok": false
+ },
+ {
+  "id": 240,
+  "out": "Aria Montgomery",
+  "ok": false
+ },
+ {
+  "id": 241,
+  "out": "12:01 PM",
+  "ok": false
+ },
+ {
+  "id": 242,
+  "out": "Ferrari 458 Italia, Ford Mustang GT350R",
+  "ok": false
+ },
+ {
+  "id": 243,
+  "out": "Naveen Patnaik",
+  "ok": false
+ },
+ {
+  "id": 244,
+  "out": "Richard Anthony Jr.",
+  "ok": false
+ },
+ {
+  "id": 245,
+  "out": "India",
+  "ok": false
+ },
+ {
+  "id": 246,
+  "out": "Not invented; they exist.",
+  "ok": false
+ },
+ {
+  "id": 247,
+  "out": "\"The Last Outpost\"",
+  "ok": false
+ },
+ {
+  "id": 248,
+  "out": "2019",
+  "ok": false
+ },
+ {
+  "id": 249,
+  "out": "18th",
+  "ok": false
+ },
+ {
+  "id": 250,
+  "out": "Bengals",
+  "ok": false
+ },
+ {
+  "id": 251,
+  "out": "Geoffrey Chaucer",
+  "ok": false
+ },
+ {
+  "id": 252,
+  "out": "Imperialism and territorial disputes",
+  "ok": false
+ },
+ {
+  "id": 253,
+  "out": "1941",
+  "ok": false
+ },
+ {
+  "id": 254,
+  "out": "acid rain",
+  "ok": true
+ },
+ {
+  "id": 255,
+  "out": "Jill Schoelen",
+  "ok": false
+ },
+ {
+  "id": 256,
+  "out": "18",
+  "ok": true
+ },
+ {
+  "id": 257,
+  "out": "United States",
+  "ok": false
+ },
+ {
+  "id": 258,
+  "out": "Dwight Yoakam",
+  "ok": false
+ },
+ {
+  "id": 259,
+  "out": "Melody Quinn",
+  "ok": false
+ },
+ {
+  "id": 260,
+  "out": "carbon-carbon double bonds",
+  "ok": true
+ },
+ {
+  "id": 261,
+  "out": "Florida",
+  "ok": false
+ },
+ {
+  "id": 262,
+  "out": "Miami Heat",
+  "ok": true
+ },
+ {
+  "id": 263,
+  "out": "Rudolf J. Steiner",
+  "ok": false
+ },
+ {
+  "id": 264,
+  "out": "Heart.",
+  "ok": true
+ },
+ {
+  "id": 265,
+  "out": "Orbital.",
+  "ok": true
+ },
+ {
+  "id": 266,
+  "out": "Command",
+  "ok": false
+ },
+ {
+  "id": 267,
+  "out": "London",
+  "ok": true
+ },
+ {
+  "id": 268,
+  "out": "Inorganic compounds.",
+  "ok": false
+ },
+ {
+  "id": 269,
+  "out": "2009",
+  "ok": false
+ },
+ {
+  "id": 270,
+  "out": "Indian Rebellion of 1857 failed.",
+  "ok": false
+ },
+ {
+  "id": 271,
+  "out": "Lynda Carter",
+  "ok": true
+ },
+ {
+  "id": 272,
+  "out": "October 16, 2020",
+  "ok": false
+ },
+ {
+  "id": 273,
+  "out": "Ronald Reagan",
+  "ok": false
+ },
+ {
+  "id": 274,
+  "out": "Calvin Smith",
+  "ok": false
+ },
+ {
+  "id": 275,
+  "out": "Les McCann and Bobby Womack",
+  "ok": false
+ },
+ {
+  "id": 276,
+  "out": "OLED",
+  "ok": false
+ },
+ {
+  "id": 277,
+  "out": "178",
+  "ok": false
+ },
+ {
+  "id": 278,
+  "out": "1956",
+  "ok": true
+ },
+ {
+  "id": 279,
+  "out": "Johnny Cash",
+  "ok": false
+ },
+ {
+  "id": 280,
+  "out": "Holy Face",
+  "ok": false
+ },
+ {
+  "id": 281,
+  "out": "Andrew Jackson",
+  "ok": true
+ },
+ {
+  "id": 282,
+  "out": "Bichon Fris\u00e9",
+  "ok": false
+ },
+ {
+  "id": 283,
+  "out": "Stanley Matthews",
+  "ok": false
+ },
+ {
+  "id": 284,
+  "out": "1775",
+  "ok": true
+ },
+ {
+  "id": 285,
+  "out": "Skeletal muscle and liver.",
+  "ok": true
+ },
+ {
+  "id": 286,
+  "out": "Sean Connery",
+  "ok": false
+ },
+ {
+  "id": 287,
+  "out": "Krishnamurthy Subramanian",
+  "ok": false
+ },
+ {
+  "id": 288,
+  "out": "O",
+  "ok": false
+ },
+ {
+  "id": 289,
+  "out": "1973",
+  "ok": true
+ },
+ {
+  "id": 290,
+  "out": "6",
+  "ok": false
+ },
+ {
+  "id": 291,
+  "out": "\"Have I Told You Lately\" is a song by American singer-songwriter John Newman.",
+  "ok": true
+ },
+ {
+  "id": 292,
+  "out": "Akari Yagami",
+  "ok": false
+ },
+ {
+  "id": 293,
+  "out": "2023",
+  "ok": false
+ },
+ {
+  "id": 294,
+  "out": "The Partridge Family",
+  "ok": false
+ },
+ {
+  "id": 295,
+  "out": "Sharp, conical, and triangular.",
+  "ok": false
+ },
+ {
+  "id": 296,
+  "out": "Stan Wawrinka",
+  "ok": false
+ },
+ {
+  "id": 297,
+  "out": "6",
+  "ok": false
+ },
+ {
+  "id": 298,
+  "out": "Rosebud theory",
+  "ok": false
+ },
+ {
+  "id": 299,
+  "out": "Bay of Bengal",
+  "ok": false
+ },
+ {
+  "id": 300,
+  "out": "Villanova",
+  "ok": false
+ },
+ {
+  "id": 301,
+  "out": "Kane Hodder",
+  "ok": false
+ },
+ {
+  "id": 302,
+  "out": "Costume party or masquerade.",
+  "ok": true
+ },
+ {
+  "id": 303,
+  "out": "Brett Dier",
+  "ok": false
+ },
+ {
+  "id": 304,
+  "out": "electors",
+  "ok": false
+ },
+ {
+  "id": 305,
+  "out": "Ancient Greece philosophy.",
+  "ok": false
+ },
+ {
+  "id": 306,
+  "out": "2021",
+  "ok": false
+ },
+ {
+  "id": 307,
+  "out": "France",
+  "ok": false
+ },
+ {
+  "id": 308,
+  "out": "Mila Kunis",
+  "ok": false
+ },
+ {
+  "id": 309,
+  "out": "Justin Bieber",
+  "ok": false
+ },
+ {
+  "id": 310,
+  "out": "Amber Heard",
+  "ok": false
+ },
+ {
+  "id": 311,
+  "out": "Florida",
+  "ok": false
+ },
+ {
+  "id": 312,
+  "out": "Lexington Hornets",
+  "ok": false
+ },
+ {
+  "id": 313,
+  "out": "Stockton",
+  "ok": true
+ },
+ {
+  "id": 314,
+  "out": "Red",
+  "ok": false
+ },
+ {
+  "id": 315,
+  "out": "Madison, Wisconsin",
+  "ok": true
+ },
+ {
+  "id": 316,
+  "out": "Luke Evans",
+  "ok": false
+ },
+ {
+  "id": 317,
+  "out": "Marc Benno",
+  "ok": false
+ },
+ {
+  "id": 318,
+  "out": "Cindy Kao",
+  "ok": false
+ },
+ {
+  "id": 319,
+  "out": "HTTP Method and URL",
+  "ok": false
+ },
+ {
+  "id": 320,
+  "out": "Tujhe Dekha Toh Yeh Jana",
+  "ok": false
+ },
+ {
+  "id": 321,
+  "out": "June 12",
+  "ok": false
+ },
+ {
+  "id": 322,
+  "out": "Copper, gold, and platinum.",
+  "ok": false
+ },
+ {
+  "id": 323,
+  "out": "Episode 6 of Season 9",
+  "ok": false
+ },
+ {
+  "id": 324,
+  "out": "Chuck Schumer",
+  "ok": false
+ },
+ {
+  "id": 325,
+  "out": "4700",
+  "ok": false
+ },
+ {
+  "id": 326,
+  "out": "1977",
+  "ok": true
+ },
+ {
+  "id": 327,
+  "out": "Driver's license office.",
+  "ok": false
+ },
+ {
+  "id": 328,
+  "out": "3 years",
+  "ok": false
+ },
+ {
+  "id": 329,
+  "out": "Improving athletic performance.",
+  "ok": false
+ },
+ {
+  "id": 330,
+  "out": "Unknown songwriter",
+  "ok": false
+ },
+ {
+  "id": 331,
+  "out": "Wembley Stadium",
+  "ok": true
+ },
+ {
+  "id": 332,
+  "out": "The President",
+  "ok": false
+ },
+ {
+  "id": 333,
+  "out": "Public.",
+  "ok": true
+ },
+ {
+  "id": 334,
+  "out": "Lithium oxide",
+  "ok": true
+ },
+ {
+  "id": 335,
+  "out": "John Wayne",
+  "ok": false
+ },
+ {
+  "id": 336,
+  "out": "September 2, 1945",
+  "ok": true
+ },
+ {
+  "id": 337,
+  "out": "2013",
+  "ok": false
+ },
+ {
+  "id": 338,
+  "out": "Nadia Blackwood",
+  "ok": false
+ },
+ {
+  "id": 339,
+  "out": "28",
+  "ok": false
+ },
+ {
+  "id": 340,
+  "out": "Nitrogen, oxygen, argon, carbon dioxide, and water vapor.",
+  "ok": true
+ },
+ {
+  "id": 341,
+  "out": "83",
+  "ok": false
+ },
+ {
+  "id": 342,
+  "out": "Luba, DJ Krush, Blob, Giggles, Chef, and Zoboomafoo.",
+  "ok": false
+ },
+ {
+  "id": 343,
+  "out": "Ron Weasley",
+  "ok": false
+ },
+ {
+  "id": 344,
+  "out": "K. Parasaran",
+  "ok": false
+ },
+ {
+  "id": 345,
+  "out": "2019",
+  "ok": false
+ },
+ {
+  "id": 346,
+  "out": "Small intestine",
+  "ok": false
+ },
+ {
+  "id": 347,
+  "out": "Andrew Lloyd Webber",
+  "ok": true
+ },
+ {
+  "id": 348,
+  "out": "Ed O'Neill",
+  "ok": false
+ },
+ {
+  "id": 349,
+  "out": "2009",
+  "ok": false
+ },
+ {
+  "id": 350,
+  "out": "Narendra Modi",
+  "ok": true
+ },
+ {
+  "id": 351,
+  "out": "5th",
+  "ok": false
+ },
+ {
+  "id": 352,
+  "out": "New York City",
+  "ok": false
+ },
+ {
+  "id": 353,
+  "out": "6",
+  "ok": false
+ },
+ {
+  "id": 354,
+  "out": "Rahul Chauhan",
+  "ok": false
+ },
+ {
+  "id": 355,
+  "out": "Not in 2018.",
+  "ok": false
+ },
+ {
+  "id": 356,
+  "out": "Enzymes",
+  "ok": false
+ },
+ {
+  "id": 357,
+  "out": "1606",
+  "ok": false
+ },
+ {
+  "id": 358,
+  "out": "Sophocles; 497/6 BC \u2013 406 BC",
+  "ok": true
+ },
+ {
+  "id": 359,
+  "out": "Jerry",
+  "ok": false
+ },
+ {
+  "id": 360,
+  "out": "Hugo Ho\u00ebn\u00e9-Wronski",
+  "ok": false
+ },
+ {
+  "id": 361,
+  "out": "Aconitase",
+  "ok": false
+ },
+ {
+  "id": 362,
+  "out": "2018",
+  "ok": false
+ },
+ {
+  "id": 363,
+  "out": "Carlos Monroy",
+  "ok": false
+ },
+ {
+  "id": 364,
+  "out": "Martin Sheen",
+  "ok": false
+ },
+ {
+  "id": 365,
+  "out": "LisaRaye McMonigle",
+  "ok": false
+ },
+ {
+  "id": 366,
+  "out": "Desert habitats",
+  "ok": false
+ },
+ {
+  "id": 367,
+  "out": "Leonard Cohen",
+  "ok": false
+ },
+ {
+  "id": 368,
+  "out": "The 1964 Alaska earthquake.",
+  "ok": false
+ },
+ {
+  "id": 369,
+  "out": "54 Mbps",
+  "ok": false
+ },
+ {
+  "id": 370,
+  "out": "NCC-1701",
+  "ok": true
+ },
+ {
+  "id": 371,
+  "out": "Rabindranath Tagore",
+  "ok": false
+ },
+ {
+  "id": 372,
+  "out": "Detroit",
+  "ok": false
+ },
+ {
+  "id": 373,
+  "out": "1791",
+  "ok": false
+ },
+ {
+  "id": 374,
+  "out": "China",
+  "ok": true
+ },
+ {
+  "id": 375,
+  "out": "1952",
+  "ok": false
+ },
+ {
+  "id": 376,
+  "out": "Stevie Reeves",
+  "ok": false
+ },
+ {
+  "id": 377,
+  "out": "October 5, 2018",
+  "ok": false
+ },
+ {
+  "id": 378,
+  "out": "30 October 1918",
+  "ok": true
+ },
+ {
+  "id": 379,
+  "out": "15 mph",
+  "ok": false
+ },
+ {
+  "id": 380,
+  "out": "Southeast Asia and Oceania.",
+  "ok": true
+ },
+ {
+  "id": 381,
+  "out": "13",
+  "ok": false
+ },
+ {
+  "id": 382,
+  "out": "Polytheism",
+  "ok": false
+ },
+ {
+  "id": 383,
+  "out": "The Darkness",
+  "ok": false
+ },
+ {
+  "id": 384,
+  "out": "Cost function",
+  "ok": false
+ },
+ {
+  "id": 385,
+  "out": "1981, by Apple Inc.",
+  "ok": false
+ },
+ {
+  "id": 386,
+  "out": "Michael Phelps",
+  "ok": true
+ },
+ {
+  "id": 387,
+  "out": "Episode 182",
+  "ok": false
+ },
+ {
+  "id": 388,
+  "out": "Lady Gaga",
+  "ok": false
+ },
+ {
+  "id": 389,
+  "out": "Beijing and Zhangjiakou",
+  "ok": true
+ },
+ {
+  "id": 390,
+  "out": "To segregate African education from European.",
+  "ok": false
+ },
+ {
+  "id": 391,
+  "out": "South America",
+  "ok": false
+ },
+ {
+  "id": 392,
+  "out": "10 June 1940",
+  "ok": true
+ },
+ {
+  "id": 393,
+  "out": "Henry Hallett Dale and Otto Loewi",
+  "ok": false
+ },
+ {
+  "id": 394,
+  "out": "Maine Coon",
+  "ok": false
+ },
+ {
+  "id": 395,
+  "out": "Bobby Lashley",
+  "ok": false
+ },
+ {
+  "id": 396,
+  "out": "Tim Ratliff",
+  "ok": false
+ },
+ {
+  "id": 397,
+  "out": "Benjamin Franklin",
+  "ok": false
+ },
+ {
+  "id": 398,
+  "out": "Chapped lips.",
+  "ok": false
+ },
+ {
+  "id": 399,
+  "out": "2018",
+  "ok": false
+ }
+]

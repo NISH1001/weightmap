@@ -1,0 +1,24 @@
+W1129 16:20:21.774000 40336 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6566.22it/s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5041.88it/s]
+16:21:16 loop texts 95 productive 305
+16:24:28 map [{'small_layer': 18, 'large_layer': 7, 'cka': 0.8330251574516296, 'r2_large_to_small': 0.789225657750816, 'r2_small_to_large': 0.6485843306445265, 'r2_shuffled_control': -0.09273596564828268, 'n_tokens': 12000, 'n_test_tokens': 2424, 'holdout_by': 'text', 'pair_by': 'cka', 'r2_small_prev_layer': 0.9325529191514583}]
+16:26:13 S18/L7: cos(d_S, Map(d_L)) = 0.986
+16:27:59 tokens: loop 1140 productive 1220
+16:27:59 S-native LP
+16:28:04   LP over 1000 cols: 450 nonzero -> 8 cols [5s]
+16:28:04 L LP
+16:28:07   LP over 1000 cols: 270 nonzero -> 8 cols [3s]
+16:28:07 port LP
+16:28:19   LP over 1536 cols: 556 nonzero -> 8 cols [12s]
+16:28:19 trigger AUC (held-out tokens) {'S_native': 0.7223, 'L_in_L': 0.7118, 'ported': 0.6721, 'random': 0.5663} port fidelity R2 0.1294
+16:29:43 TEST base {'loop_rate': 0.21, 'accuracy': 0.02, 'early_nll_qwen': 1.9026}
+16:30:34 TEST ported_all_neurons (real) x2 {'loop_rate': 0.385, 'accuracy': 0.01, 'early_nll_qwen': 1.7029}
+16:31:26 TEST port_program_on_shuffled_targets x2 {'loop_rate': 0.15, 'accuracy': 0.025, 'early_nll_qwen': 2.2268}
+16:32:18 TEST real_weights_shuffled_over_same_neurons x2 {'loop_rate': 0.28, 'accuracy': 0.02, 'early_nll_qwen': 1.8445}
+16:33:09 TEST real_weights_random_signs x2 {'loop_rate': 0.31, 'accuracy': 0.015, 'early_nll_qwen': 1.977}
+16:33:09 FOLLOWUP 3 wrote lp_port_dense_controls_135m_q3b.json

@@ -39,9 +39,14 @@ HERE = Path(__file__).parent
 SWEEP = os.environ.get("SWEEP") == "1"
 SCALES = [2.0, 4.0, 8.0, 16.0]
 OUT = HERE / ("lp_port_sweep_results.json" if SWEEP else "lp_port_results.json")
-S_NAME, L_NAME = "HuggingFaceTB/SmolLM2-135M", "Qwen/Qwen2.5-1.5B-Instruct"
-S_LAYER, MAX_NEW, W, SCALE = 18, 256, 16, 2.0
-N_DIR, N_TEST, N_COLS, EPS, LAM = 400, 200, 8, 0.1, 1.0
+# LP_S / LP_L / LP_LAYER / LP_TAG: run the same pipeline on other pairs (defaults = the original pair)
+S_NAME = os.environ.get("LP_S", "HuggingFaceTB/SmolLM2-135M")
+L_NAME = os.environ.get("LP_L", "Qwen/Qwen2.5-1.5B-Instruct")
+TAG = os.environ.get("LP_TAG", "")
+S_LAYER, MAX_NEW, W, SCALE = int(os.environ.get("LP_LAYER", 18)), 256, 16, 2.0
+N_DIR, N_COLS, EPS, LAM = 400, 8, 0.1, 1.0
+N_TEST = int(os.environ.get("LP_NTEST", 200))           # 1259 = every GSM8K test problem outside the tune slice
+N_EXTRA = int(os.environ.get("LP_NEXTRA", 0))           # FOLLOWUP=3: extra seeds of the two weight-shuffle controls
 N_TOK, PREFILTER = 400, 1000                   # tokens per class for the LP; columns pre-screened (both models) for LP size
 torch.manual_seed(0)
 rng = np.random.default_rng(0)
@@ -416,15 +421,22 @@ if os.environ.get("FOLLOWUP") in ("1", "2", "3"):
                 "port_program_on_shuffled_targets": matched(match_lp(Xtr_S[pick], y[np.random.default_rng(1).permutation(len(y))], allc)),
                 "real_weights_shuffled_over_same_neurons": matched(v_shuf_w),
                 "real_weights_random_signs": matched(v_full * np.random.default_rng(3).choice([-1.0, 1.0], len(v_full)))}
-        dc = {"payload": "S's own loop direction", "strength": 2.0,
+        for e in range(N_EXTRA):
+            vs = np.zeros_like(v_full)
+            vs[nz] = np.random.default_rng(20 + e).permutation(v_full[nz])
+            ctrl[f"real_weights_shuffled_over_same_neurons_seed{20 + e}"] = matched(vs)
+            ctrl[f"real_weights_random_signs_seed{30 + e}"] = matched(v_full * np.random.default_rng(30 + e).choice([-1.0, 1.0], len(v_full)))
+        dc = {"S": S_NAME, "L": L_NAME, "S_layer": S_LAYER, "L_layer": L_LAYER, "direction_cosine": round(cos_dir, 4),
+              "map": wm.report(), "payload": "S's own loop direction", "strength": 2.0,
+              "early_nll_judge": L_NAME,
               "firing": {k_: {"nonzero": int((np.abs(v_) > 1e-6).sum()), **fire(allc, v_)} for k_, v_ in ctrl.items()},
               "test": {"base": summarize("TEST base", *run(test))}}
         for k_, v_ in ctrl.items():
             apply_edit(dS, allc, v_, 2.0)
             dc["test"][k_] = summarize(f"TEST {k_} x2", *run(test))
             down.weight.data = W0.clone()
-            (HERE / "lp_port_dense_controls.json").write_text(json.dumps(dc, indent=1, default=float))
-        log("FOLLOWUP 3 wrote lp_port_dense_controls.json")
+            (HERE / f"lp_port_dense_controls{TAG}.json").write_text(json.dumps(dc, indent=1, default=float))
+        log(f"FOLLOWUP 3 wrote lp_port_dense_controls{TAG}.json")
         raise SystemExit
     fu["test"] = {"base": summarize("TEST base", *run(test))}
     for name, cols, v in (("S_own_trigger_8_neurons", cols_S, v_S), ("S_own_trigger_unreduced", colsS_full, v_Sfull),

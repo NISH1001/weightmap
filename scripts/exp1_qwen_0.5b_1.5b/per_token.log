@@ -1,0 +1,91 @@
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/npantha/.cache/huggingface/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Fri Oct  9 20:43:13 2026).
+11:10:07 50 problems: 27 target, 23 damage-check
+W1129 11:10:07.877000 24994 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5214.89it/s]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6360.38it/s]
+11:13:10   math|pertoken|map|14|0.6|50|87|3B: acc=0.360 [177s]
+11:16:20   math|pertoken|map|14|1.0|50|87|3B: acc=0.080 [191s]
+11:19:31   math|pertoken|random|14|0.6|50|87|3B: acc=0.000 [191s]
+11:19:31 {
+ "layer": 14,
+ "L_layer": 25,
+ "n": 50,
+ "table": {
+  "target": {
+   "n": 27,
+   "map@0.0": 0.37,
+   "map@0.1": 0.259,
+   "map@0.3": 0.296,
+   "random@0.3": 0.222,
+   "map@0.6": 0.296,
+   "map@1.0": 0.037,
+   "random@0.6": 0.0
+  },
+  "damage": {
+   "n": 23,
+   "map@0.0": 0.826,
+   "map@0.1": 0.696,
+   "map@0.3": 0.783,
+   "random@0.3": 0.435,
+   "map@0.6": 0.435,
+   "map@1.0": 0.13,
+   "random@0.6": 0.0
+  }
+ },
+ "solved_by_condition_target_ids": {
+  "map@0.0": [
+   125,
+   68,
+   62,
+   35,
+   80,
+   55,
+   84,
+   41,
+   85,
+   32
+  ],
+  "map@0.1": [
+   7,
+   62,
+   55,
+   84,
+   60,
+   85,
+   32
+  ],
+  "map@0.3": [
+   68,
+   83,
+   128,
+   138,
+   84,
+   85,
+   94,
+   89
+  ],
+  "random@0.3": [
+   68,
+   62,
+   41,
+   64,
+   85,
+   89
+  ],
+  "map@0.6": [
+   72,
+   46,
+   62,
+   29,
+   55,
+   64,
+   85,
+   32
+  ],
+  "map@1.0": [
+   77
+  ],
+  "random@0.6": []
+ }
+}

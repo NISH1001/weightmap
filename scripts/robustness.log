@@ -1,0 +1,23 @@
+W1129 11:19:41.161000 25647 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Using the latest cached version of the dataset since gfissore/arxiv-abstracts-2021 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/npantha/.cache/huggingface/datasets/gfissore___arxiv-abstracts-2021/default/0.0.0/e4c5fbd4dec8e46a5dc869216fe1c94cc585757a (last modified on Thu Jun 26 16:17:02 2025).
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6404.70it/s]
+11:20:21 collected 0.5B 
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5289.69it/s]
+11:21:55 collected 1.5B 
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 8584.87it/s]
+11:25:03 collected 3B 
+11:26:53 collected 1.5B (random)
+11:30:27 collected 3B (random)
+11:30:27 rows: in-domain 4261 ood fit 9598 ood test 9598
+11:30:36 seeds {"pair": "3B->0.5B", "S_idx": 10, "trained": 0.6423, "embedding": 0.4129, "random_init": -0.0188, "part_L_computes": 0.2295}
+11:30:41 seeds {"pair": "1.5B->0.5B", "S_idx": 10, "trained": 0.6479, "embedding": 0.4064, "random_init": 0.0027, "part_L_computes": 0.2415}
+11:30:49 seeds {"pair": "3B->0.5B", "S_idx": 15, "trained": 0.625, "embedding": 0.3444, "random_init": -0.0276, "part_L_computes": 0.2806}
+11:30:54 seeds {"pair": "1.5B->0.5B", "S_idx": 15, "trained": 0.6391, "embedding": 0.3406, "random_init": -0.0056, "part_L_computes": 0.2985}
+11:30:58 ood {"pair": "3B->0.5B", "S_idx": 10, "trained": {"in_domain_test": 0.6485, "ood_test_in_domain_map": 0.3784, "ood_test_ood_map": 0.6292}, "embedding": {"in_domain_test": 0.4263, "ood_test_in_domain_map": 0.0993, "ood_test_ood_map": 0.4059}, "part_L_computes_ood": 0.2791}
+11:30:59 ood {"pair": "1.5B->0.5B", "S_idx": 10, "trained": {"in_domain_test": 0.6515, "ood_test_in_domain_map": 0.3786, "ood_test_ood_map": 0.653}, "embedding": {"in_domain_test": 0.4192, "ood_test_in_domain_map": 0.0989, "ood_test_ood_map": 0.3958}, "part_L_computes_ood": 0.2797}
+11:31:03 ood {"pair": "3B->0.5B", "S_idx": 15, "trained": {"in_domain_test": 0.6248, "ood_test_in_domain_map": 0.3622, "ood_test_ood_map": 0.6812}, "embedding": {"in_domain_test": 0.3507, "ood_test_in_domain_map": -0.0049, "ood_test_ood_map": 0.3704}, "part_L_computes_ood": 0.3671}
+11:31:05 ood {"pair": "1.5B->0.5B", "S_idx": 15, "trained": {"in_domain_test": 0.6379, "ood_test_in_domain_map": 0.3795, "ood_test_ood_map": 0.7009}, "embedding": {"in_domain_test": 0.3465, "ood_test_in_domain_map": -0.0044, "ood_test_ood_map": 0.3622}, "part_L_computes_ood": 0.3839}
+11:31:08 chain {"S_idx": 10, "src_3B_idx": 14, "mid_1.5B_idx": 10, "direct_3B_to_0.5B": 0.6485, "trained_mid": {"stage1": 0.6369, "chained": 0.5778, "kept_vs_direct": 0.891}, "embedding_mid": {"stage1": 0.576, "chained": 0.4305, "kept_vs_direct": 0.664}, "random_init_mid": {"stage1": -0.0477, "chained": 0.2704, "kept_vs_direct": 0.417}}
+11:31:12 chain {"S_idx": 15, "src_3B_idx": 26, "mid_1.5B_idx": 18, "direct_3B_to_0.5B": 0.6248, "trained_mid": {"stage1": 0.6291, "chained": 0.5595, "kept_vs_direct": 0.895}, "embedding_mid": {"stage1": 0.4941, "chained": 0.3695, "kept_vs_direct": 0.591}, "random_init_mid": {"stage1": -0.0644, "chained": 0.2675, "kept_vs_direct": 0.428}}
+11:31:12 wrote /Users/npantha/dev/impact/experiments/weightmap/scripts/robustness_results.json

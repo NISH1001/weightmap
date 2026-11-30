@@ -1,0 +1,27 @@
+W1129 19:49:53.018000 60493 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6901.04it/s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5113.35it/s]
+19:50:46 loop texts 95 productive 305
+19:52:33 map [{'small_layer': 18, 'large_layer': 10, 'cka': 0.8459284901618958, 'r2_large_to_small': 0.7702485301417625, 'r2_small_to_large': 0.6937216751913098, 'r2_shuffled_control': -0.06391097480219043, 'n_tokens': 12000, 'n_test_tokens': 2424, 'holdout_by': 'text', 'pair_by': 'cka', 'r2_small_prev_layer': 0.9325529191514583}]
+19:53:34 tokens: train 1928 (loop 972 ) held-out 432
+19:53:34 cos(d_S, Map d_L) 0.9883 cos(t_S, t_port) 0.5381
+19:53:49 TUNE base {'loop_rate': 0.2333, 'accuracy': 0.0167, 'early_nll': 1.3622}
+19:54:03 TUNE S_native x2.0 {'loop_rate': 0.25, 'accuracy': 0.0, 'early_nll': 1.3843}
+19:54:18 TUNE S_native x4.0 {'loop_rate': 0.1167, 'accuracy': 0.0167, 'early_nll': 2.053}
+19:54:32 TUNE S_native x8.0 {'loop_rate': 0.4667, 'accuracy': 0.0, 'early_nll': 3.0729}
+19:54:32 chosen strength 2.0
+19:58:55 TEST base {'loop_rate': 0.2248, 'accuracy': 0.0127, 'early_nll': 1.4281}
+20:03:16 TEST always_on_ported {'loop_rate': 0.1446, 'accuracy': 0.0151, 'early_nll': 1.6168}
+20:07:39 TEST S_native {'loop_rate': 0.1763, 'accuracy': 0.0175, 'early_nll': 1.4092}
+20:12:02 TEST ported {'loop_rate': 0.1922, 'accuracy': 0.0143, 'early_nll': 1.4327}
+20:16:25 TEST null_random_trigger_0 {'loop_rate': 0.2661, 'accuracy': 0.0167, 'early_nll': 1.4293}
+20:20:48 TEST null_random_trigger_1 {'loop_rate': 0.4647, 'accuracy': 0.0175, 'early_nll': 1.4811}
+20:25:11 TEST null_random_trigger_2 {'loop_rate': 0.3098, 'accuracy': 0.0191, 'early_nll': 1.405}
+20:29:32 TEST null_shuffled_L_0 {'loop_rate': 0.1779, 'accuracy': 0.0119, 'early_nll': 1.4289}
+20:33:53 TEST null_shuffled_L_1 {'loop_rate': 0.2303, 'accuracy': 0.0143, 'early_nll': 1.4251}
+20:33:53 ported vs null {"null_loop_rates": [0.1779, 0.2303, 0.2661, 0.3098, 0.4647], "share_of_nulls_with_loop_rate_le_ported": 0.2, "share_of_nulls_better_on_both (loops and coherence)": 0.2}
+20:33:53 wrote /Users/npantha/dev/impact/experiments/weightmap/scripts/subspace_loop_bign_135m_q1.5b.json

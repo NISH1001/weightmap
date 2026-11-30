@@ -1,0 +1,15 @@
+W1128 20:53:38.212000 69397 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+20:53:50 collected 0.5B: 13 states [10s]
+20:54:16 collected 1.5B: 15 states [24s]
+20:55:05 collected 3B: 18 states [45s]
+20:55:49 collected 1.5B (random): 14 states [24s]
+20:57:09 collected 3B (random): 18 states [45s]
+20:57:19 1.5B->0.5B {"small_layer": 9, "trained_layer": 10, "random_layer": 0, "trained_best": {"ridge": 0.6515, "rotation": 0.5544}, "L_embedding": {"ridge": 0.4192, "rotation": 0.2535}, "random_best": {"ridge": 0.3439, "rotation": 0.1638}, "S_to_L_trained": {"ridge": 0.5974, "rotation": 0.5026}, "shared_part_ridge": 0.2323, "shared_part_rotation": 0.3009}
+20:57:27 1.5B->0.5B {"small_layer": 14, "trained_layer": 18, "random_layer": 0, "trained_best": {"ridge": 0.6379, "rotation": 0.5546}, "L_embedding": {"ridge": 0.3465, "rotation": 0.1903}, "random_best": {"ridge": 0.2782, "rotation": 0.1143}, "S_to_L_trained": {"ridge": 0.6031, "rotation": 0.5053}, "shared_part_ridge": 0.2914, "shared_part_rotation": 0.3643}
+20:57:46 3B->0.5B {"small_layer": 9, "trained_layer": 16, "random_layer": 0, "trained_best": {"ridge": 0.6485, "rotation": 0.5468}, "L_embedding": {"ridge": 0.4263, "rotation": 0.2566}, "random_best": {"ridge": 0.3541, "rotation": 0.1707}, "S_to_L_trained": {"ridge": 0.5699, "rotation": 0.4727}, "shared_part_ridge": 0.2222, "shared_part_rotation": 0.2902}
+20:58:05 3B->0.5B {"small_layer": 14, "trained_layer": 26, "random_layer": 0, "trained_best": {"ridge": 0.6248, "rotation": 0.5225}, "L_embedding": {"ridge": 0.3507, "rotation": 0.1921}, "random_best": {"ridge": 0.2848, "rotation": 0.12}, "S_to_L_trained": {"ridge": 0.5212, "rotation": 0.437}, "shared_part_ridge": 0.2741, "shared_part_rotation": 0.3304}
+20:58:31 3B->1.5B {"small_layer": 11, "trained_layer": 16, "random_layer": 0, "trained_best": {"ridge": 0.639, "rotation": 0.5305}, "L_embedding": {"ridge": 0.393, "rotation": 0.2194}, "random_best": {"ridge": 0.3236, "rotation": 0.1375}, "S_to_L_trained": {"ridge": 0.6073, "rotation": 0.5015}, "shared_part_ridge": 0.246, "shared_part_rotation": 0.3111}
+20:58:57 3B->1.5B {"small_layer": 16, "trained_layer": 24, "random_layer": 0, "trained_best": {"ridge": 0.6248, "rotation": 0.5076}, "L_embedding": {"ridge": 0.3498, "rotation": 0.1831}, "random_best": {"ridge": 0.2858, "rotation": 0.1072}, "S_to_L_trained": {"ridge": 0.5795, "rotation": 0.4758}, "shared_part_ridge": 0.275, "shared_part_rotation": 0.3245}
+20:59:10 chain {"small_layer": 9, "mid_layer_1.5B": 10, "src_layer_3B": 14, "stage1_3B_to_1.5B": 0.6369, "stage2_1.5B_to_0.5B": 0.6515, "chained": 0.5778, "direct_same_src": 0.6477, "direct_best": 0.6485, "kept_vs_direct_best": 0.891}
+20:59:24 chain {"small_layer": 14, "mid_layer_1.5B": 18, "src_layer_3B": 26, "stage1_3B_to_1.5B": 0.6291, "stage2_1.5B_to_0.5B": 0.6379, "chained": 0.5595, "direct_same_src": 0.6248, "direct_best": 0.6248, "kept_vs_direct_best": 0.895}
+20:59:24 wrote /Users/npantha/dev/impact/experiments/weightmap/scripts/qwen_ladder_results.json

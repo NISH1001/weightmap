@@ -22,3 +22,4 @@ docs/report/*.out
 docs/report/*.fls
 docs/report/*.fdb_latexmk
 docs/report/*.synctex.gz
+**/results_3b/maps.pt

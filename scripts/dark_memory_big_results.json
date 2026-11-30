@@ -1,0 +1,1490 @@
+{
+ "setup": {
+  "models": {
+   "qwen3b": "Qwen/Qwen2.5-3B-Instruct",
+   "qwen1.5b": "Qwen/Qwen2.5-1.5B-Instruct",
+   "qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "pairs": [
+   [
+    "qwen3b",
+    "qwen0.5b"
+   ],
+   [
+    "qwen3b",
+    "qwen1.5b"
+   ],
+   [
+    "qwen1.5b",
+    "qwen0.5b"
+   ]
+  ],
+  "depths": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "n_facts": 13631,
+  "n_shot": 3,
+  "max_cands": 50,
+  "dark_checks": [
+   "few_shot",
+   "rank"
+  ]
+ },
+ "models": {
+  "qwen3b": {
+   "knows": 2374,
+   "misses": 11257,
+   "dark": 6368,
+   "few_shot_ok_on_misses": 2659,
+   "rank_ok_on_misses": 5847
+  },
+  "qwen1.5b": {
+   "knows": 2005,
+   "misses": 11626,
+   "dark": 5954,
+   "few_shot_ok_on_misses": 2690,
+   "rank_ok_on_misses": 5399
+  },
+  "qwen0.5b": {
+   "knows": 1225,
+   "misses": 12406,
+   "dark": 5285,
+   "few_shot_ok_on_misses": 2179,
+   "rank_ok_on_misses": 4745
+  }
+ },
+ "pairs": {
+  "qwen3b->qwen0.5b": {
+   "n_train_maps": 581,
+   "n_miss_val": 212,
+   "n_miss_test": 342,
+   "n_dark_test": 235,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 4,
+     "recipient_layer": 2,
+     "val": {
+      "ridge": {
+       "all": 0.0613,
+       "dark": 0.0621,
+       "absent": 0.0597
+      },
+      "rotation": {
+       "all": 0.0613,
+       "dark": 0.069,
+       "absent": 0.0448
+      },
+      "token_id": {
+       "all": 0.0472,
+       "dark": 0.0483,
+       "absent": 0.0448
+      },
+      "subject_bag": {
+       "all": 0.0377,
+       "dark": 0.0552,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0283,
+       "dark": 0.0345,
+       "absent": 0.0149
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.0614,
+       "dark": 0.0723,
+       "absent": 0.0374
+      },
+      "rotation": {
+       "all": 0.0673,
+       "dark": 0.0851,
+       "absent": 0.028
+      },
+      "token_id": {
+       "all": 0.0556,
+       "dark": 0.0723,
+       "absent": 0.0187
+      },
+      "subject_bag": {
+       "all": 0.0702,
+       "dark": 0.0936,
+       "absent": 0.0187
+      },
+      "random_rotation": {
+       "all": 0.0526,
+       "dark": 0.0681,
+       "absent": 0.0187
+      }
+     }
+    },
+    "0.2": {
+     "donor_layer": 7,
+     "recipient_layer": 5,
+     "val": {
+      "ridge": {
+       "all": 0.0802,
+       "dark": 0.1034,
+       "absent": 0.0299
+      },
+      "rotation": {
+       "all": 0.0566,
+       "dark": 0.069,
+       "absent": 0.0299
+      },
+      "token_id": {
+       "all": 0.0377,
+       "dark": 0.0414,
+       "absent": 0.0299
+      },
+      "subject_bag": {
+       "all": 0.0943,
+       "dark": 0.1241,
+       "absent": 0.0299
+      },
+      "random_rotation": {
+       "all": 0.0519,
+       "dark": 0.0759,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.0965,
+       "dark": 0.1277,
+       "absent": 0.028
+      },
+      "rotation": {
+       "all": 0.0585,
+       "dark": 0.0681,
+       "absent": 0.0374
+      },
+      "token_id": {
+       "all": 0.076,
+       "dark": 0.0979,
+       "absent": 0.028
+      },
+      "subject_bag": {
+       "all": 0.117,
+       "dark": 0.1489,
+       "absent": 0.0467
+      },
+      "random_rotation": {
+       "all": 0.0468,
+       "dark": 0.0596,
+       "absent": 0.0187
+      }
+     }
+    },
+    "0.3": {
+     "donor_layer": 11,
+     "recipient_layer": 7,
+     "val": {
+      "ridge": {
+       "all": 0.0849,
+       "dark": 0.0828,
+       "absent": 0.0896
+      },
+      "rotation": {
+       "all": 0.0708,
+       "dark": 0.069,
+       "absent": 0.0746
+      },
+      "token_id": {
+       "all": 0.0566,
+       "dark": 0.0621,
+       "absent": 0.0448
+      },
+      "subject_bag": {
+       "all": 0.0755,
+       "dark": 0.0966,
+       "absent": 0.0299
+      },
+      "random_rotation": {
+       "all": 0.033,
+       "dark": 0.0483,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1199,
+       "dark": 0.1489,
+       "absent": 0.0561
+      },
+      "rotation": {
+       "all": 0.0819,
+       "dark": 0.0894,
+       "absent": 0.0654
+      },
+      "token_id": {
+       "all": 0.0643,
+       "dark": 0.0766,
+       "absent": 0.0374
+      },
+      "subject_bag": {
+       "all": 0.1023,
+       "dark": 0.1191,
+       "absent": 0.0654
+      },
+      "random_rotation": {
+       "all": 0.038,
+       "dark": 0.0426,
+       "absent": 0.028
+      }
+     }
+    },
+    "0.4": {
+     "donor_layer": 14,
+     "recipient_layer": 10,
+     "val": {
+      "ridge": {
+       "all": 0.0896,
+       "dark": 0.0897,
+       "absent": 0.0896
+      },
+      "rotation": {
+       "all": 0.1085,
+       "dark": 0.0897,
+       "absent": 0.1493
+      },
+      "token_id": {
+       "all": 0.0566,
+       "dark": 0.0621,
+       "absent": 0.0448
+      },
+      "subject_bag": {
+       "all": 0.0943,
+       "dark": 0.1241,
+       "absent": 0.0299
+      },
+      "random_rotation": {
+       "all": 0.0472,
+       "dark": 0.0621,
+       "absent": 0.0149
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1111,
+       "dark": 0.1234,
+       "absent": 0.0841
+      },
+      "rotation": {
+       "all": 0.1257,
+       "dark": 0.1362,
+       "absent": 0.1028
+      },
+      "token_id": {
+       "all": 0.0702,
+       "dark": 0.0894,
+       "absent": 0.028
+      },
+      "subject_bag": {
+       "all": 0.0848,
+       "dark": 0.1021,
+       "absent": 0.0467
+      },
+      "random_rotation": {
+       "all": 0.0526,
+       "dark": 0.0723,
+       "absent": 0.0093
+      }
+     }
+    },
+    "0.5": {
+     "donor_layer": 18,
+     "recipient_layer": 12,
+     "val": {
+      "ridge": {
+       "all": 0.0802,
+       "dark": 0.069,
+       "absent": 0.1045
+      },
+      "rotation": {
+       "all": 0.1179,
+       "dark": 0.1103,
+       "absent": 0.1343
+      },
+      "token_id": {
+       "all": 0.0519,
+       "dark": 0.0621,
+       "absent": 0.0299
+      },
+      "subject_bag": {
+       "all": 0.0802,
+       "dark": 0.1034,
+       "absent": 0.0299
+      },
+      "random_rotation": {
+       "all": 0.0613,
+       "dark": 0.0828,
+       "absent": 0.0149
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1023,
+       "dark": 0.1106,
+       "absent": 0.0841
+      },
+      "rotation": {
+       "all": 0.117,
+       "dark": 0.1191,
+       "absent": 0.1121
+      },
+      "token_id": {
+       "all": 0.0585,
+       "dark": 0.0723,
+       "absent": 0.028
+      },
+      "subject_bag": {
+       "all": 0.0906,
+       "dark": 0.1064,
+       "absent": 0.0561
+      },
+      "random_rotation": {
+       "all": 0.0205,
+       "dark": 0.0255,
+       "absent": 0.0093
+      }
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "ridge": {
+     "depth": 0.4,
+     "all": 0.1111,
+     "dark": 0.1234,
+     "absent": 0.0841
+    },
+    "rotation": {
+     "depth": 0.5,
+     "all": 0.117,
+     "dark": 0.1191,
+     "absent": 0.1121
+    },
+    "token_id": {
+     "depth": 0.3,
+     "all": 0.0643,
+     "dark": 0.0766,
+     "absent": 0.0374
+    },
+    "subject_bag": {
+     "depth": 0.2,
+     "all": 0.117,
+     "dark": 0.1489,
+     "absent": 0.0467
+    },
+    "random_rotation": {
+     "depth": 0.5,
+     "all": 0.0205,
+     "dark": 0.0255,
+     "absent": 0.0093
+    }
+   },
+   "paired_bootstrap_test": {
+    "ridge-token_id|all": {
+     "diff": 0.0468,
+     "ci95": [
+      0.0146,
+      0.0789
+     ],
+     "p_le_0": 0.0024
+    },
+    "ridge-token_id|dark": {
+     "diff": 0.0468,
+     "ci95": [
+      0.0045,
+      0.0885
+     ],
+     "p_le_0": 0.0168
+    },
+    "ridge-token_id|absent": {
+     "diff": 0.0467,
+     "ci95": [
+      0.0,
+      0.0965
+     ],
+     "p_le_0": 0.0324
+    },
+    "ridge-subject_bag|all": {
+     "diff": -0.0058,
+     "ci95": [
+      -0.0409,
+      0.0292
+     ],
+     "p_le_0": 0.6642
+    },
+    "ridge-subject_bag|dark": {
+     "diff": -0.0255,
+     "ci95": [
+      -0.0723,
+      0.0209
+     ],
+     "p_le_0": 0.8792
+    },
+    "ridge-subject_bag|absent": {
+     "diff": 0.0374,
+     "ci95": [
+      -0.0002,
+      0.0841
+     ],
+     "p_le_0": 0.0702
+    },
+    "ridge-random_rotation|all": {
+     "diff": 0.0906,
+     "ci95": [
+      0.0585,
+      0.1257
+     ],
+     "p_le_0": 0.0
+    },
+    "ridge-random_rotation|dark": {
+     "diff": 0.0979,
+     "ci95": [
+      0.058,
+      0.1422
+     ],
+     "p_le_0": 0.0
+    },
+    "ridge-random_rotation|absent": {
+     "diff": 0.0748,
+     "ci95": [
+      0.0286,
+      0.1284
+     ],
+     "p_le_0": 0.0004
+    },
+    "rotation-token_id|all": {
+     "diff": 0.0526,
+     "ci95": [
+      0.0146,
+      0.0906
+     ],
+     "p_le_0": 0.0054
+    },
+    "rotation-token_id|dark": {
+     "diff": 0.0426,
+     "ci95": [
+      -0.0084,
+      0.0921
+     ],
+     "p_le_0": 0.0558
+    },
+    "rotation-token_id|absent": {
+     "diff": 0.0748,
+     "ci95": [
+      0.0171,
+      0.1389
+     ],
+     "p_le_0": 0.0072
+    },
+    "rotation-subject_bag|all": {
+     "diff": 0.0,
+     "ci95": [
+      -0.038,
+      0.038
+     ],
+     "p_le_0": 0.5254
+    },
+    "rotation-subject_bag|dark": {
+     "diff": -0.0298,
+     "ci95": [
+      -0.0802,
+      0.0214
+     ],
+     "p_le_0": 0.8926
+    },
+    "rotation-subject_bag|absent": {
+     "diff": 0.0654,
+     "ci95": [
+      0.0208,
+      0.1161
+     ],
+     "p_le_0": 0.0012
+    },
+    "rotation-random_rotation|all": {
+     "diff": 0.0965,
+     "ci95": [
+      0.0673,
+      0.1316
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-random_rotation|dark": {
+     "diff": 0.0936,
+     "ci95": [
+      0.0565,
+      0.1345
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-random_rotation|absent": {
+     "diff": 0.1028,
+     "ci95": [
+      0.0481,
+      0.1622
+     ],
+     "p_le_0": 0.0
+    }
+   }
+  },
+  "qwen3b->qwen1.5b": {
+   "n_train_maps": 913,
+   "n_miss_val": 131,
+   "n_miss_test": 188,
+   "n_dark_test": 153,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 4,
+     "recipient_layer": 3,
+     "val": {
+      "ridge": {
+       "all": 0.084,
+       "dark": 0.1,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.0611,
+       "dark": 0.0727,
+       "absent": 0.0
+      },
+      "token_id": {
+       "all": 0.0763,
+       "dark": 0.0909,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.1145,
+       "dark": 0.1364,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0534,
+       "dark": 0.0636,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.0957,
+       "dark": 0.1176,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.1117,
+       "dark": 0.1307,
+       "absent": 0.0286
+      },
+      "token_id": {
+       "all": 0.1064,
+       "dark": 0.1307,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.0957,
+       "dark": 0.1176,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0798,
+       "dark": 0.0915,
+       "absent": 0.0286
+      }
+     }
+    },
+    "0.2": {
+     "donor_layer": 7,
+     "recipient_layer": 6,
+     "val": {
+      "ridge": {
+       "all": 0.1069,
+       "dark": 0.1273,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.0916,
+       "dark": 0.1,
+       "absent": 0.0476
+      },
+      "token_id": {
+       "all": 0.0916,
+       "dark": 0.1091,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.1221,
+       "dark": 0.1455,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0458,
+       "dark": 0.0545,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.0957,
+       "dark": 0.1176,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.117,
+       "dark": 0.1438,
+       "absent": 0.0
+      },
+      "token_id": {
+       "all": 0.0638,
+       "dark": 0.0784,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.1277,
+       "dark": 0.1569,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0745,
+       "dark": 0.085,
+       "absent": 0.0286
+      }
+     }
+    },
+    "0.3": {
+     "donor_layer": 11,
+     "recipient_layer": 8,
+     "val": {
+      "ridge": {
+       "all": 0.1756,
+       "dark": 0.2,
+       "absent": 0.0476
+      },
+      "rotation": {
+       "all": 0.1145,
+       "dark": 0.1182,
+       "absent": 0.0952
+      },
+      "token_id": {
+       "all": 0.0687,
+       "dark": 0.0818,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.084,
+       "dark": 0.1,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0458,
+       "dark": 0.0545,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1223,
+       "dark": 0.1503,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.1489,
+       "dark": 0.1765,
+       "absent": 0.0286
+      },
+      "token_id": {
+       "all": 0.0532,
+       "dark": 0.0654,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.0957,
+       "dark": 0.1176,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0691,
+       "dark": 0.0784,
+       "absent": 0.0286
+      }
+     }
+    },
+    "0.4": {
+     "donor_layer": 14,
+     "recipient_layer": 11,
+     "val": {
+      "ridge": {
+       "all": 0.1908,
+       "dark": 0.2182,
+       "absent": 0.0476
+      },
+      "rotation": {
+       "all": 0.145,
+       "dark": 0.1636,
+       "absent": 0.0476
+      },
+      "token_id": {
+       "all": 0.0763,
+       "dark": 0.0909,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.0992,
+       "dark": 0.1182,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0382,
+       "dark": 0.0455,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1649,
+       "dark": 0.2026,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.1702,
+       "dark": 0.2026,
+       "absent": 0.0286
+      },
+      "token_id": {
+       "all": 0.1064,
+       "dark": 0.1307,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.1543,
+       "dark": 0.183,
+       "absent": 0.0286
+      },
+      "random_rotation": {
+       "all": 0.0479,
+       "dark": 0.0458,
+       "absent": 0.0571
+      }
+     }
+    },
+    "0.5": {
+     "donor_layer": 18,
+     "recipient_layer": 14,
+     "val": {
+      "ridge": {
+       "all": 0.1908,
+       "dark": 0.2182,
+       "absent": 0.0476
+      },
+      "rotation": {
+       "all": 0.0,
+       "dark": 0.0,
+       "absent": 0.0
+      },
+      "token_id": {
+       "all": 0.0534,
+       "dark": 0.0636,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.0916,
+       "dark": 0.1091,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0,
+       "dark": 0.0,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.1649,
+       "dark": 0.2026,
+       "absent": 0.0
+      },
+      "rotation": {
+       "all": 0.0,
+       "dark": 0.0,
+       "absent": 0.0
+      },
+      "token_id": {
+       "all": 0.0851,
+       "dark": 0.1046,
+       "absent": 0.0
+      },
+      "subject_bag": {
+       "all": 0.1436,
+       "dark": 0.1765,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0,
+       "dark": 0.0,
+       "absent": 0.0
+      }
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "ridge": {
+     "depth": 0.4,
+     "all": 0.1649,
+     "dark": 0.2026,
+     "absent": 0.0
+    },
+    "rotation": {
+     "depth": 0.4,
+     "all": 0.1702,
+     "dark": 0.2026,
+     "absent": 0.0286
+    },
+    "token_id": {
+     "depth": 0.2,
+     "all": 0.0638,
+     "dark": 0.0784,
+     "absent": 0.0
+    },
+    "subject_bag": {
+     "depth": 0.2,
+     "all": 0.1277,
+     "dark": 0.1569,
+     "absent": 0.0
+    },
+    "random_rotation": {
+     "depth": 0.1,
+     "all": 0.0798,
+     "dark": 0.0915,
+     "absent": 0.0286
+    }
+   },
+   "paired_bootstrap_test": {
+    "ridge-token_id|all": {
+     "diff": 0.1011,
+     "ci95": [
+      0.0479,
+      0.1596
+     ],
+     "p_le_0": 0.0002
+    },
+    "ridge-token_id|dark": {
+     "diff": 0.1242,
+     "ci95": [
+      0.0577,
+      0.1936
+     ],
+     "p_le_0": 0.0002
+    },
+    "ridge-token_id|absent": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_le_0": 1.0
+    },
+    "ridge-subject_bag|all": {
+     "diff": 0.0372,
+     "ci95": [
+      -0.0213,
+      0.0957
+     ],
+     "p_le_0": 0.1212
+    },
+    "ridge-subject_bag|dark": {
+     "diff": 0.0458,
+     "ci95": [
+      -0.0255,
+      0.1176
+     ],
+     "p_le_0": 0.1212
+    },
+    "ridge-subject_bag|absent": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_le_0": 1.0
+    },
+    "ridge-random_rotation|all": {
+     "diff": 0.0851,
+     "ci95": [
+      0.0319,
+      0.1436
+     ],
+     "p_le_0": 0.0014
+    },
+    "ridge-random_rotation|dark": {
+     "diff": 0.1111,
+     "ci95": [
+      0.0458,
+      0.1795
+     ],
+     "p_le_0": 0.0006
+    },
+    "ridge-random_rotation|absent": {
+     "diff": -0.0286,
+     "ci95": [
+      -0.0968,
+      0.0
+     ],
+     "p_le_0": 1.0
+    },
+    "rotation-token_id|all": {
+     "diff": 0.1064,
+     "ci95": [
+      0.0532,
+      0.1596
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-token_id|dark": {
+     "diff": 0.1242,
+     "ci95": [
+      0.0621,
+      0.1883
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-token_id|absent": {
+     "diff": 0.0286,
+     "ci95": [
+      0.0,
+      0.0952
+     ],
+     "p_le_0": 0.3704
+    },
+    "rotation-subject_bag|all": {
+     "diff": 0.0426,
+     "ci95": [
+      -0.0213,
+      0.1011
+     ],
+     "p_le_0": 0.1036
+    },
+    "rotation-subject_bag|dark": {
+     "diff": 0.0458,
+     "ci95": [
+      -0.027,
+      0.121
+     ],
+     "p_le_0": 0.135
+    },
+    "rotation-subject_bag|absent": {
+     "diff": 0.0286,
+     "ci95": [
+      0.0,
+      0.0952
+     ],
+     "p_le_0": 0.3704
+    },
+    "rotation-random_rotation|all": {
+     "diff": 0.0904,
+     "ci95": [
+      0.0372,
+      0.1489
+     ],
+     "p_le_0": 0.0008
+    },
+    "rotation-random_rotation|dark": {
+     "diff": 0.1111,
+     "ci95": [
+      0.0449,
+      0.1781
+     ],
+     "p_le_0": 0.0006
+    },
+    "rotation-random_rotation|absent": {
+     "diff": 0.0,
+     "ci95": [
+      -0.0811,
+      0.08
+     ],
+     "p_le_0": 0.6536
+    }
+   }
+  },
+  "qwen1.5b->qwen0.5b": {
+   "n_train_maps": 581,
+   "n_miss_val": 151,
+   "n_miss_test": 250,
+   "n_dark_test": 188,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 3,
+     "recipient_layer": 2,
+     "val": {
+      "ridge": {
+       "all": 0.1126,
+       "dark": 0.1092,
+       "absent": 0.125
+      },
+      "rotation": {
+       "all": 0.106,
+       "dark": 0.1008,
+       "absent": 0.125
+      },
+      "token_id": {
+       "all": 0.0795,
+       "dark": 0.0756,
+       "absent": 0.0938
+      },
+      "subject_bag": {
+       "all": 0.0993,
+       "dark": 0.0924,
+       "absent": 0.125
+      },
+      "random_rotation": {
+       "all": 0.0728,
+       "dark": 0.084,
+       "absent": 0.0312
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.092,
+       "dark": 0.0851,
+       "absent": 0.1129
+      },
+      "rotation": {
+       "all": 0.096,
+       "dark": 0.0957,
+       "absent": 0.0968
+      },
+      "token_id": {
+       "all": 0.056,
+       "dark": 0.0479,
+       "absent": 0.0806
+      },
+      "subject_bag": {
+       "all": 0.096,
+       "dark": 0.1064,
+       "absent": 0.0645
+      },
+      "random_rotation": {
+       "all": 0.064,
+       "dark": 0.0798,
+       "absent": 0.0161
+      }
+     }
+    },
+    "0.2": {
+     "donor_layer": 6,
+     "recipient_layer": 5,
+     "val": {
+      "ridge": {
+       "all": 0.1523,
+       "dark": 0.1345,
+       "absent": 0.2188
+      },
+      "rotation": {
+       "all": 0.1391,
+       "dark": 0.1345,
+       "absent": 0.1562
+      },
+      "token_id": {
+       "all": 0.0464,
+       "dark": 0.042,
+       "absent": 0.0625
+      },
+      "subject_bag": {
+       "all": 0.1258,
+       "dark": 0.1513,
+       "absent": 0.0312
+      },
+      "random_rotation": {
+       "all": 0.0596,
+       "dark": 0.0672,
+       "absent": 0.0312
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.144,
+       "dark": 0.1543,
+       "absent": 0.1129
+      },
+      "rotation": {
+       "all": 0.112,
+       "dark": 0.117,
+       "absent": 0.0968
+      },
+      "token_id": {
+       "all": 0.116,
+       "dark": 0.1383,
+       "absent": 0.0484
+      },
+      "subject_bag": {
+       "all": 0.148,
+       "dark": 0.1649,
+       "absent": 0.0968
+      },
+      "random_rotation": {
+       "all": 0.084,
+       "dark": 0.1011,
+       "absent": 0.0323
+      }
+     }
+    },
+    "0.3": {
+     "donor_layer": 8,
+     "recipient_layer": 7,
+     "val": {
+      "ridge": {
+       "all": 0.2053,
+       "dark": 0.1849,
+       "absent": 0.2812
+      },
+      "rotation": {
+       "all": 0.1523,
+       "dark": 0.1429,
+       "absent": 0.1875
+      },
+      "token_id": {
+       "all": 0.0795,
+       "dark": 0.084,
+       "absent": 0.0625
+      },
+      "subject_bag": {
+       "all": 0.1126,
+       "dark": 0.1429,
+       "absent": 0.0
+      },
+      "random_rotation": {
+       "all": 0.0728,
+       "dark": 0.084,
+       "absent": 0.0312
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.14,
+       "dark": 0.1383,
+       "absent": 0.1452
+      },
+      "rotation": {
+       "all": 0.14,
+       "dark": 0.1383,
+       "absent": 0.1452
+      },
+      "token_id": {
+       "all": 0.104,
+       "dark": 0.117,
+       "absent": 0.0645
+      },
+      "subject_bag": {
+       "all": 0.116,
+       "dark": 0.1277,
+       "absent": 0.0806
+      },
+      "random_rotation": {
+       "all": 0.06,
+       "dark": 0.0691,
+       "absent": 0.0323
+      }
+     }
+    },
+    "0.4": {
+     "donor_layer": 11,
+     "recipient_layer": 10,
+     "val": {
+      "ridge": {
+       "all": 0.2053,
+       "dark": 0.1849,
+       "absent": 0.2812
+      },
+      "rotation": {
+       "all": 0.1854,
+       "dark": 0.1597,
+       "absent": 0.2812
+      },
+      "token_id": {
+       "all": 0.0795,
+       "dark": 0.084,
+       "absent": 0.0625
+      },
+      "subject_bag": {
+       "all": 0.1258,
+       "dark": 0.1429,
+       "absent": 0.0625
+      },
+      "random_rotation": {
+       "all": 0.0596,
+       "dark": 0.0756,
+       "absent": 0.0
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.152,
+       "dark": 0.1489,
+       "absent": 0.1613
+      },
+      "rotation": {
+       "all": 0.168,
+       "dark": 0.1649,
+       "absent": 0.1774
+      },
+      "token_id": {
+       "all": 0.1,
+       "dark": 0.1117,
+       "absent": 0.0645
+      },
+      "subject_bag": {
+       "all": 0.108,
+       "dark": 0.1223,
+       "absent": 0.0645
+      },
+      "random_rotation": {
+       "all": 0.048,
+       "dark": 0.0426,
+       "absent": 0.0645
+      }
+     }
+    },
+    "0.5": {
+     "donor_layer": 14,
+     "recipient_layer": 12,
+     "val": {
+      "ridge": {
+       "all": 0.1722,
+       "dark": 0.1513,
+       "absent": 0.25
+      },
+      "rotation": {
+       "all": 0.1854,
+       "dark": 0.1597,
+       "absent": 0.2812
+      },
+      "token_id": {
+       "all": 0.0662,
+       "dark": 0.0672,
+       "absent": 0.0625
+      },
+      "subject_bag": {
+       "all": 0.1258,
+       "dark": 0.1261,
+       "absent": 0.125
+      },
+      "random_rotation": {
+       "all": 0.0728,
+       "dark": 0.084,
+       "absent": 0.0312
+      }
+     },
+     "test": {
+      "ridge": {
+       "all": 0.148,
+       "dark": 0.1543,
+       "absent": 0.129
+      },
+      "rotation": {
+       "all": 0.172,
+       "dark": 0.1702,
+       "absent": 0.1774
+      },
+      "token_id": {
+       "all": 0.088,
+       "dark": 0.0957,
+       "absent": 0.0645
+      },
+      "subject_bag": {
+       "all": 0.112,
+       "dark": 0.1223,
+       "absent": 0.0806
+      },
+      "random_rotation": {
+       "all": 0.064,
+       "dark": 0.0745,
+       "absent": 0.0323
+      }
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "ridge": {
+     "depth": 0.3,
+     "all": 0.14,
+     "dark": 0.1383,
+     "absent": 0.1452
+    },
+    "rotation": {
+     "depth": 0.4,
+     "all": 0.168,
+     "dark": 0.1649,
+     "absent": 0.1774
+    },
+    "token_id": {
+     "depth": 0.1,
+     "all": 0.056,
+     "dark": 0.0479,
+     "absent": 0.0806
+    },
+    "subject_bag": {
+     "depth": 0.2,
+     "all": 0.148,
+     "dark": 0.1649,
+     "absent": 0.0968
+    },
+    "random_rotation": {
+     "depth": 0.1,
+     "all": 0.064,
+     "dark": 0.0798,
+     "absent": 0.0161
+    }
+   },
+   "paired_bootstrap_test": {
+    "ridge-token_id|all": {
+     "diff": 0.084,
+     "ci95": [
+      0.044,
+      0.128
+     ],
+     "p_le_0": 0.0
+    },
+    "ridge-token_id|dark": {
+     "diff": 0.0904,
+     "ci95": [
+      0.0417,
+      0.1444
+     ],
+     "p_le_0": 0.0
+    },
+    "ridge-token_id|absent": {
+     "diff": 0.0645,
+     "ci95": [
+      0.0,
+      0.1455
+     ],
+     "p_le_0": 0.0662
+    },
+    "ridge-subject_bag|all": {
+     "diff": -0.008,
+     "ci95": [
+      -0.052,
+      0.036
+     ],
+     "p_le_0": 0.6796
+    },
+    "ridge-subject_bag|dark": {
+     "diff": -0.0266,
+     "ci95": [
+      -0.0794,
+      0.0262
+     ],
+     "p_le_0": 0.8716
+    },
+    "ridge-subject_bag|absent": {
+     "diff": 0.0484,
+     "ci95": [
+      -0.0172,
+      0.125
+     ],
+     "p_le_0": 0.1216
+    },
+    "ridge-random_rotation|all": {
+     "diff": 0.076,
+     "ci95": [
+      0.028,
+      0.124
+     ],
+     "p_le_0": 0.0002
+    },
+    "ridge-random_rotation|dark": {
+     "diff": 0.0585,
+     "ci95": [
+      0.0051,
+      0.1156
+     ],
+     "p_le_0": 0.0236
+    },
+    "ridge-random_rotation|absent": {
+     "diff": 0.129,
+     "ci95": [
+      0.0508,
+      0.2203
+     ],
+     "p_le_0": 0.0004
+    },
+    "rotation-token_id|all": {
+     "diff": 0.112,
+     "ci95": [
+      0.068,
+      0.16
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-token_id|dark": {
+     "diff": 0.117,
+     "ci95": [
+      0.065,
+      0.1719
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-token_id|absent": {
+     "diff": 0.0968,
+     "ci95": [
+      0.0,
+      0.197
+     ],
+     "p_le_0": 0.034
+    },
+    "rotation-subject_bag|all": {
+     "diff": 0.02,
+     "ci95": [
+      -0.028,
+      0.068
+     ],
+     "p_le_0": 0.2302
+    },
+    "rotation-subject_bag|dark": {
+     "diff": 0.0,
+     "ci95": [
+      -0.0608,
+      0.0576
+     ],
+     "p_le_0": 0.5412
+    },
+    "rotation-subject_bag|absent": {
+     "diff": 0.0806,
+     "ci95": [
+      0.0175,
+      0.1569
+     ],
+     "p_le_0": 0.0068
+    },
+    "rotation-random_rotation|all": {
+     "diff": 0.104,
+     "ci95": [
+      0.056,
+      0.152
+     ],
+     "p_le_0": 0.0
+    },
+    "rotation-random_rotation|dark": {
+     "diff": 0.0851,
+     "ci95": [
+      0.0275,
+      0.1429
+     ],
+     "p_le_0": 0.0008
+    },
+    "rotation-random_rotation|absent": {
+     "diff": 0.1613,
+     "ci95": [
+      0.0769,
+      0.2586
+     ],
+     "p_le_0": 0.0
+    }
+   }
+  }
+ }
+}

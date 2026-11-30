@@ -1,0 +1,1431 @@
+{
+ "setup": {
+  "models": {
+   "qwen3b": "Qwen/Qwen2.5-3B-Instruct",
+   "qwen1.5b": "Qwen/Qwen2.5-1.5B-Instruct",
+   "qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "pairs": [
+   [
+    "qwen1.5b",
+    "qwen0.5b"
+   ],
+   [
+    "qwen3b",
+    "qwen1.5b"
+   ],
+   [
+    "qwen1.5b",
+    "qwen3b"
+   ],
+   [
+    "qwen3b",
+    "qwen0.5b"
+   ],
+   [
+    "qwen0.5b",
+    "qwen3b"
+   ]
+  ],
+  "depths": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.7
+  ],
+  "per_relation": 200,
+  "n_facts": 6555
+ },
+ "knows": {
+  "qwen3b": 1167,
+  "qwen1.5b": 986,
+  "qwen0.5b": 597
+ },
+ "pairs": {
+  "qwen1.5b->qwen0.5b": {
+   "n_known_both": 489,
+   "n_train": 307,
+   "n_val": 64,
+   "n_test": 117,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 3,
+     "recipient_layer": 2,
+     "key_r2_test": {
+      "ridge": 0.2541,
+      "rotation": -0.0116,
+      "token_id": 0.2392,
+      "subject_bag": 0.0603
+     },
+     "cka_train": 0.8252,
+     "ridge_r2_val": 0.2152,
+     "val": {
+      "self": 0.1406,
+      "ridge": 0.1406,
+      "rotation": 0.0938,
+      "token_id": 0.0938,
+      "subject_bag": 0.1094,
+      "random_rotation": 0.0156,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.1795,
+      "ridge": 0.094,
+      "rotation": 0.0684,
+      "token_id": 0.1111,
+      "subject_bag": 0.0769,
+      "random_rotation": 0.0342,
+      "other_fact": 0.0085
+     }
+    },
+    "0.2": {
+     "donor_layer": 6,
+     "recipient_layer": 5,
+     "key_r2_test": {
+      "ridge": 0.2887,
+      "rotation": -3.8873,
+      "token_id": 0.1379,
+      "subject_bag": 0.0851
+     },
+     "cka_train": 0.8201,
+     "ridge_r2_val": 0.2327,
+     "val": {
+      "self": 0.3125,
+      "ridge": 0.2188,
+      "rotation": 0.1562,
+      "token_id": 0.1406,
+      "subject_bag": 0.1719,
+      "random_rotation": 0.0312,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.2991,
+      "ridge": 0.188,
+      "rotation": 0.1538,
+      "token_id": 0.094,
+      "subject_bag": 0.1624,
+      "random_rotation": 0.0598,
+      "other_fact": 0.0085
+     }
+    },
+    "0.3": {
+     "donor_layer": 8,
+     "recipient_layer": 7,
+     "key_r2_test": {
+      "ridge": 0.3644,
+      "rotation": -5.5695,
+      "token_id": 0.1557,
+      "subject_bag": 0.116
+     },
+     "cka_train": 0.8611,
+     "ridge_r2_val": 0.3054,
+     "val": {
+      "self": 0.3438,
+      "ridge": 0.2656,
+      "rotation": 0.2188,
+      "token_id": 0.1562,
+      "subject_bag": 0.1562,
+      "random_rotation": 0.0156,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3333,
+      "ridge": 0.2821,
+      "rotation": 0.1795,
+      "token_id": 0.1111,
+      "subject_bag": 0.1538,
+      "random_rotation": 0.0598,
+      "other_fact": 0.0
+     }
+    },
+    "0.4": {
+     "donor_layer": 11,
+     "recipient_layer": 10,
+     "key_r2_test": {
+      "ridge": 0.4101,
+      "rotation": -12.0612,
+      "token_id": 0.1693,
+      "subject_bag": 0.1528
+     },
+     "cka_train": 0.8505,
+     "ridge_r2_val": 0.356,
+     "val": {
+      "self": 0.3438,
+      "ridge": 0.2812,
+      "rotation": 0.2344,
+      "token_id": 0.1562,
+      "subject_bag": 0.1562,
+      "random_rotation": 0.0,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3162,
+      "ridge": 0.2735,
+      "rotation": 0.2051,
+      "token_id": 0.1026,
+      "subject_bag": 0.1453,
+      "random_rotation": 0.0342,
+      "other_fact": 0.0085
+     }
+    },
+    "0.5": {
+     "donor_layer": 14,
+     "recipient_layer": 12,
+     "key_r2_test": {
+      "ridge": 0.4257,
+      "rotation": -13.1385,
+      "token_id": 0.1764,
+      "subject_bag": 0.1504
+     },
+     "cka_train": 0.8898,
+     "ridge_r2_val": 0.3719,
+     "val": {
+      "self": 0.3281,
+      "ridge": 0.2812,
+      "rotation": 0.2031,
+      "token_id": 0.125,
+      "subject_bag": 0.1562,
+      "random_rotation": 0.0,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.2906,
+      "ridge": 0.2479,
+      "rotation": 0.1795,
+      "token_id": 0.1111,
+      "subject_bag": 0.1709,
+      "random_rotation": 0.0342,
+      "other_fact": 0.0085
+     }
+    },
+    "0.7": {
+     "donor_layer": 20,
+     "recipient_layer": 17,
+     "key_r2_test": {
+      "ridge": 0.4739,
+      "rotation": 0.2509,
+      "token_id": 0.1646,
+      "subject_bag": 0.1712
+     },
+     "cka_train": 0.8729,
+     "ridge_r2_val": 0.4071,
+     "val": {
+      "self": 0.2969,
+      "ridge": 0.25,
+      "rotation": 0.25,
+      "token_id": 0.125,
+      "subject_bag": 0.1406,
+      "random_rotation": 0.0,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.2479,
+      "ridge": 0.1709,
+      "rotation": 0.188,
+      "token_id": 0.0684,
+      "subject_bag": 0.1282,
+      "random_rotation": 0.0342,
+      "other_fact": 0.0085
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "self": {
+     "depth": 0.3,
+     "acc": 0.3333
+    },
+    "ridge": {
+     "depth": 0.4,
+     "acc": 0.2735
+    },
+    "rotation": {
+     "depth": 0.7,
+     "acc": 0.188
+    },
+    "token_id": {
+     "depth": 0.3,
+     "acc": 0.1111
+    },
+    "subject_bag": {
+     "depth": 0.2,
+     "acc": 0.1624
+    },
+    "random_rotation": {
+     "depth": 0.2,
+     "acc": 0.0598
+    },
+    "other_fact": {
+     "depth": 0.1,
+     "acc": 0.0085
+    }
+   },
+   "share_of_self": {
+    "self": 1.0,
+    "ridge": 0.821,
+    "rotation": 0.564,
+    "token_id": 0.333,
+    "subject_bag": 0.487,
+    "random_rotation": 0.179,
+    "other_fact": 0.026
+   },
+   "layer_choice": {
+    "ridge": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.2735
+     },
+     "by_cka": {
+      "depth": 0.5,
+      "acc": 0.2479
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.1709
+     }
+    },
+    "rotation": {
+     "by_transfer": {
+      "depth": 0.7,
+      "acc": 0.188
+     },
+     "by_cka": {
+      "depth": 0.5,
+      "acc": 0.1795
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.188
+     }
+    }
+   }
+  },
+  "qwen3b->qwen1.5b": {
+   "n_known_both": 763,
+   "n_train": 460,
+   "n_val": 105,
+   "n_test": 197,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 4,
+     "recipient_layer": 3,
+     "key_r2_test": {
+      "ridge": 0.2446,
+      "rotation": -0.0289,
+      "token_id": 0.1243,
+      "subject_bag": 0.0362
+     },
+     "cka_train": 0.8443,
+     "ridge_r2_val": 0.2204,
+     "val": {
+      "self": 0.3143,
+      "ridge": 0.0667,
+      "rotation": 0.0762,
+      "token_id": 0.0571,
+      "subject_bag": 0.0952,
+      "random_rotation": 0.019,
+      "other_fact": 0.019
+     },
+     "test": {
+      "self": 0.2995,
+      "ridge": 0.0863,
+      "rotation": 0.0863,
+      "token_id": 0.0812,
+      "subject_bag": 0.066,
+      "random_rotation": 0.0102,
+      "other_fact": 0.0051
+     }
+    },
+    "0.2": {
+     "donor_layer": 7,
+     "recipient_layer": 6,
+     "key_r2_test": {
+      "ridge": 0.1537,
+      "rotation": -0.192,
+      "token_id": 0.019,
+      "subject_bag": -0.0065
+     },
+     "cka_train": 0.8066,
+     "ridge_r2_val": 0.1181,
+     "val": {
+      "self": 0.4952,
+      "ridge": 0.1524,
+      "rotation": 0.0667,
+      "token_id": 0.0857,
+      "subject_bag": 0.1714,
+      "random_rotation": 0.019,
+      "other_fact": 0.0095
+     },
+     "test": {
+      "self": 0.3909,
+      "ridge": 0.1472,
+      "rotation": 0.1371,
+      "token_id": 0.0609,
+      "subject_bag": 0.1168,
+      "random_rotation": 0.0355,
+      "other_fact": 0.0051
+     }
+    },
+    "0.3": {
+     "donor_layer": 11,
+     "recipient_layer": 8,
+     "key_r2_test": {
+      "ridge": 0.2791,
+      "rotation": -4.8134,
+      "token_id": 0.0379,
+      "subject_bag": 0.0324
+     },
+     "cka_train": 0.8433,
+     "ridge_r2_val": 0.2559,
+     "val": {
+      "self": 0.5143,
+      "ridge": 0.3238,
+      "rotation": 0.2095,
+      "token_id": 0.1048,
+      "subject_bag": 0.1905,
+      "random_rotation": 0.0381,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4061,
+      "ridge": 0.3147,
+      "rotation": 0.1777,
+      "token_id": 0.1117,
+      "subject_bag": 0.1726,
+      "random_rotation": 0.0609,
+      "other_fact": 0.0051
+     }
+    },
+    "0.4": {
+     "donor_layer": 14,
+     "recipient_layer": 11,
+     "key_r2_test": {
+      "ridge": 0.3769,
+      "rotation": 0.0442,
+      "token_id": 0.0572,
+      "subject_bag": 0.0597
+     },
+     "cka_train": 0.8444,
+     "ridge_r2_val": 0.3573,
+     "val": {
+      "self": 0.5238,
+      "ridge": 0.4095,
+      "rotation": 0.381,
+      "token_id": 0.1143,
+      "subject_bag": 0.181,
+      "random_rotation": 0.0381,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4162,
+      "ridge": 0.3401,
+      "rotation": 0.3299,
+      "token_id": 0.1015,
+      "subject_bag": 0.198,
+      "random_rotation": 0.0711,
+      "other_fact": 0.0051
+     }
+    },
+    "0.5": {
+     "donor_layer": 18,
+     "recipient_layer": 14,
+     "key_r2_test": {
+      "ridge": 0.3998,
+      "rotation": -2.4628,
+      "token_id": 0.0768,
+      "subject_bag": 0.0885
+     },
+     "cka_train": 0.8885,
+     "ridge_r2_val": 0.3794,
+     "val": {
+      "self": 0.4857,
+      "ridge": 0.3429,
+      "rotation": 0.2762,
+      "token_id": 0.1238,
+      "subject_bag": 0.1714,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3706,
+      "ridge": 0.2741,
+      "rotation": 0.2792,
+      "token_id": 0.0812,
+      "subject_bag": 0.1675,
+      "random_rotation": 0.0355,
+      "other_fact": 0.0102
+     }
+    },
+    "0.7": {
+     "donor_layer": 25,
+     "recipient_layer": 20,
+     "key_r2_test": {
+      "ridge": 0.4135,
+      "rotation": 0.1899,
+      "token_id": 0.0704,
+      "subject_bag": 0.0939
+     },
+     "cka_train": 0.89,
+     "ridge_r2_val": 0.402,
+     "val": {
+      "self": 0.4,
+      "ridge": 0.2762,
+      "rotation": 0.3048,
+      "token_id": 0.0952,
+      "subject_bag": 0.1238,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3198,
+      "ridge": 0.1878,
+      "rotation": 0.2132,
+      "token_id": 0.066,
+      "subject_bag": 0.1066,
+      "random_rotation": 0.0609,
+      "other_fact": 0.0051
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "self": {
+     "depth": 0.4,
+     "acc": 0.4162
+    },
+    "ridge": {
+     "depth": 0.4,
+     "acc": 0.3401
+    },
+    "rotation": {
+     "depth": 0.4,
+     "acc": 0.3299
+    },
+    "token_id": {
+     "depth": 0.5,
+     "acc": 0.0812
+    },
+    "subject_bag": {
+     "depth": 0.3,
+     "acc": 0.1726
+    },
+    "random_rotation": {
+     "depth": 0.3,
+     "acc": 0.0609
+    },
+    "other_fact": {
+     "depth": 0.1,
+     "acc": 0.0051
+    }
+   },
+   "share_of_self": {
+    "self": 1.0,
+    "ridge": 0.817,
+    "rotation": 0.793,
+    "token_id": 0.195,
+    "subject_bag": 0.415,
+    "random_rotation": 0.146,
+    "other_fact": 0.012
+   },
+   "layer_choice": {
+    "ridge": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.3401
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.1878
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.1878
+     }
+    },
+    "rotation": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.3299
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.2132
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.2132
+     }
+    }
+   },
+   "compression": {
+    "depth": 0.4,
+    "full_rotation_acc": 0.3299,
+    "by_k": {
+     "16": {
+      "acc": 0.1827,
+      "share_of_full": 0.554
+     },
+     "32": {
+      "acc": 0.2234,
+      "share_of_full": 0.677
+     },
+     "64": {
+      "acc": 0.2792,
+      "share_of_full": 0.846
+     },
+     "128": {
+      "acc": 0.3147,
+      "share_of_full": 0.954
+     },
+     "256": {
+      "acc": 0.3096,
+      "share_of_full": 0.939
+     }
+    }
+   }
+  },
+  "qwen1.5b->qwen3b": {
+   "n_known_both": 763,
+   "n_train": 460,
+   "n_val": 105,
+   "n_test": 198,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 3,
+     "recipient_layer": 4,
+     "key_r2_test": {
+      "ridge": 0.3633,
+      "rotation": -0.0724,
+      "token_id": 0.245,
+      "subject_bag": 0.1288
+     },
+     "cka_train": 0.8443,
+     "ridge_r2_val": 0.3566,
+     "val": {
+      "self": 0.181,
+      "ridge": 0.0571,
+      "rotation": 0.0571,
+      "token_id": 0.0286,
+      "subject_bag": 0.0571,
+      "random_rotation": 0.0381,
+      "other_fact": 0.0095
+     },
+     "test": {
+      "self": 0.202,
+      "ridge": 0.0657,
+      "rotation": 0.0606,
+      "token_id": 0.0505,
+      "subject_bag": 0.0657,
+      "random_rotation": 0.0152,
+      "other_fact": 0.0101
+     }
+    },
+    "0.2": {
+     "donor_layer": 6,
+     "recipient_layer": 7,
+     "key_r2_test": {
+      "ridge": 0.1423,
+      "rotation": -0.3575,
+      "token_id": 0.0468,
+      "subject_bag": 0.0169
+     },
+     "cka_train": 0.8066,
+     "ridge_r2_val": 0.1091,
+     "val": {
+      "self": 0.3143,
+      "ridge": 0.1143,
+      "rotation": 0.0762,
+      "token_id": 0.0571,
+      "subject_bag": 0.0762,
+      "random_rotation": 0.0286,
+      "other_fact": 0.0095
+     },
+     "test": {
+      "self": 0.3384,
+      "ridge": 0.101,
+      "rotation": 0.0859,
+      "token_id": 0.0556,
+      "subject_bag": 0.0758,
+      "random_rotation": 0.0051,
+      "other_fact": 0.0051
+     }
+    },
+    "0.3": {
+     "donor_layer": 8,
+     "recipient_layer": 11,
+     "key_r2_test": {
+      "ridge": 0.1227,
+      "rotation": -0.245,
+      "token_id": -0.0435,
+      "subject_bag": -0.0429
+     },
+     "cka_train": 0.8433,
+     "ridge_r2_val": 0.088,
+     "val": {
+      "self": 0.4286,
+      "ridge": 0.2571,
+      "rotation": 0.2952,
+      "token_id": 0.0571,
+      "subject_bag": 0.1143,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4697,
+      "ridge": 0.2374,
+      "rotation": 0.2525,
+      "token_id": 0.0505,
+      "subject_bag": 0.1465,
+      "random_rotation": 0.0202,
+      "other_fact": 0.0
+     }
+    },
+    "0.4": {
+     "donor_layer": 11,
+     "recipient_layer": 14,
+     "key_r2_test": {
+      "ridge": 0.2182,
+      "rotation": -0.0546,
+      "token_id": -0.0051,
+      "subject_bag": 0.0031
+     },
+     "cka_train": 0.8444,
+     "ridge_r2_val": 0.201,
+     "val": {
+      "self": 0.4286,
+      "ridge": 0.3714,
+      "rotation": 0.4,
+      "token_id": 0.1143,
+      "subject_bag": 0.1238,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4394,
+      "ridge": 0.3384,
+      "rotation": 0.3485,
+      "token_id": 0.0606,
+      "subject_bag": 0.1162,
+      "random_rotation": 0.0051,
+      "other_fact": 0.0051
+     }
+    },
+    "0.5": {
+     "donor_layer": 14,
+     "recipient_layer": 18,
+     "key_r2_test": {
+      "ridge": 0.3431,
+      "rotation": 0.0938,
+      "token_id": 0.0365,
+      "subject_bag": 0.0532
+     },
+     "cka_train": 0.8885,
+     "ridge_r2_val": 0.3342,
+     "val": {
+      "self": 0.4857,
+      "ridge": 0.4667,
+      "rotation": 0.4,
+      "token_id": 0.0952,
+      "subject_bag": 0.1619,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4394,
+      "ridge": 0.3333,
+      "rotation": 0.298,
+      "token_id": 0.0859,
+      "subject_bag": 0.1869,
+      "random_rotation": 0.0354,
+      "other_fact": 0.0
+     }
+    },
+    "0.7": {
+     "donor_layer": 20,
+     "recipient_layer": 25,
+     "key_r2_test": {
+      "ridge": 0.3719,
+      "rotation": 0.1551,
+      "token_id": 0.0393,
+      "subject_bag": 0.072
+     },
+     "cka_train": 0.89,
+     "ridge_r2_val": 0.3619,
+     "val": {
+      "self": 0.4857,
+      "ridge": 0.3238,
+      "rotation": 0.3048,
+      "token_id": 0.0952,
+      "subject_bag": 0.1524,
+      "random_rotation": 0.019,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3535,
+      "ridge": 0.2323,
+      "rotation": 0.2475,
+      "token_id": 0.0707,
+      "subject_bag": 0.0909,
+      "random_rotation": 0.0354,
+      "other_fact": 0.0
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "self": {
+     "depth": 0.5,
+     "acc": 0.4394
+    },
+    "ridge": {
+     "depth": 0.5,
+     "acc": 0.3333
+    },
+    "rotation": {
+     "depth": 0.4,
+     "acc": 0.3485
+    },
+    "token_id": {
+     "depth": 0.4,
+     "acc": 0.0606
+    },
+    "subject_bag": {
+     "depth": 0.5,
+     "acc": 0.1869
+    },
+    "random_rotation": {
+     "depth": 0.1,
+     "acc": 0.0152
+    },
+    "other_fact": {
+     "depth": 0.1,
+     "acc": 0.0101
+    }
+   },
+   "share_of_self": {
+    "self": 1.0,
+    "ridge": 0.759,
+    "rotation": 0.793,
+    "token_id": 0.138,
+    "subject_bag": 0.425,
+    "random_rotation": 0.035,
+    "other_fact": 0.023
+   },
+   "layer_choice": {
+    "ridge": {
+     "by_transfer": {
+      "depth": 0.5,
+      "acc": 0.3333
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.2323
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.2323
+     }
+    },
+    "rotation": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.3485
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.2475
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.2475
+     }
+    }
+   }
+  },
+  "qwen3b->qwen0.5b": {
+   "n_known_both": 477,
+   "n_train": 298,
+   "n_val": 64,
+   "n_test": 114,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 4,
+     "recipient_layer": 2,
+     "key_r2_test": {
+      "ridge": 0.2644,
+      "rotation": -0.3676,
+      "token_id": 0.243,
+      "subject_bag": 0.0518,
+      "ridge_chain": 0.1918,
+      "rotation_chain": -0.0038
+     },
+     "cka_train": 0.8104,
+     "ridge_r2_val": 0.2297,
+     "val": {
+      "self": 0.1406,
+      "ridge": 0.1406,
+      "rotation": 0.0781,
+      "token_id": 0.0625,
+      "subject_bag": 0.125,
+      "random_rotation": 0.0,
+      "other_fact": 0.0156,
+      "ridge_chain": 0.0938,
+      "rotation_chain": 0.0156
+     },
+     "test": {
+      "self": 0.2105,
+      "ridge": 0.1404,
+      "rotation": 0.1579,
+      "token_id": 0.0877,
+      "subject_bag": 0.1053,
+      "random_rotation": 0.0175,
+      "other_fact": 0.0,
+      "ridge_chain": 0.0877,
+      "rotation_chain": 0.0088
+     }
+    },
+    "0.2": {
+     "donor_layer": 7,
+     "recipient_layer": 5,
+     "key_r2_test": {
+      "ridge": 0.2705,
+      "rotation": -1.8062,
+      "token_id": 0.1317,
+      "subject_bag": 0.0767,
+      "ridge_chain": 0.1476,
+      "rotation_chain": -1.0873
+     },
+     "cka_train": 0.7667,
+     "ridge_r2_val": 0.2033,
+     "val": {
+      "self": 0.3594,
+      "ridge": 0.125,
+      "rotation": 0.1406,
+      "token_id": 0.0938,
+      "subject_bag": 0.1094,
+      "random_rotation": 0.0,
+      "other_fact": 0.0,
+      "ridge_chain": 0.0625,
+      "rotation_chain": 0.1406
+     },
+     "test": {
+      "self": 0.3421,
+      "ridge": 0.193,
+      "rotation": 0.1404,
+      "token_id": 0.1053,
+      "subject_bag": 0.2193,
+      "random_rotation": 0.0439,
+      "other_fact": 0.0088,
+      "ridge_chain": 0.0702,
+      "rotation_chain": 0.1491
+     }
+    },
+    "0.3": {
+     "donor_layer": 11,
+     "recipient_layer": 7,
+     "key_r2_test": {
+      "ridge": 0.3488,
+      "rotation": 0.0926,
+      "token_id": 0.1449,
+      "subject_bag": 0.1138,
+      "ridge_chain": 0.2356,
+      "rotation_chain": -45001.9665
+     },
+     "cka_train": 0.7991,
+     "ridge_r2_val": 0.29,
+     "val": {
+      "self": 0.3594,
+      "ridge": 0.25,
+      "rotation": 0.2344,
+      "token_id": 0.0938,
+      "subject_bag": 0.1719,
+      "random_rotation": 0.0312,
+      "other_fact": 0.0,
+      "ridge_chain": 0.1094,
+      "rotation_chain": 0.0469
+     },
+     "test": {
+      "self": 0.3421,
+      "ridge": 0.2632,
+      "rotation": 0.2193,
+      "token_id": 0.1316,
+      "subject_bag": 0.1316,
+      "random_rotation": 0.0614,
+      "other_fact": 0.0175,
+      "ridge_chain": 0.1404,
+      "rotation_chain": 0.0614
+     }
+    },
+    "0.4": {
+     "donor_layer": 14,
+     "recipient_layer": 10,
+     "key_r2_test": {
+      "ridge": 0.3962,
+      "rotation": -5.35,
+      "token_id": 0.1583,
+      "subject_bag": 0.1503,
+      "ridge_chain": 0.2944,
+      "rotation_chain": -13784.4696
+     },
+     "cka_train": 0.8311,
+     "ridge_r2_val": 0.3405,
+     "val": {
+      "self": 0.4062,
+      "ridge": 0.2969,
+      "rotation": 0.3281,
+      "token_id": 0.1094,
+      "subject_bag": 0.1406,
+      "random_rotation": 0.0,
+      "other_fact": 0.0,
+      "ridge_chain": 0.1875,
+      "rotation_chain": 0.0781
+     },
+     "test": {
+      "self": 0.3421,
+      "ridge": 0.2105,
+      "rotation": 0.2105,
+      "token_id": 0.1491,
+      "subject_bag": 0.1754,
+      "random_rotation": 0.0263,
+      "other_fact": 0.0175,
+      "ridge_chain": 0.1667,
+      "rotation_chain": 0.0965
+     }
+    },
+    "0.5": {
+     "donor_layer": 18,
+     "recipient_layer": 12,
+     "key_r2_test": {
+      "ridge": 0.3913,
+      "rotation": -10.1257,
+      "token_id": 0.1675,
+      "subject_bag": 0.1467,
+      "ridge_chain": 0.3113,
+      "rotation_chain": -27831.7652
+     },
+     "cka_train": 0.8563,
+     "ridge_r2_val": 0.3369,
+     "val": {
+      "self": 0.375,
+      "ridge": 0.2969,
+      "rotation": 0.2656,
+      "token_id": 0.125,
+      "subject_bag": 0.1562,
+      "random_rotation": 0.0,
+      "other_fact": 0.0,
+      "ridge_chain": 0.1875,
+      "rotation_chain": 0.0938
+     },
+     "test": {
+      "self": 0.3158,
+      "ridge": 0.2632,
+      "rotation": 0.2018,
+      "token_id": 0.114,
+      "subject_bag": 0.1754,
+      "random_rotation": 0.0439,
+      "other_fact": 0.0088,
+      "ridge_chain": 0.1579,
+      "rotation_chain": 0.0877
+     }
+    },
+    "0.7": {
+     "donor_layer": 25,
+     "recipient_layer": 17,
+     "key_r2_test": {
+      "ridge": 0.4387,
+      "rotation": 0.2208,
+      "token_id": 0.1483,
+      "subject_bag": 0.171,
+      "ridge_chain": 0.3931,
+      "rotation_chain": -12241.4863
+     },
+     "cka_train": 0.871,
+     "ridge_r2_val": 0.3649,
+     "val": {
+      "self": 0.3438,
+      "ridge": 0.25,
+      "rotation": 0.2344,
+      "token_id": 0.1406,
+      "subject_bag": 0.1719,
+      "random_rotation": 0.0,
+      "other_fact": 0.0,
+      "ridge_chain": 0.1094,
+      "rotation_chain": 0.125
+     },
+     "test": {
+      "self": 0.2544,
+      "ridge": 0.193,
+      "rotation": 0.2193,
+      "token_id": 0.0702,
+      "subject_bag": 0.1316,
+      "random_rotation": 0.0175,
+      "other_fact": 0.0263,
+      "ridge_chain": 0.1228,
+      "rotation_chain": 0.1053
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "self": {
+     "depth": 0.4,
+     "acc": 0.3421
+    },
+    "ridge": {
+     "depth": 0.4,
+     "acc": 0.2105
+    },
+    "rotation": {
+     "depth": 0.4,
+     "acc": 0.2105
+    },
+    "token_id": {
+     "depth": 0.7,
+     "acc": 0.0702
+    },
+    "subject_bag": {
+     "depth": 0.3,
+     "acc": 0.1316
+    },
+    "random_rotation": {
+     "depth": 0.3,
+     "acc": 0.0614
+    },
+    "other_fact": {
+     "depth": 0.1,
+     "acc": 0.0
+    },
+    "ridge_chain": {
+     "depth": 0.4,
+     "acc": 0.1667
+    },
+    "rotation_chain": {
+     "depth": 0.2,
+     "acc": 0.1491
+    }
+   },
+   "share_of_self": {
+    "self": 1.0,
+    "ridge": 0.615,
+    "rotation": 0.615,
+    "token_id": 0.205,
+    "subject_bag": 0.385,
+    "random_rotation": 0.179,
+    "other_fact": 0.0,
+    "ridge_chain": 0.487,
+    "rotation_chain": 0.436
+   },
+   "layer_choice": {
+    "ridge": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.2105
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.193
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.193
+     }
+    },
+    "rotation": {
+     "by_transfer": {
+      "depth": 0.4,
+      "acc": 0.2105
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.2193
+     },
+     "by_key_r2": {
+      "depth": 0.7,
+      "acc": 0.2193
+     }
+    }
+   },
+   "compression": {
+    "depth": 0.4,
+    "full_rotation_acc": 0.2105,
+    "by_k": {
+     "16": {
+      "acc": 0.1316,
+      "share_of_full": 0.625
+     },
+     "32": {
+      "acc": 0.193,
+      "share_of_full": 0.917
+     },
+     "64": {
+      "acc": 0.2368,
+      "share_of_full": 1.125
+     },
+     "128": {
+      "acc": 0.2368,
+      "share_of_full": 1.125
+     },
+     "256": {
+      "acc": 0.2193,
+      "share_of_full": 1.042
+     }
+    }
+   }
+  },
+  "qwen0.5b->qwen3b": {
+   "n_known_both": 477,
+   "n_train": 298,
+   "n_val": 65,
+   "n_test": 114,
+   "by_depth": {
+    "0.1": {
+     "donor_layer": 2,
+     "recipient_layer": 4,
+     "key_r2_test": {
+      "ridge": 0.3079,
+      "rotation": -0.1113,
+      "token_id": 0.2176,
+      "subject_bag": 0.1058
+     },
+     "cka_train": 0.8104,
+     "ridge_r2_val": 0.3003,
+     "val": {
+      "self": 0.2923,
+      "ridge": 0.0769,
+      "rotation": 0.0923,
+      "token_id": 0.0308,
+      "subject_bag": 0.0615,
+      "random_rotation": 0.0154,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.1754,
+      "ridge": 0.0614,
+      "rotation": 0.0263,
+      "token_id": 0.0351,
+      "subject_bag": 0.0526,
+      "random_rotation": 0.0088,
+      "other_fact": 0.0263
+     }
+    },
+    "0.2": {
+     "donor_layer": 5,
+     "recipient_layer": 7,
+     "key_r2_test": {
+      "ridge": 0.1155,
+      "rotation": -0.281,
+      "token_id": 0.049,
+      "subject_bag": 0.0085
+     },
+     "cka_train": 0.7667,
+     "ridge_r2_val": 0.0568,
+     "val": {
+      "self": 0.4769,
+      "ridge": 0.1385,
+      "rotation": 0.1692,
+      "token_id": 0.1077,
+      "subject_bag": 0.0769,
+      "random_rotation": 0.0154,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.307,
+      "ridge": 0.0877,
+      "rotation": 0.1053,
+      "token_id": 0.0351,
+      "subject_bag": 0.0877,
+      "random_rotation": 0.0175,
+      "other_fact": 0.0263
+     }
+    },
+    "0.3": {
+     "donor_layer": 7,
+     "recipient_layer": 11,
+     "key_r2_test": {
+      "ridge": 0.0905,
+      "rotation": -0.2218,
+      "token_id": -0.0393,
+      "subject_bag": -0.0381
+     },
+     "cka_train": 0.7991,
+     "ridge_r2_val": 0.035,
+     "val": {
+      "self": 0.4615,
+      "ridge": 0.3077,
+      "rotation": 0.3231,
+      "token_id": 0.0769,
+      "subject_bag": 0.1538,
+      "random_rotation": 0.0154,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4298,
+      "ridge": 0.2719,
+      "rotation": 0.2281,
+      "token_id": 0.0877,
+      "subject_bag": 0.1404,
+      "random_rotation": 0.0088,
+      "other_fact": 0.0088
+     }
+    },
+    "0.4": {
+     "donor_layer": 10,
+     "recipient_layer": 14,
+     "key_r2_test": {
+      "ridge": 0.1591,
+      "rotation": -6.5156,
+      "token_id": -0.0067,
+      "subject_bag": 0.0023
+     },
+     "cka_train": 0.8311,
+     "ridge_r2_val": 0.1281,
+     "val": {
+      "self": 0.4462,
+      "ridge": 0.2615,
+      "rotation": 0.2308,
+      "token_id": 0.0923,
+      "subject_bag": 0.1231,
+      "random_rotation": 0.0154,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4561,
+      "ridge": 0.2632,
+      "rotation": 0.1667,
+      "token_id": 0.0877,
+      "subject_bag": 0.1754,
+      "random_rotation": 0.0439,
+      "other_fact": 0.0175
+     }
+    },
+    "0.5": {
+     "donor_layer": 12,
+     "recipient_layer": 18,
+     "key_r2_test": {
+      "ridge": 0.262,
+      "rotation": 0.0305,
+      "token_id": 0.026,
+      "subject_bag": 0.0479
+     },
+     "cka_train": 0.8563,
+     "ridge_r2_val": 0.2364,
+     "val": {
+      "self": 0.4923,
+      "ridge": 0.3538,
+      "rotation": 0.3077,
+      "token_id": 0.0462,
+      "subject_bag": 0.1385,
+      "random_rotation": 0.0462,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.4649,
+      "ridge": 0.2105,
+      "rotation": 0.2281,
+      "token_id": 0.1228,
+      "subject_bag": 0.2018,
+      "random_rotation": 0.0263,
+      "other_fact": 0.0175
+     }
+    },
+    "0.7": {
+     "donor_layer": 17,
+     "recipient_layer": 25,
+     "key_r2_test": {
+      "ridge": 0.3181,
+      "rotation": -2.8649,
+      "token_id": 0.035,
+      "subject_bag": 0.0685
+     },
+     "cka_train": 0.871,
+     "ridge_r2_val": 0.2668,
+     "val": {
+      "self": 0.4154,
+      "ridge": 0.3538,
+      "rotation": 0.2923,
+      "token_id": 0.0462,
+      "subject_bag": 0.1231,
+      "random_rotation": 0.0154,
+      "other_fact": 0.0
+     },
+     "test": {
+      "self": 0.3772,
+      "ridge": 0.1842,
+      "rotation": 0.1842,
+      "token_id": 0.0877,
+      "subject_bag": 0.1842,
+      "random_rotation": 0.0439,
+      "other_fact": 0.0088
+     }
+    }
+   },
+   "test_at_best_val_depth": {
+    "self": {
+     "depth": 0.5,
+     "acc": 0.4649
+    },
+    "ridge": {
+     "depth": 0.5,
+     "acc": 0.2105
+    },
+    "rotation": {
+     "depth": 0.3,
+     "acc": 0.2281
+    },
+    "token_id": {
+     "depth": 0.2,
+     "acc": 0.0351
+    },
+    "subject_bag": {
+     "depth": 0.3,
+     "acc": 0.1404
+    },
+    "random_rotation": {
+     "depth": 0.5,
+     "acc": 0.0263
+    },
+    "other_fact": {
+     "depth": 0.1,
+     "acc": 0.0263
+    }
+   },
+   "share_of_self": {
+    "self": 1.0,
+    "ridge": 0.453,
+    "rotation": 0.491,
+    "token_id": 0.076,
+    "subject_bag": 0.302,
+    "random_rotation": 0.057,
+    "other_fact": 0.057
+   },
+   "layer_choice": {
+    "ridge": {
+     "by_transfer": {
+      "depth": 0.5,
+      "acc": 0.2105
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.1842
+     },
+     "by_key_r2": {
+      "depth": 0.1,
+      "acc": 0.0614
+     }
+    },
+    "rotation": {
+     "by_transfer": {
+      "depth": 0.3,
+      "acc": 0.2281
+     },
+     "by_cka": {
+      "depth": 0.7,
+      "acc": 0.1842
+     },
+     "by_key_r2": {
+      "depth": 0.1,
+      "acc": 0.0263
+     }
+    }
+   }
+  }
+ }
+}

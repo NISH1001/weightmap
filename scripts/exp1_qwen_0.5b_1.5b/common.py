@@ -3,7 +3,7 @@
 Nothing in this project trains or fine-tunes a model. Every step is forward passes, sampling,
 or closed-form linear algebra.
 """
-import json, random, re, string, time
+import json, os, random, re, string, time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -14,9 +14,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
 DTYPE = torch.bfloat16
 S_NAME = "Qwen/Qwen2.5-0.5B-Instruct"   # small model S (24 layers, d=896)
-L_NAME = "Qwen/Qwen2.5-1.5B-Instruct"   # large model L (28 layers, d=1536)
+L_NAME = os.environ.get("WM_L", "Qwen/Qwen2.5-1.5B-Instruct")   # large model L (default: 28 layers, d=1536)
 ROOT = Path(__file__).parent
-OUT = ROOT / "results"
+OUT = ROOT / os.environ.get("WM_OUT", "results")   # e.g. WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=results_3b
 OUT.mkdir(exist_ok=True)
 
 

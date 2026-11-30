@@ -1,0 +1,20 @@
+W1129 10:02:47.810000 18625 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 28904.65it/s]
+10:03:34 collected Qwen/Qwen2.5-3B-Instruct layer 16
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5227.43it/s]
+10:03:59 collected Qwen/Qwen2.5-1.5B-Instruct layer 12
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5191.10it/s]
+10:04:09 collected Qwen/Qwen2.5-0.5B-Instruct layer 10
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5031.83it/s]
+10:04:16 collected HuggingFaceTB/SmolLM2-360M layer 14
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5794.36it/s]
+10:04:20 collected HuggingFaceTB/SmolLM2-135M layer 13
+10:04:20 tokens: train 3300 test 936
+10:04:22 steps {"Qwen2.5-3B-Instruct -> Qwen2.5-1.5B-Instruct": 0.6346, "Qwen2.5-1.5B-Instruct -> Qwen2.5-0.5B-Instruct": 0.6453, "Qwen2.5-0.5B-Instruct -> SmolLM2-360M": 0.6466, "SmolLM2-360M -> SmolLM2-135M": 0.7302}
+10:04:22 Qwen2.5-3B-Instruct -> Qwen2.5-0.5B-Instruct {"hops": 2, "direct": 0.6308, "composed": 0.6337, "kept": 1.005}
+10:04:23 Qwen2.5-3B-Instruct -> SmolLM2-360M {"hops": 3, "direct": 0.6501, "composed": 0.6233, "kept": 0.959}
+10:04:23 Qwen2.5-3B-Instruct -> SmolLM2-135M {"hops": 4, "direct": 0.6569, "composed": 0.6147, "kept": 0.936}
+10:04:24 Qwen2.5-1.5B-Instruct -> SmolLM2-360M {"hops": 2, "direct": 0.6527, "composed": 0.6366, "kept": 0.975}
+10:04:24 Qwen2.5-1.5B-Instruct -> SmolLM2-135M {"hops": 3, "direct": 0.6592, "composed": 0.6294, "kept": 0.955}
+10:04:24 Qwen2.5-0.5B-Instruct -> SmolLM2-135M {"hops": 2, "direct": 0.6573, "composed": 0.6491, "kept": 0.988}
+10:04:24 wrote /Users/npantha/dev/impact/experiments/weightmap/scripts/chain5_results.json

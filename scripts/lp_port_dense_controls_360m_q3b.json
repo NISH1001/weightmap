@@ -1,0 +1,82 @@
+{
+ "S": "HuggingFaceTB/SmolLM2-360M",
+ "L": "Qwen/Qwen2.5-3B-Instruct",
+ "S_layer": 19,
+ "L_layer": 14,
+ "direction_cosine": 0.9523,
+ "map": [
+  {
+   "small_layer": 19,
+   "large_layer": 14,
+   "cka": 0.8375497460365295,
+   "r2_large_to_small": 0.775422360549237,
+   "r2_small_to_large": 0.6806833472974634,
+   "r2_shuffled_control": -0.0943700212560794,
+   "n_tokens": 12000,
+   "n_test_tokens": 2424,
+   "holdout_by": "text",
+   "pair_by": "cka",
+   "r2_small_prev_layer": 0.9584385294021109
+  }
+ ],
+ "payload": "S's own loop direction",
+ "strength": 2.0,
+ "early_nll_judge": "Qwen/Qwen2.5-3B-Instruct",
+ "firing": {
+  "ported_all_neurons (real)": {
+   "nonzero": 566,
+   "mean_on_looping": -0.736,
+   "mean_on_productive": -0.348,
+   "sd_on_productive": 0.349,
+   "auc_loop_vs_productive": 0.7771
+  },
+  "port_program_on_shuffled_targets": {
+   "nonzero": 622,
+   "mean_on_looping": -0.702,
+   "mean_on_productive": -0.542,
+   "sd_on_productive": 0.556,
+   "auc_loop_vs_productive": 0.5818
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "nonzero": 566,
+   "mean_on_looping": 0.384,
+   "mean_on_productive": 0.311,
+   "sd_on_productive": 0.64,
+   "auc_loop_vs_productive": 0.467
+  },
+  "real_weights_random_signs": {
+   "nonzero": 566,
+   "mean_on_looping": -0.471,
+   "mean_on_productive": -0.002,
+   "sd_on_productive": 0.833,
+   "auc_loop_vs_productive": 0.6591
+  }
+ },
+ "test": {
+  "base": {
+   "loop_rate": 0.205,
+   "accuracy": 0.02,
+   "early_nll_qwen": 1.6597
+  },
+  "ported_all_neurons (real)": {
+   "loop_rate": 0.21,
+   "accuracy": 0.01,
+   "early_nll_qwen": 1.7396
+  },
+  "port_program_on_shuffled_targets": {
+   "loop_rate": 0.09,
+   "accuracy": 0.02,
+   "early_nll_qwen": 1.6929
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "loop_rate": 0.145,
+   "accuracy": 0.025,
+   "early_nll_qwen": 1.6667
+  },
+  "real_weights_random_signs": {
+   "loop_rate": 0.545,
+   "accuracy": 0.02,
+   "early_nll_qwen": 1.7934
+  }
+ }
+}

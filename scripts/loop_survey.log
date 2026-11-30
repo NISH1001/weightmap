@@ -1,0 +1,20 @@
+W1129 12:32:11.521000 30072 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 4160.59it/s]
+12:32:47 HuggingFaceTB/SmolLM2-135M {'loop_rate': 0.195, 'accuracy': 0.025, 'n_layers': 30} [35s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5780.32it/s]
+12:33:23 HuggingFaceTB/SmolLM2-135M-Instruct {'loop_rate': 0.205, 'accuracy': 0.005, 'n_layers': 30} [36s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5287.46it/s]
+12:34:12 HuggingFaceTB/SmolLM2-360M {'loop_rate': 0.235, 'accuracy': 0.01, 'n_layers': 32} [49s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6766.36it/s]
+12:35:02 Qwen/Qwen2.5-0.5B {'loop_rate': 0.07, 'accuracy': 0.26, 'n_layers': 24} [50s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 26194.64it/s]
+12:35:53 Qwen/Qwen2.5-0.5B-Instruct {'loop_rate': 0.0, 'accuracy': 0.365, 'n_layers': 24} [51s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6604.77it/s]
+12:37:27 Qwen/Qwen2.5-1.5B {'loop_rate': 0.0, 'accuracy': 0.08, 'n_layers': 28} [94s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5917.36it/s]
+12:55:19 Qwen/Qwen2.5-1.5B-Instruct {'loop_rate': 0.0, 'accuracy': 0.235, 'n_layers': 28} [1072s]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6284.12it/s]
+13:15:43 Qwen/Qwen2.5-3B-Instruct {'loop_rate': 0.0, 'accuracy': 0.61, 'n_layers': 36} [1224s]
+13:15:44 wrote /Users/npantha/dev/impact/experiments/weightmap/scripts/loop_survey_results.json

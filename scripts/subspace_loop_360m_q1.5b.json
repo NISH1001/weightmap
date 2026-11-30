@@ -1,0 +1,238 @@
+{
+ "setup": {
+  "S": "HuggingFaceTB/SmolLM2-360M",
+  "L": "Qwen/Qwen2.5-1.5B-Instruct",
+  "S_layer": 19,
+  "L_layer": 18,
+  "fpr": 0.05,
+  "lda_lam": 0.01,
+  "n_rand": 10,
+  "n_shuf": 5,
+  "early_nll_judge": "Qwen/Qwen2.5-1.5B-Instruct",
+  "chosen_scale": 2.0
+ },
+ "map": [
+  {
+   "small_layer": 19,
+   "large_layer": 18,
+   "cka": 0.8761549592018127,
+   "r2_large_to_small": 0.7656610657061985,
+   "r2_small_to_large": 0.6572914919495138,
+   "r2_shuffled_control": -0.08798478315431635,
+   "n_tokens": 12000,
+   "n_test_tokens": 2424,
+   "holdout_by": "text",
+   "pair_by": "cka",
+   "r2_small_prev_layer": 0.9584385294021109
+  }
+ ],
+ "cos_dS_MapdL": 0.9816,
+ "cos_tS_tport": 0.2729,
+ "tune": {
+  "base": {
+   "loop_rate": 0.1833,
+   "accuracy": 0.0167,
+   "early_nll": 1.1577
+  },
+  "S_native x2.0": {
+   "loop_rate": 0.3167,
+   "accuracy": 0.0333,
+   "early_nll": 1.1725
+  },
+  "S_native x4.0": {
+   "loop_rate": 0.5,
+   "accuracy": 0.0,
+   "early_nll": 1.2365
+  },
+  "S_native x8.0": {
+   "loop_rate": 0.75,
+   "accuracy": 0.0167,
+   "early_nll": 1.6679
+  }
+ },
+ "test": {
+  "base": {
+   "loop_rate": 0.205,
+   "accuracy": 0.02,
+   "early_nll": 1.234
+  },
+  "always_on_ported": {
+   "loop_rate": 0.21,
+   "accuracy": 0.015,
+   "early_nll": 1.2931
+  },
+  "S_native": {
+   "loop_rate": 0.315,
+   "accuracy": 0.01,
+   "early_nll": 1.2627,
+   "auc_heldout": 0.8962,
+   "fires_on_loop_heldout": 0.8889,
+   "fires_on_productive_heldout": 0.275
+  },
+  "ported": {
+   "loop_rate": 0.22,
+   "accuracy": 0.02,
+   "early_nll": 1.2568,
+   "auc_heldout": 0.9056,
+   "fires_on_loop_heldout": 0.6317,
+   "fires_on_productive_heldout": 0.0731
+  },
+  "ported_trigger_S_payload": {
+   "loop_rate": 0.21,
+   "accuracy": 0.03,
+   "early_nll": 1.2325,
+   "auc_heldout": 0.9056,
+   "fires_on_loop_heldout": 0.6317,
+   "fires_on_productive_heldout": 0.0731
+  },
+  "S_trigger_ported_payload": {
+   "loop_rate": 0.27,
+   "accuracy": 0.01,
+   "early_nll": 1.2428,
+   "auc_heldout": 0.8962,
+   "fires_on_loop_heldout": 0.8889,
+   "fires_on_productive_heldout": 0.275
+  },
+  "null_random_trigger_0": {
+   "loop_rate": 0.155,
+   "accuracy": 0.025,
+   "early_nll": 1.2507,
+   "auc_heldout": 0.5098,
+   "fires_on_loop_heldout": 0.0494,
+   "fires_on_productive_heldout": 0.0599
+  },
+  "null_random_trigger_1": {
+   "loop_rate": 0.18,
+   "accuracy": 0.01,
+   "early_nll": 1.2263,
+   "auc_heldout": 0.4404,
+   "fires_on_loop_heldout": 0.0315,
+   "fires_on_productive_heldout": 0.061
+  },
+  "null_random_trigger_2": {
+   "loop_rate": 0.18,
+   "accuracy": 0.025,
+   "early_nll": 1.2169,
+   "auc_heldout": 0.5638,
+   "fires_on_loop_heldout": 0.0617,
+   "fires_on_productive_heldout": 0.0302
+  },
+  "null_random_trigger_3": {
+   "loop_rate": 0.2,
+   "accuracy": 0.015,
+   "early_nll": 1.2453,
+   "auc_heldout": 0.3479,
+   "fires_on_loop_heldout": 0.0141,
+   "fires_on_productive_heldout": 0.0428
+  },
+  "null_random_trigger_4": {
+   "loop_rate": 0.17,
+   "accuracy": 0.015,
+   "early_nll": 1.2363,
+   "auc_heldout": 0.4304,
+   "fires_on_loop_heldout": 0.0394,
+   "fires_on_productive_heldout": 0.0614
+  },
+  "null_random_trigger_5": {
+   "loop_rate": 0.19,
+   "accuracy": 0.015,
+   "early_nll": 1.2176,
+   "auc_heldout": 0.4245,
+   "fires_on_loop_heldout": 0.0384,
+   "fires_on_productive_heldout": 0.0725
+  },
+  "null_random_trigger_6": {
+   "loop_rate": 0.23,
+   "accuracy": 0.015,
+   "early_nll": 1.2342,
+   "auc_heldout": 0.5218,
+   "fires_on_loop_heldout": 0.0636,
+   "fires_on_productive_heldout": 0.0429
+  },
+  "null_random_trigger_7": {
+   "loop_rate": 0.135,
+   "accuracy": 0.02,
+   "early_nll": 1.1527,
+   "auc_heldout": 0.4487,
+   "fires_on_loop_heldout": 0.0207,
+   "fires_on_productive_heldout": 0.0445
+  },
+  "null_random_trigger_8": {
+   "loop_rate": 0.195,
+   "accuracy": 0.02,
+   "early_nll": 1.2287,
+   "auc_heldout": 0.5874,
+   "fires_on_loop_heldout": 0.1226,
+   "fires_on_productive_heldout": 0.0512
+  },
+  "null_random_trigger_9": {
+   "loop_rate": 0.17,
+   "accuracy": 0.01,
+   "early_nll": 1.2268,
+   "auc_heldout": 0.4663,
+   "fires_on_loop_heldout": 0.0439,
+   "fires_on_productive_heldout": 0.0356
+  },
+  "null_shuffled_L_0": {
+   "loop_rate": 0.145,
+   "accuracy": 0.005,
+   "early_nll": 1.2334,
+   "auc_heldout": 0.3453,
+   "fires_on_loop_heldout": 0.0325,
+   "fires_on_productive_heldout": 0.092
+  },
+  "null_shuffled_L_1": {
+   "loop_rate": 0.155,
+   "accuracy": 0.015,
+   "early_nll": 1.2384,
+   "auc_heldout": 0.4454,
+   "fires_on_loop_heldout": 0.0391,
+   "fires_on_productive_heldout": 0.0977
+  },
+  "null_shuffled_L_2": {
+   "loop_rate": 0.125,
+   "accuracy": 0.0,
+   "early_nll": 1.2267,
+   "auc_heldout": 0.5068,
+   "fires_on_loop_heldout": 0.0555,
+   "fires_on_productive_heldout": 0.065
+  },
+  "null_shuffled_L_3": {
+   "loop_rate": 0.22,
+   "accuracy": 0.015,
+   "early_nll": 1.2598,
+   "auc_heldout": 0.5918,
+   "fires_on_loop_heldout": 0.1241,
+   "fires_on_productive_heldout": 0.0681
+  },
+  "null_shuffled_L_4": {
+   "loop_rate": 0.22,
+   "accuracy": 0.03,
+   "early_nll": 1.2103,
+   "auc_heldout": 0.3983,
+   "fires_on_loop_heldout": 0.0138,
+   "fires_on_productive_heldout": 0.0669
+  }
+ },
+ "ported_vs_null": {
+  "null_loop_rates": [
+   0.125,
+   0.135,
+   0.145,
+   0.155,
+   0.155,
+   0.17,
+   0.17,
+   0.18,
+   0.18,
+   0.19,
+   0.195,
+   0.2,
+   0.22,
+   0.22,
+   0.23
+  ],
+  "share_of_nulls_with_loop_rate_le_ported": 0.933,
+  "share_of_nulls_better_on_both (loops and coherence)": 0.867
+ }
+}

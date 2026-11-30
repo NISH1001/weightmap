@@ -1,0 +1,82 @@
+{
+ "S": "HuggingFaceTB/SmolLM2-360M",
+ "L": "Qwen/Qwen2.5-1.5B-Instruct",
+ "S_layer": 19,
+ "L_layer": 18,
+ "direction_cosine": 0.956,
+ "map": [
+  {
+   "small_layer": 19,
+   "large_layer": 18,
+   "cka": 0.8761549592018127,
+   "r2_large_to_small": 0.7656610657061985,
+   "r2_small_to_large": 0.6572914919495138,
+   "r2_shuffled_control": -0.08798478315431635,
+   "n_tokens": 12000,
+   "n_test_tokens": 2424,
+   "holdout_by": "text",
+   "pair_by": "cka",
+   "r2_small_prev_layer": 0.9584385294021109
+  }
+ ],
+ "payload": "S's own loop direction",
+ "strength": 2.0,
+ "early_nll_judge": "Qwen/Qwen2.5-1.5B-Instruct",
+ "firing": {
+  "ported_all_neurons (real)": {
+   "nonzero": 567,
+   "mean_on_looping": -0.822,
+   "mean_on_productive": -0.282,
+   "sd_on_productive": 0.391,
+   "auc_loop_vs_productive": 0.8255
+  },
+  "port_program_on_shuffled_targets": {
+   "nonzero": 625,
+   "mean_on_looping": -0.798,
+   "mean_on_productive": -0.65,
+   "sd_on_productive": 0.667,
+   "auc_loop_vs_productive": 0.5642
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "nonzero": 567,
+   "mean_on_looping": 0.501,
+   "mean_on_productive": 0.314,
+   "sd_on_productive": 0.877,
+   "auc_loop_vs_productive": 0.4305
+  },
+  "real_weights_random_signs": {
+   "nonzero": 567,
+   "mean_on_looping": -0.388,
+   "mean_on_productive": 0.1,
+   "sd_on_productive": 0.783,
+   "auc_loop_vs_productive": 0.6425
+  }
+ },
+ "test": {
+  "base": {
+   "loop_rate": 0.205,
+   "accuracy": 0.02,
+   "early_nll_qwen": 1.234
+  },
+  "ported_all_neurons (real)": {
+   "loop_rate": 0.09,
+   "accuracy": 0.035,
+   "early_nll_qwen": 1.2845
+  },
+  "port_program_on_shuffled_targets": {
+   "loop_rate": 0.065,
+   "accuracy": 0.015,
+   "early_nll_qwen": 1.2565
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "loop_rate": 0.345,
+   "accuracy": 0.0,
+   "early_nll_qwen": 1.2547
+  },
+  "real_weights_random_signs": {
+   "loop_rate": 0.305,
+   "accuracy": 0.03,
+   "early_nll_qwen": 1.2732
+  }
+ }
+}

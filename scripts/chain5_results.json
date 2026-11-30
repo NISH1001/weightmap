@@ -1,0 +1,57 @@
+{
+ "layers": {
+  "Qwen2.5-3B-Instruct": 16,
+  "Qwen2.5-1.5B-Instruct": 12,
+  "Qwen2.5-0.5B-Instruct": 10,
+  "SmolLM2-360M": 14,
+  "SmolLM2-135M": 13
+ },
+ "n_tokens": {
+  "train": 3300,
+  "test": 936
+ },
+ "steps": {
+  "Qwen2.5-3B-Instruct -> Qwen2.5-1.5B-Instruct": 0.6346,
+  "Qwen2.5-1.5B-Instruct -> Qwen2.5-0.5B-Instruct": 0.6453,
+  "Qwen2.5-0.5B-Instruct -> SmolLM2-360M": 0.6466,
+  "SmolLM2-360M -> SmolLM2-135M": 0.7302
+ },
+ "pairs": {
+  "Qwen2.5-3B-Instruct -> Qwen2.5-0.5B-Instruct": {
+   "hops": 2,
+   "direct": 0.6308,
+   "composed": 0.6337,
+   "kept": 1.005
+  },
+  "Qwen2.5-3B-Instruct -> SmolLM2-360M": {
+   "hops": 3,
+   "direct": 0.6501,
+   "composed": 0.6233,
+   "kept": 0.959
+  },
+  "Qwen2.5-3B-Instruct -> SmolLM2-135M": {
+   "hops": 4,
+   "direct": 0.6569,
+   "composed": 0.6147,
+   "kept": 0.936
+  },
+  "Qwen2.5-1.5B-Instruct -> SmolLM2-360M": {
+   "hops": 2,
+   "direct": 0.6527,
+   "composed": 0.6366,
+   "kept": 0.975
+  },
+  "Qwen2.5-1.5B-Instruct -> SmolLM2-135M": {
+   "hops": 3,
+   "direct": 0.6592,
+   "composed": 0.6294,
+   "kept": 0.955
+  },
+  "Qwen2.5-0.5B-Instruct -> SmolLM2-135M": {
+   "hops": 2,
+   "direct": 0.6573,
+   "composed": 0.6491,
+   "kept": 0.988
+  }
+ }
+}

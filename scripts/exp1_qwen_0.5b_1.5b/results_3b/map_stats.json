@@ -1,0 +1,18 @@
+{
+ "10": {
+  "L->S": 0.8414,
+  "S->L": 0.8026,
+  "L->S shuffled-control": -0.1599,
+  "S(l-1)->S(l) reference": 0.9664,
+  "L_layer": 19,
+  "cka": 0.914
+ },
+ "14": {
+  "L->S": 0.8454,
+  "S->L": 0.8047,
+  "L->S shuffled-control": -0.1651,
+  "S(l-1)->S(l) reference": 0.9407,
+  "L_layer": 25,
+  "cka": 0.9104
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "overlap": {
+  "acc": {
+   "0.5B": 0.1,
+   "1.5B": 0.12,
+   "3B": 0.168
+  },
+  "regions (S=0.5B, M=1.5B, L=3B)": {
+   "L": 28,
+   "M": 14,
+   "ML": 9,
+   "S": 8,
+   "SL": 7,
+   "SM": 2,
+   "SML": 23,
+   "none": 309
+  },
+  "S solved, also solved by 1.5B": "25/40",
+  "S solved, also solved by 3B": "30/40",
+  "1.5B solved, also solved by 3B": "32/48",
+  "target 3B-only vs S (3B ok, S wrong)": 37
+ },
+ "layer_match": {
+  "0": 0,
+  "1": 4,
+  "2": 7,
+  "3": 9,
+  "4": 10,
+  "5": 12,
+  "6": 13,
+  "7": 13,
+  "8": 17,
+  "9": 17,
+  "10": 19,
+  "11": 17,
+  "12": 19,
+  "13": 19,
+  "14": 25,
+  "15": 25,
+  "16": 27,
+  "17": 27,
+  "18": 29,
+  "19": 27,
+  "20": 27,
+  "21": 28,
+  "22": 27
+ },
+ "L->S_tune": {
+  "('L->S', 10, 1)": 0.06,
+  "('L->S', 10, 2)": 0.06,
+  "('L->S', 10, 4)": 0.01,
+  "('L->S', 14, 1)": 0.07,
+  "('L->S', 14, 2)": 0.04,
+  "('L->S', 14, 4)": 0.0,
+  "('transplant', 10, 0.5)": 0.09,
+  "('transplant', 10, 1.0)": 0.08,
+  "('transplant', 14, 0.5)": 0.09,
+  "('transplant', 14, 1.0)": 0.06
+ },
+ "configs": {
+  "S-native": [
+   "S-native",
+   10,
+   1
+  ],
+  "L->S": [
+   "L->S",
+   14,
+   1
+  ],
+  "random": [
+   "random",
+   14,
+   1
+  ],
+  "transplant": [
+   "transplant",
+   10,
+   0.5
+  ]
+ },
+ "table": {
+  "all": {
+   "n": 300,
+   "base": 0.11,
+   "S-native": 0.077,
+   "L->S": 0.08,
+   "random": 0.097,
+   "transplant": 0.1,
+   "3B (upper bound)": 0.177
+  },
+  "3B ok, S wrong (target)": {
+   "n": 29,
+   "base": 0.0,
+   "S-native": 0.069,
+   "L->S": 0.069,
+   "random": 0.034,
+   "transplant": 0.138,
+   "3B (upper bound)": 1.0
+  },
+  "S already correct (damage check)": {
+   "n": 34,
+   "base": 0.971,
+   "S-native": 0.618,
+   "L->S": 0.588,
+   "random": 0.794,
+   "transplant": 0.676,
+   "3B (upper bound)": 0.706
+  }
+ },
+ "delta_vs_base_all (mean, 95% CI)": {
+  "S-native": [
+   -0.033,
+   -0.06,
+   -0.01
+  ],
+  "L->S": [
+   -0.03,
+   -0.057,
+   -0.003
+  ],
+  "random": [
+   -0.013,
+   -0.033,
+   0.007
+  ],
+  "transplant": [
+   -0.01,
+   -0.037,
+   0.017
+  ],
+  "3B (upper bound)": [
+   0.067,
+   0.027,
+   0.107
+  ]
+ }
+}

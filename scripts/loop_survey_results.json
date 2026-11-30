@@ -1,0 +1,50 @@
+{
+ "HuggingFaceTB/SmolLM2-135M": {
+  "loop_rate": 0.195,
+  "accuracy": 0.025,
+  "n_layers": 30,
+  "example_loop": "nd year.\u00a0 We can do this by adding up the total amount spent on advertising for the first year and the total amount spent on advertising for the second year.\u00a0 We can do this by adding up the total amount spent on advertising for the first year and the total amount spent on advertising for the second"
+ },
+ "HuggingFaceTB/SmolLM2-135M-Instruct": {
+  "loop_rate": 0.205,
+  "accuracy": 0.005,
+  "n_layers": 30,
+  "example_loop": "unds of ground beef. Then, he adds 2 tablespoons of his secret steakhouse seasoning for every pound of ground beef. So, he adds 2 tablespoons of his secret steakhouse seasoning for every pound of ground beef. Now, we need to find out how many pounds of meat he uses. He uses 16 pounds of ground beef."
+ },
+ "HuggingFaceTB/SmolLM2-360M": {
+  "loop_rate": 0.235,
+  "accuracy": 0.01,
+  "n_layers": 32,
+  "example_loop": "nk step by step.\u00a0 First, we know that the company spent $15000 on advertising for the first year.\u00a0 So, the company spent $15000 on advertising for the first year.\u00a0 Then, the company spent $15000 on advertising for the second year.\u00a0 So, the company spent $15000 on advertising for the second year.\u00a0 So"
+ },
+ "Qwen/Qwen2.5-0.5B": {
+  "loop_rate": 0.07,
+  "accuracy": 0.26,
+  "n_layers": 24,
+  "example_loop": "ing at the table, how many people are sitting at the table?\nAnswer: Let's think step by step. The number of people sitting at the table is 10. The answer is 10.\nQuestion: A certain number of people are sitting at a round table. If there are 10 people sitting at the table, how many people are sitting"
+ },
+ "Qwen/Qwen2.5-0.5B-Instruct": {
+  "loop_rate": 0.0,
+  "accuracy": 0.365,
+  "n_layers": 24,
+  "example_loop": null
+ },
+ "Qwen/Qwen2.5-1.5B": {
+  "loop_rate": 0.0,
+  "accuracy": 0.08,
+  "n_layers": 28,
+  "example_loop": null
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct": {
+  "loop_rate": 0.0,
+  "accuracy": 0.235,
+  "n_layers": 28,
+  "example_loop": null
+ },
+ "Qwen/Qwen2.5-3B-Instruct": {
+  "loop_rate": 0.0,
+  "accuracy": 0.61,
+  "n_layers": 36,
+  "example_loop": null
+ }
+}

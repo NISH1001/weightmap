@@ -1,0 +1,82 @@
+{
+ "S": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "L": "Qwen/Qwen2.5-1.5B-Instruct",
+ "S_layer": 18,
+ "L_layer": 12,
+ "direction_cosine": 0.9962,
+ "map": [
+  {
+   "small_layer": 18,
+   "large_layer": 12,
+   "cka": 0.8520473837852478,
+   "r2_large_to_small": 0.7471193438583799,
+   "r2_small_to_large": 0.6637362763376788,
+   "r2_shuffled_control": -0.062420568080250316,
+   "n_tokens": 12000,
+   "n_test_tokens": 2424,
+   "holdout_by": "text",
+   "pair_by": "cka",
+   "r2_small_prev_layer": 0.9318642367235234
+  }
+ ],
+ "payload": "S's own loop direction",
+ "strength": 2.0,
+ "early_nll_judge": "Qwen/Qwen2.5-1.5B-Instruct",
+ "firing": {
+  "ported_all_neurons (real)": {
+   "nonzero": 606,
+   "mean_on_looping": -0.791,
+   "mean_on_productive": -0.133,
+   "sd_on_productive": 0.501,
+   "auc_loop_vs_productive": 0.8278
+  },
+  "port_program_on_shuffled_targets": {
+   "nonzero": 674,
+   "mean_on_looping": -0.827,
+   "mean_on_productive": -0.817,
+   "sd_on_productive": 1.206,
+   "auc_loop_vs_productive": 0.5135
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "nonzero": 606,
+   "mean_on_looping": 0.377,
+   "mean_on_productive": -0.166,
+   "sd_on_productive": 1.185,
+   "auc_loop_vs_productive": 0.3711
+  },
+  "real_weights_random_signs": {
+   "nonzero": 606,
+   "mean_on_looping": -0.563,
+   "mean_on_productive": -0.17,
+   "sd_on_productive": 1.028,
+   "auc_loop_vs_productive": 0.6127
+  }
+ },
+ "test": {
+  "base": {
+   "loop_rate": 0.215,
+   "accuracy": 0.015,
+   "early_nll_qwen": 1.0547
+  },
+  "ported_all_neurons (real)": {
+   "loop_rate": 0.12,
+   "accuracy": 0.015,
+   "early_nll_qwen": 1.1884
+  },
+  "port_program_on_shuffled_targets": {
+   "loop_rate": 0.255,
+   "accuracy": 0.01,
+   "early_nll_qwen": 5.0956
+  },
+  "real_weights_shuffled_over_same_neurons": {
+   "loop_rate": 0.06,
+   "accuracy": 0.005,
+   "early_nll_qwen": 3.2411
+  },
+  "real_weights_random_signs": {
+   "loop_rate": 0.09,
+   "accuracy": 0.035,
+   "early_nll_qwen": 1.9197
+  }
+ }
+}
