@@ -198,8 +198,8 @@ weightmap/              the library
   linalg.py             linear CKA, closed-form ridge, R^2
   models.py             model resolution, hidden states, layer hooks
 tests/                  pytest suite (tiny random models, CPU, ~5 s)
-scripts/                one-off experiments; each writes a .log and a *_results.json next to it
-  exp1_qwen_0.5b_1.5b/  experiment 1: stages s1–s5, figures, cached results
+scripts/                one-off experiments; each writes its *_results.json to results/
+  exp1_qwen_0.5b_1.5b/  experiment 1: stages s1–s5 and figures
   atlas_recursion.py    five small models, composed maps
   rotation_vs_ridge.py  rotation vs ridge, with the token-identity controls (Figure 1)
   fact_swap.py          fact transfer by hidden-state swap (Figure 2)
@@ -208,8 +208,11 @@ scripts/                one-off experiments; each writes a .log and a *_results.
   block_transplant.py   mapping a whole block from L into S
   tiny_venn.py          which problems tiny, small and large models solve
   fig_readme.py         Figures 1–4 above, from the saved results
+results/                stored results of every script (*.json); run logs in results/logs/
+  exp1/                 experiment 1 stage outputs (exp1_3b/: the same with Qwen2.5-3B as L)
 docs/
   EXPERIMENTS.md        full experiment log
+  experiments/          dated logs of later runs
   math.html             the maths, step by step, with worked examples
   notebook.html         tutorial notebook
   figures/              figures (PDF + PNG, colour-blind safe)

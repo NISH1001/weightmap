@@ -34,7 +34,7 @@ from weightmap import linalg
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-OUT = HERE / "fact_swap_results.json"
+OUT = HERE.parent / "results" / "fact_swap_results.json"
 # the project's own models: the chain (Qwen-1.5B -> Qwen-0.5B -> SmolLM2-360M -> SmolLM2-135M) plus Gemma-3-270M
 MODELS = {"qwen1.5b": "Qwen/Qwen2.5-1.5B-Instruct", "qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct",
           "smol360m": "HuggingFaceTB/SmolLM2-360M", "smol135m": "HuggingFaceTB/SmolLM2-135M",

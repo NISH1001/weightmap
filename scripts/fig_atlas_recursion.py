@@ -9,7 +9,7 @@ import numpy as np
 
 HERE = Path(__file__).parent
 FIG = HERE.parent / "docs" / "figures"
-R = json.loads((HERE / "atlas_recursion_results.json").read_text())
+R = json.loads((HERE.parent / "results" / "atlas_recursion_results.json").read_text())
 SURFACE, INK, INK2, GRID = "#ffffff", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 mpl.rcParams.update({

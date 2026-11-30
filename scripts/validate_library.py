@@ -10,8 +10,8 @@ from pathlib import Path
 
 from weightmap import WeightMap
 
-EXP1 = Path(__file__).parent / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = Path(__file__).parent / "validate_library_results.json"
+EXP1 = Path(__file__).parents[1] / "results" / "exp1"
+OUT = Path(__file__).parents[1] / "results" / "validate_library_results.json"
 
 # fit texts: the large model's own outputs from experiment 1 (MATH + NQ train splits)
 texts = [r["out"] for f in ("gen_L_math_train.json", "gen_L_nq_train.json")

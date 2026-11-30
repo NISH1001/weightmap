@@ -14,7 +14,7 @@ The correct-vs-wrong texts are the 1.5B run's (prompt + 1.5B's correct answer vs
 encoded by 3B: s3 was run with the 1.5B train generations as gen_L_*_train.json. So the S-side direction,
 base and S-native runs are identical to the 1.5B run and are reused from its cache.
 
-Run:  WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=results_3b caffeinate -i env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
+Run:  WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=exp1_3b caffeinate -i env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
       PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.4 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.3 uv run python q3b_quick.py
 """
 import numpy as np
@@ -37,7 +37,7 @@ if not (OUT / f).exists():
 
 # ---------------------------------------------------------------- 2. who solves what
 S1 = {r["id"]: bool(r["ok"]) for r in read(f"gen_S_{TASK}_test.json")}
-M1 = {r["id"]: bool(r["ok"]) for r in json.loads((ROOT / "results" / f"gen_L_{TASK}_test.json").read_text())}
+M1 = {r["id"]: bool(r["ok"]) for r in json.loads((ROOT.parents[1] / "results" / "exp1" / f"gen_L_{TASK}_test.json").read_text())}
 L1 = {r["id"]: bool(r["ok"]) for r in read(f)}
 ids = [d["id"] for d in data]
 venn = {}

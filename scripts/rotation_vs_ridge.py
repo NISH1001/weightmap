@@ -24,8 +24,8 @@ from weightmap import align, linalg
 from weightmap.models import base_model, default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "rotation_vs_ridge_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "rotation_vs_ridge_results.json"
 LARGE = "Qwen/Qwen2.5-1.5B-Instruct"
 SMALL = ["Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-135M"]
 GRID = (1e-3, 1e-2, 1e-1, 1.0)

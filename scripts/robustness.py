@@ -28,8 +28,8 @@ from weightmap import align, linalg
 from weightmap.models import base_model, default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "robustness_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "robustness_results.json"
 NAMES = {"0.5B": "Qwen/Qwen2.5-0.5B-Instruct", "1.5B": "Qwen/Qwen2.5-1.5B-Instruct",
          "3B": "Qwen/Qwen2.5-3B-Instruct"}
 IDX = {"0.5B": [0, 10, 15], "1.5B": [0, 10, 18], "3B": [0, 14, 16, 26]}

@@ -23,8 +23,8 @@ from weightmap import WeightMap, linalg
 from weightmap.core import _inlier_mask
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "quick_tests_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "quick_tests_results.json"
 QL, QS, SM = "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M"
 GRID = (1e-4, 1e-3, 1e-2, 1e-1)
 res = {}

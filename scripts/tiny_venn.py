@@ -34,7 +34,7 @@ def lenient_math(text, gold):
         return False
 
 T_NAME = "HuggingFaceTB/SmolLM2-135M-Instruct"
-RES = HERE / "tiny_venn_results.json"
+RES = HERE.parent / "results" / "tiny_venn_results.json"
 
 tok, model = load(T_NAME)
 if tok.pad_token is None:

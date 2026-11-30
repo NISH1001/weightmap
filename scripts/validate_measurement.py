@@ -19,8 +19,8 @@ from common import prompt_text, task_data  # noqa: E402  (exp1 helpers: same pro
 
 from weightmap import WeightMap  # noqa: E402
 
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "validate_measurement_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "validate_measurement_results.json"
 FIT = dict(positions_per_text=40, batch_size=4, max_length=768, cka_texts=100, max_tokens=15000)
 LARGE = "Qwen/Qwen2.5-1.5B-Instruct"
 results = {"q1_holdout_x_template": [], "q2_pairing": []}

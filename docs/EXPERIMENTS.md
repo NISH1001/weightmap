@@ -215,11 +215,11 @@ The best static L→S vector folds exactly into S as a bias on layer 10's `mlp.d
 | bf16 | 0.81 (MATH), 0.58 (NQ): rounding from a different summation order |
 | **fp32** | **1.4 × 10⁻⁴**, with logit scale ≈ 32 |
 
-The folded checkpoints are written to `scripts/exp1_qwen_0.5b_1.5b/results/S_edited_{math,nq}/`. They are git-ignored at 953 MB each, and since they improve nothing, they can be deleted.
+The folded checkpoints are written to `results/exp1/S_edited_{math,nq}/`. They are git-ignored at 953 MB each, and since they improve nothing, they can be deleted.
 
 ### 5.6 Measurement check: text-level holdout, template tokens, layer pairing
 
-*Added 2026-11-07, after extracting the `weightmap` library. Script: `scripts/validate_measurement.py`; raw output: `scripts/validate_measurement_results.json`.*
+*Added 2026-11-07, after extracting the `weightmap` library. Script: `scripts/validate_measurement.py`; raw output: `results/validate_measurement_results.json`.*
 
 Refitting with the library on answer texts gave R² ≈ 0.69, not 0.85, so the stage-3 measurement was re-examined.
 
@@ -252,7 +252,7 @@ The two rules pick different layers, but the map quality is the same. Several ne
 
 ### 5.7 Quick follow-ups: weight-level map, linear vs non-linear, pruning-like structure
 
-*Added 2026-11-08. Script: `scripts/quick_tests.py`; raw output: `scripts/quick_tests_results.json`, `scripts/quick_tests.log`. Everything is closed-form ridge; T2/T3 use answer texts with text-level holdout (12k train / 3k test tokens). The absolute R² here (0.64–0.65) is slightly below §5.6 (0.66–0.67) because of a different random token subsample and per-dimension standardization of L's states.*
+*Added 2026-11-08. Script: `scripts/quick_tests.py`; raw output: `results/quick_tests_results.json`, `results/logs/quick_tests.log`. Everything is closed-form ridge; T2/T3 use answer texts with text-level holdout (12k train / 3k test tokens). The absolute R² here (0.64–0.65) is slightly below §5.6 (0.66–0.67) because of a different random token subsample and per-dimension standardization of L's states.*
 
 **T1. Is there a map between the *weights* themselves?** Ridge from L's word-embedding table to S's, row by row (one row per token; 80/20 split over tokens). All three models tie input and output embeddings.
 
@@ -296,7 +296,7 @@ All three support the picture "S ≈ a compressed, partly pruned view of L," and
 
 ### 5.8 Model atlas and recursion
 
-*Added 2026-11-08. Script: `scripts/atlas_recursion.py`; raw output: `scripts/atlas_recursion_results.json`, `scripts/atlas_recursion.log`; figures: `scripts/fig_atlas_recursion.py`. No training: forward passes and closed-form ridge only. Text-level holdout; fit texts are Qwen-1.5B's own answers from experiment 1 (520 texts).*
+*Added 2026-11-08. Script: `scripts/atlas_recursion.py`; raw output: `results/atlas_recursion_results.json`, `results/logs/atlas_recursion.log`; figures: `scripts/fig_atlas_recursion.py`. No training: forward passes and closed-form ridge only. Text-level holdout; fit texts are Qwen-1.5B's own answers from experiment 1 (520 texts).*
 
 **Atlas (H1, convergence).** Five small models from four families, each mapped onto Qwen2.5-1.5B (L) with `WeightMap` at 40% and 60% depth, CKA pairing. Capability is measured as bits per byte on the same texts, which is tokenizer-agnostic.
 
@@ -339,7 +339,7 @@ All three support the picture "S ≈ a compressed, partly pruned view of L," and
 
 ### 5.9 Can the large model's view diagnose a small model's failure? (loop removal)
 
-*Added 2026-11-11. Scripts: `scripts/loop_diagnostic.py` (main run with tuning; `FIXED=18:2` for the held-out comparison); raw output: `scripts/loop_diagnostic_results.json`, `scripts/loop_diagnostic_fixed_18x2.json`, logs; figure: `scripts/fig_loop_diagnostic.py`. No training: steering only.*
+*Added 2026-11-11. Scripts: `scripts/loop_diagnostic.py` (main run with tuning; `FIXED=18:2` for the held-out comparison); raw output: `results/loop_diagnostic_results.json`, `results/loop_diagnostic_fixed_18x2.json`, logs; figure: `scripts/fig_loop_diagnostic.py`. No training: steering only.*
 
 **Motivation.** Barry (2026, "Can a Linear Program Do Weight-Space Programming?") showed that the blog's Qwen3.5-0.8B fix was a single "looping minus productive" direction: a rank-1 edit or even a constant steering vector moved MATH-500 from 7% to 51%. Our Qwen2.5-0.5B never loops (0% by the same detector; its MATH failures are 512-token truncations, §7), so there was nothing to remove. SmolLM2-135M (base) does loop. It is the test bed here, with Qwen2.5-1.5B (which never loops) as the "healthy" large model, connected by a cross-tokenizer map.
 
@@ -562,7 +562,7 @@ uv run python s5_fold.py        # ~1 min
 uv run python make_figures.py   # figures -> docs/figures/
 ```
 
-Sizes are set in `scripts/exp1_qwen_0.5b_1.5b/common.py` (`N`, `S_LAYERS`, `max_new`). Every stage caches its outputs in `results/`, and stage 4 caches each run in `results/s4_cache.json`. Delete the relevant file to recompute.
+Sizes are set in `scripts/exp1_qwen_0.5b_1.5b/common.py` (`N`, `S_LAYERS`, `max_new`). Every stage caches its outputs in `results/exp1/`, and stage 4 caches each run in `results/exp1/s4_cache.json`. Delete the relevant file to recompute.
 
 ## 9. Next experiments
 

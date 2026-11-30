@@ -21,8 +21,8 @@ from weightmap import WeightMap, align, linalg
 from weightmap.models import default_device, empty_cache, hidden_states
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "atlas_recursion_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "atlas_recursion_results.json"
 LARGE = "Qwen/Qwen2.5-1.5B-Instruct"
 SMALL = ["Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M", "HuggingFaceTB/SmolLM2-135M",
          "google/gemma-3-270m", "EleutherAI/pythia-160m"]

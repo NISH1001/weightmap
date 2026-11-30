@@ -10,6 +10,8 @@ Models: Qwen2.5-0.5B / 1.5B / 3B-Instruct (one shared tokenizer), SmolLM2-135M /
 
 ## Index
 
+Result files are in `results/` (run logs in `results/logs/`; exp1 outputs with 3B as L in `results/exp1_3b/`).
+
 | § | Question | Script | Results |
 |---|---|---|---|
 | 1 | Does the map hold one size up (3B)? Does the part L computes grow? | `scripts/qwen_ladder.py` | `qwen_ladder_results.json` |
@@ -20,8 +22,8 @@ Models: Qwen2.5-0.5B / 1.5B / 3B-Instruct (one shared tokenizer), SmolLM2-135M /
 | 6 | Fact swap on the Qwen ladder | `scripts/fact_swap_ladder.py` | `fact_swap_ladder_results.json` |
 | 7 | Dark-memory unlock (Plato's Key test) | `scripts/dark_memory.py` | `dark_memory_results.json`, `dark_memory_big_results.json` |
 | 8 | Fold the unlock into S's weights (no L at runtime) | `scripts/fold_unlock.py` | `fold_unlock_results.json` |
-| 9 | Task ability at 3B: MATH, NQ | `scripts/exp1_qwen_0.5b_1.5b/q3b_quick.py`, `q3b_nq.py` | `results_3b/q3b_report.json`, `q3b_nq_report.json` |
-| 10 | Per-token mapping during decoding | `scripts/exp1_qwen_0.5b_1.5b/per_token.py` | `results_3b/per_token_report.json` |
+| 9 | Task ability at 3B: MATH, NQ | `scripts/exp1_qwen_0.5b_1.5b/q3b_quick.py`, `q3b_nq.py` | `exp1_3b/q3b_report.json`, `exp1_3b/q3b_nq_report.json` |
+| 10 | Per-token mapping during decoding | `scripts/exp1_qwen_0.5b_1.5b/per_token.py` | `exp1_3b/per_token_report.json` |
 | 11 | Which models loop? | `scripts/loop_survey.py` | `loop_survey_results.json` |
 | 12 | Dense loop-edit port on new pairs, and at n = 1,259 | `scripts/lp_port.py` (`FOLLOWUP=3`, new `LP_*` env) | `lp_port_dense_controls_*.json` |
 | 13 | Loop program defined in the shared subspace | `scripts/subspace_loop.py` | `subspace_loop_*.json` |

@@ -28,8 +28,8 @@ from weightmap import WeightMap, align, linalg
 from weightmap.models import base_model, empty_cache, model_device
 
 HERE = Path(__file__).parent
-OUT = HERE / "loop_controls_results.json"
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
+OUT = HERE.parent / "results" / "loop_controls_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
 S_NAME, L_NAME = "HuggingFaceTB/SmolLM2-135M", "Qwen/Qwen2.5-1.5B-Instruct"
 S_LAYER, L_LAYER, SCALE = 18, 10, 2          # the setting of the original comparison
 S_RAW, L_RAW, EMB = S_LAYER + 1, L_LAYER + 1, 0   # indices into output_hidden_states (0 = embedding output)

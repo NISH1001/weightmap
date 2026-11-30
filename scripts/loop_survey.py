@@ -19,7 +19,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-OUT = HERE / "loop_survey_results.json"
+OUT = HERE.parent / "results" / "loop_survey_results.json"
 MODELS = ["HuggingFaceTB/SmolLM2-135M", "HuggingFaceTB/SmolLM2-135M-Instruct", "HuggingFaceTB/SmolLM2-360M",
           "Qwen/Qwen2.5-0.5B", "Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B", "Qwen/Qwen2.5-1.5B-Instruct",
           "Qwen/Qwen2.5-3B-Instruct"]

@@ -40,7 +40,7 @@ S_NAME = os.environ.get("SL_S", "HuggingFaceTB/SmolLM2-135M")
 L_NAME = os.environ.get("SL_L", "Qwen/Qwen2.5-1.5B-Instruct")
 S_LAYER = int(os.environ.get("SL_LAYER", 18))
 TAG = os.environ.get("SL_TAG", "")
-OUT = HERE / f"subspace_loop{TAG}.json"
+OUT = HERE.parent / "results" / f"subspace_loop{TAG}.json"
 MAX_NEW, W, N_DIR, N_TUNE = 256, 16, 400, 60
 N_TEST = int(os.environ.get("SL_NTEST", 200))           # 1259 = every GSM8K test problem outside the tune slice
 SCALES, LDA_LAM, FPR = [2.0, 4.0, 8.0], 1e-2, 0.05

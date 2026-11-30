@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
 FIG = HERE.parent / "docs" / "figures"
-R = json.loads((HERE / "loop_diagnostic_fixed_18x2.json").read_text())["test"]
+R = json.loads((HERE.parent / "results" / "loop_diagnostic_fixed_18x2.json").read_text())["test"]
 SURFACE, INK2, GRID, NEUTRAL = "#ffffff", "#52514e", "#e4e3df", "#a3a29c"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 mpl.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],

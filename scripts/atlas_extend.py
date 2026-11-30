@@ -19,9 +19,9 @@ from weightmap import WeightMap, align
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-PREV = HERE / "atlas_recursion_results.json"
-OUT = HERE / "atlas_extend_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+PREV = HERE.parent / "results" / "atlas_recursion_results.json"
+OUT = HERE.parent / "results" / "atlas_extend_results.json"
 LARGE = "Qwen/Qwen2.5-1.5B-Instruct"
 NEW = ["Qwen/Qwen2.5-0.5B", "gpt2", "gpt2-medium", "google/gemma-3-1b-pt", "llmware/bling-1b-0.1"]
 DEV = default_device()

@@ -28,7 +28,7 @@ from weightmap.models import empty_cache, model_device
 HERE = Path(__file__).parent
 # FIXED="18:2" skips tuning and evaluates every method at that (layer, scale) - chosen from the tune grid
 FIXED = os.environ.get("FIXED")
-OUT = HERE / ("loop_diagnostic_results.json" if not FIXED else f"loop_diagnostic_fixed_{FIXED.replace(':', 'x')}.json")
+OUT = HERE.parent / "results" / ("loop_diagnostic_results.json" if not FIXED else f"loop_diagnostic_fixed_{FIXED.replace(':', 'x')}.json")
 S_NAME, L_NAME = "HuggingFaceTB/SmolLM2-135M", "Qwen/Qwen2.5-1.5B-Instruct"
 MAX_NEW, W = 256, 16
 N_DIR, N_TUNE, N_TEST = 400, 60, 200

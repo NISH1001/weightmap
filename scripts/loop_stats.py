@@ -6,8 +6,8 @@ import math
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SRC = HERE / "loop_diagnostic_fixed_18x2.json"
-OUT = HERE / "loop_stats_results.json"
+SRC = HERE.parent / "results" / "loop_diagnostic_fixed_18x2.json"
+OUT = HERE.parent / "results" / "loop_stats_results.json"
 R = json.loads(SRC.read_text())
 N = R["setup"]["n_test"]
 

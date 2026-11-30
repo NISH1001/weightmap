@@ -23,8 +23,8 @@ from weightmap import align, linalg
 from weightmap.models import base_model, default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "asym_control_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "asym_control_results.json"
 NAMES = {"0.5B": "Qwen/Qwen2.5-0.5B-Instruct", "1.5B": "Qwen/Qwen2.5-1.5B-Instruct",
          "3B": "Qwen/Qwen2.5-3B-Instruct"}
 # (L, S, S layer, L hidden-state index) from qwen_ladder_results.json

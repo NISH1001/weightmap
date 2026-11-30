@@ -10,8 +10,8 @@ wheels/
 .venv
 
 # Large / regenerable experiment artifacts
-**/results/S_edited_*/
-**/results/maps.pt
+results/exp1*/S_edited_*/
+results/exp1*/maps.pt
 .pytest_cache/
 .DS_Store
 
@@ -22,4 +22,3 @@ docs/report/*.out
 docs/report/*.fls
 docs/report/*.fdb_latexmk
 docs/report/*.synctex.gz
-**/results_3b/maps.pt

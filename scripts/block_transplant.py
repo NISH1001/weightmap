@@ -31,8 +31,8 @@ from weightmap import linalg
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "block_transplant_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "block_transplant_results.json"
 S_NAME, L_NAME = "Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct"
 S_BLOCKS = [6, 12, 18]
 K, MAXLEN = 64, 512

@@ -16,7 +16,7 @@ DTYPE = torch.bfloat16
 S_NAME = "Qwen/Qwen2.5-0.5B-Instruct"   # small model S (24 layers, d=896)
 L_NAME = os.environ.get("WM_L", "Qwen/Qwen2.5-1.5B-Instruct")   # large model L (default: 28 layers, d=1536)
 ROOT = Path(__file__).parent
-OUT = ROOT / os.environ.get("WM_OUT", "results")   # e.g. WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=results_3b
+OUT = ROOT.parents[1] / "results" / os.environ.get("WM_OUT", "exp1")   # e.g. WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=exp1_3b
 OUT.mkdir(exist_ok=True)
 
 

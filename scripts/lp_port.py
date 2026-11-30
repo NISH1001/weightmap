@@ -38,7 +38,7 @@ HERE = Path(__file__).parent
 # strength on the test slice, adding the hybrid edit (S's own trigger columns + L's mapped direction).
 SWEEP = os.environ.get("SWEEP") == "1"
 SCALES = [2.0, 4.0, 8.0, 16.0]
-OUT = HERE / ("lp_port_sweep_results.json" if SWEEP else "lp_port_results.json")
+OUT = HERE.parent / "results" / ("lp_port_sweep_results.json" if SWEEP else "lp_port_results.json")
 # LP_S / LP_L / LP_LAYER / LP_TAG: run the same pipeline on other pairs (defaults = the original pair)
 S_NAME = os.environ.get("LP_S", "HuggingFaceTB/SmolLM2-135M")
 L_NAME = os.environ.get("LP_L", "Qwen/Qwen2.5-1.5B-Instruct")
@@ -346,7 +346,7 @@ if os.environ.get("DENSE") == "1":
            "ridge_top_k_neurons_of_dense_fit": {str(k_): fit_eval(order[:k_])[0] for k_ in (8, 32, 128, 512)},
            "reference_auc": {"L_trigger_in_L": res["trigger_auc_heldout"]["L_in_L"],
                              "S_own_trigger": res["trigger_auc_heldout"]["S_native"]}}
-    (HERE / "lp_port_dense_results.json").write_text(json.dumps(out, indent=1))
+    (HERE.parent / "results" / "lp_port_dense_results.json").write_text(json.dumps(out, indent=1))
     log("DENSE", json.dumps(out))
     raise SystemExit
 
@@ -399,7 +399,7 @@ if os.environ.get("FOLLOWUP") in ("1", "2", "3"):
         "L_trigger_in_L": {"mean_on_looping": round(float(yt[:nR].mean()), 3), "mean_on_productive": round(float(yt[nR:].mean()), 3),
                            "sd_on_productive": round(float(yt[nR:].std()), 3)}}
     if os.environ.get("FOLLOWUP") == "2":
-        (HERE / "lp_port_trigger_firing.json").write_text(json.dumps(fu["trigger_firing_heldout_tokens"], indent=1))
+        (HERE.parent / "results" / "lp_port_trigger_firing.json").write_text(json.dumps(fu["trigger_firing_heldout_tokens"], indent=1))
         log("FIRING", json.dumps(fu["trigger_firing_heldout_tokens"]))
         raise SystemExit
 
@@ -435,7 +435,7 @@ if os.environ.get("FOLLOWUP") in ("1", "2", "3"):
             apply_edit(dS, allc, v_, 2.0)
             dc["test"][k_] = summarize(f"TEST {k_} x2", *run(test))
             down.weight.data = W0.clone()
-            (HERE / f"lp_port_dense_controls{TAG}.json").write_text(json.dumps(dc, indent=1, default=float))
+            (HERE.parent / "results" / f"lp_port_dense_controls{TAG}.json").write_text(json.dumps(dc, indent=1, default=float))
         log(f"FOLLOWUP 3 wrote lp_port_dense_controls{TAG}.json")
         raise SystemExit
     fu["test"] = {"base": summarize("TEST base", *run(test))}
@@ -446,7 +446,7 @@ if os.environ.get("FOLLOWUP") in ("1", "2", "3"):
             fu["test"][f"{name} x{sc}"] = summarize(f"TEST {name} x{sc}", *run(test))
             down.weight.data = W0.clone()
             fu["test"][f"{name} x{sc}"]["weights_changed"] = int((np.abs(np.asarray(v)) > 1e-6).sum() * W0.shape[0])
-        (HERE / "lp_port_followup_results.json").write_text(json.dumps(fu, indent=1, default=float))
+        (HERE.parent / "results" / "lp_port_followup_results.json").write_text(json.dumps(fu, indent=1, default=float))
     log("FOLLOWUP wrote lp_port_followup_results.json")
     raise SystemExit
 

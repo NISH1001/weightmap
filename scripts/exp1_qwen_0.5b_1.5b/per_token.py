@@ -2,14 +2,14 @@
 
 The transplant in s4/q3b writes Map(h_L) into S only over the prompt. Here S and L (3B) decode together:
 at each step L reads the same tokens (S's own output), its layer-match[a] state is mapped by the closed-form
-ridge map (results_3b/maps.pt) and blended into S's layer-a output for the new token:
+ridge map (results/exp1_3b/maps.pt) and blended into S's layer-a output for the new token:
     h_S <- (1 - beta) h_S + beta Map(h_L)
 Sink tokens (norm > 5x the row's prompt median) are left alone, as in the transplant.
 Control: a random linear map with the same Frobenius norm and the same bias (perturbation without content).
 Problems: from the 110-problem test slice of q3b_quick.py, the 3B-only targets (3B right, S wrong) and the
 problems S already solves (damage check). Greedy, 512 tokens. No training.
 
-Run:  WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=results_3b caffeinate -i env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
+Run:  WM_L=Qwen/Qwen2.5-3B-Instruct WM_OUT=exp1_3b caffeinate -i env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
       PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.4 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.3 uv run python per_token.py
 """
 import numpy as np

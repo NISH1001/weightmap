@@ -27,7 +27,7 @@ mpl.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica
 
 
 def load(name):
-    return json.loads((HERE / name).read_text())
+    return json.loads((HERE.parent / "results" / name).read_text())
 
 
 def style(ax, title):

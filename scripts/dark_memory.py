@@ -33,7 +33,7 @@ from weightmap import linalg
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-OUT = HERE / os.environ.get("DM_OUT", "dark_memory_results.json")
+OUT = HERE.parent / "results" / os.environ.get("DM_OUT", "dark_memory_results.json")
 MODELS = {"qwen3b": "Qwen/Qwen2.5-3B-Instruct", "qwen1.5b": "Qwen/Qwen2.5-1.5B-Instruct",
           "qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct"}
 PAIRS = [("qwen3b", "qwen0.5b"), ("qwen3b", "qwen1.5b"), ("qwen1.5b", "qwen0.5b")]

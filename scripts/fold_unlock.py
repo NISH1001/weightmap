@@ -32,7 +32,7 @@ from weightmap import linalg
 from weightmap.models import default_device, empty_cache
 
 HERE = Path(__file__).parent
-OUT = HERE / "fold_unlock_results.json"
+OUT = HERE.parent / "results" / "fold_unlock_results.json"
 MODELS = {"qwen3b": "Qwen/Qwen2.5-3B-Instruct", "qwen1.5b": "Qwen/Qwen2.5-1.5B-Instruct",
           "qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct"}
 DONOR, RECIPIENTS, DEPTH = "qwen3b", ["qwen0.5b", "qwen1.5b"], 0.4

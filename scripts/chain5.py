@@ -21,8 +21,8 @@ from weightmap import align, linalg
 from weightmap.models import default_device, empty_cache, hidden_states
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "chain5_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "chain5_results.json"
 CHAIN = ["Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-0.5B-Instruct",
          "HuggingFaceTB/SmolLM2-360M", "HuggingFaceTB/SmolLM2-135M"]
 QWEN = set(CHAIN[:3])

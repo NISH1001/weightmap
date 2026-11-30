@@ -17,8 +17,8 @@ from weightmap import align, linalg
 from weightmap.models import default_device, empty_cache, hidden_states
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "recursion_seeds_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "recursion_seeds_results.json"
 CHAIN = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M",
          "HuggingFaceTB/SmolLM2-135M"]
 SEEDS = [0, 1, 2, 3, 4]

@@ -15,7 +15,7 @@ import torch
 from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).parent
-R = ROOT / "results"
+R = ROOT.parents[1] / "results" / "exp1"
 FIG = ROOT.parents[1] / "docs" / "figures"   # repo-level docs/figures
 FIG.mkdir(parents=True, exist_ok=True)
 

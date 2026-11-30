@@ -24,8 +24,8 @@ from weightmap import align, linalg
 from weightmap.models import base_model, default_device, empty_cache
 
 HERE = Path(__file__).parent
-EXP1 = HERE / "exp1_qwen_0.5b_1.5b" / "results"
-OUT = HERE / "neuron_match_results.json"
+EXP1 = HERE.parent / "results" / "exp1"
+OUT = HERE.parent / "results" / "neuron_match_results.json"
 L_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 SMALL = {"qwen0.5b": "Qwen/Qwen2.5-0.5B-Instruct", "smol135m": "HuggingFaceTB/SmolLM2-135M",
          "qwen0.5b_random": "Qwen/Qwen2.5-0.5B-Instruct"}
