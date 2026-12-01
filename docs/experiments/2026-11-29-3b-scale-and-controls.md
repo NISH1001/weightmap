@@ -27,6 +27,7 @@ Result files are in `results/` (run logs in `results/logs/`; exp1 outputs with 3
 | 11 | Which models loop? | `scripts/loop_survey.py` | `loop_survey_results.json` |
 | 12 | Dense loop-edit port on new pairs, and at n = 1,259 | `scripts/lp_port.py` (`FOLLOWUP=3`, new `LP_*` env) | `lp_port_dense_controls_*.json` |
 | 13 | Loop program defined in the shared subspace | `scripts/subspace_loop.py` | `subspace_loop_*.json` |
+| 14 | Direction of the edit through the map | `scripts/direction_transfer.py` | `direction_transfer.json` |
 
 Unless stated, R² is held-out with a text-level split, and "part L computes" = trained-L R² minus the R² of
 a map from L's input embeddings (layer 0).
@@ -183,6 +184,17 @@ Observation: the unlock beats token identity and a random map in every pair. On 
 the subject-token control. Absent facts favour rotation over subject tokens in two pairs, on small n
 (62–107 absent facts) and with many comparisons made.
 
+**Multiple comparisons (added 2026-11-30).** The big run makes 54 paired comparisons (3 pairs × 2 maps ×
+3 controls × 3 fact groups). Holm correction on the one-sided bootstrap p (5,000 resamples, so the smallest
+p is 0.0002 and the smallest adjusted p is 0.011): 24 of 54 stay below 0.05.
+
+- Every "map − random rotation" comparison on all facts survives, in all three pairs.
+- "Map − token id" on all facts survives for 3B → 1.5B and 1.5B → 0.5B. For 3B → 0.5B it does not
+  (ridge: adjusted p 0.07; rotation: 0.16).
+- "Rotation − subject tokens, absent" survives for 3B → 0.5B (adjusted p 0.038) and not for 1.5B → 0.5B
+  (0.19).
+- No "map − subject tokens" comparison on dark facts or on all facts survives (raw p ≥ 0.10).
+
 ## 8. Fold the unlock into S's weights
 
 One dense closed-form edit of S's MLP `down_proj` at the unlock layer: rows = S's MLP activation at the subject
@@ -298,6 +310,23 @@ Loop rate (early NLL).
 Result: passes the rule (8.5 points below the best null; NLL +3%). The published 21% → 10% reproduces at 6×
 the sample for this pair. The method did not help with the 3B donor at n = 200.
 
+**Second pair at n = 1,259** (360M ← 1.5B, layer 19, added 2026-11-30; same settings and rule;
+`lp_port_dense_controls_360m_q1.5b_bign.json`):
+
+| condition | loops | accuracy | early NLL |
+|---|---|---|---|
+| base | 19.1% | 1.9% | 1.22 |
+| **real port (567 neurons)** | **10.2%** | 2.8% | 1.26 |
+| port program on shuffled targets | 4.9% | 1.2% | 1.26 |
+| real weights shuffled over the same neurons | 33.0% | 1.3% | 1.24 |
+| same, seed 20 | 40.1% | 1.5% | 1.34 |
+| real weights, random signs | 26.7% | 2.1% | 1.27 |
+| same, seed 30 | 9.5% | 2.1% | 1.36 |
+
+Result: fails the rule. Two nulls with no signal from L are below the real port (4.9% and 9.5%); the first
+has the same early NLL as the real port. The nulls range from 4.9% to 40.1%. For this pair the loop drop does
+not depend on L's trigger. The dense port passes for one pair (135M ← 1.5B) and fails for the second.
+
 ## 13. Loop program in the shared subspace
 
 No neurons. At S layer a: h ← h − g(h) · c|d_S| · unit(u), g = sigmoid((t·h − θ)/τ). Trigger t = Fisher LDA
@@ -335,6 +364,54 @@ directions: 0.27–0.54. Cosine between d_S and Map(d_L): 0.95–0.99.
 
 Result: neither gated program passes the rule (one null at 17.8%).
 
+## 14. Direction of the edit through the map (added 2026-11-30)
+
+`scripts/direction_transfer.py` → `results/direction_transfer.json`, log `results/logs/direction_transfer.log`.
+S = SmolLM2-135M, L = Qwen2.5-1.5B-Instruct. The rank-1 loop edit is dW = strength · u vᵀ. The trigger v is S's
+own 8-neuron LP trigger in every condition. Only the payload direction u changes, at equal norm:
+
+- A own: S's loop direction.
+- B mapped: L's loop direction through a map fitted on unrelated text (exp1 MATH + NQ answers).
+- C relabelled: L's direction from loop/productive labels shuffled over texts, same map (null).
+- D random: a random direction (null).
+
+Layer (blocks 12, 15, 18, 21) and strength (2, 4) chosen per condition, nulls included, on 200 GSM8K train
+problems not used for the directions: lowest loop rate with early NLL within +15% of base. Then one run per
+condition on 1,259 test problems. Rule fixed before the run: B below base, C and D, early NLL within +15%.
+
+Cosine with S's own direction: B 0.79–0.87 at all four blocks; C 0.01–0.14; D about 0. S-own trigger AUC
+(held-out tokens): 0.64, 0.65, 0.69, 0.57.
+
+| condition | chosen | tune loops (base 24.5%) | test loops | accuracy | early NLL |
+|---|---|---|---|---|---|
+| base | | | 22.5% | 1.3% | 1.43 |
+| A own | block 21, ×4 | 13.5% | 16.6% | 1.8% | 1.58 |
+| **B mapped** | block 12, ×4 | 16.5% | **18.5%** | 1.9% | 1.41 |
+| C relabelled | block 15, ×4 | 17.5% | 20.2% | 1.2% | 1.46 |
+| D random | block 15, ×4 | 20.5% | 21.2% | 1.4% | 1.43 |
+
+Paired bootstrap on the 1,259 problems (5,000 resamples), difference in loop rate, 95% CI:
+
+| comparison | difference | one-sided p |
+|---|---|---|
+| B − base | −4.0 [−6.8, −1.2] | 0.004 |
+| B − C | −1.7 [−4.4, +1.1] | 0.13 |
+| B − D | −2.7 [−5.4, +0.2] | 0.04 |
+| A − base | −5.9 [−8.7, −3.0] | < 0.001 |
+| B − A | +1.9 [−1.0, +4.7] | |
+
+Result: passes the rule on point estimates (B is below base and both nulls, early NLL −1%). The margin over
+the relabelled null is not significant. B gets about two thirds of A's effect, and B and A are not separated.
+The own-direction edit is itself modest at this sample (−5.9 points, early NLL +11%); the 21% → 8.5% of
+EXPERIMENTS.md §5.16 (200 problems, strength tuned on 60) does not reproduce at this size.
+
+At one setting (block 12, ×4, tune slice): A 14.5%, B 16.5%, C 31.5%, D 55.5%. Not a test: the setting was
+picked after seeing these numbers.
+
+Reading: the map delivers the direction (cosine 0.8 with S's own, against 0.1 for the null), and used as the
+payload of an edit it reduces loops by 4 points without a fluency cost. It is not separated from the
+relabelled null, so "the direction of a fix transfers" is supported weakly, for one pair.
+
 ## Measurement note: n = 200 loop rates are too noisy
 
 Two payloads with cosine 0.988, under the same gate, gave 14.5% and 23.5% loops (§13, 135M ← 1.5B). Content-free
@@ -354,13 +431,82 @@ n = 1,259 runs are the ones to use.
    models.
 6. **Layer choice by geometry.** CKA / key R² pick a layer that loses up to 45% of fact transfer (§6).
 
-## Open questions to discuss before updating the report
+## Open questions: decisions (2026-11-30)
 
-1. How to frame §12: a positive for one donor–recipient pair, and why it fails with the 3B donor (judge model
-   differs; strength not tuned per pair; layer by relative depth).
-2. Whether the subspace gate result (§13: detector transfers at AUC 0.93, behaviour change does not pass) goes
-   in as a finding or a note.
-3. Whether §4b (computed part holds on arXiv text, token identity does not) belongs in §4.2 of the report as a
-   strengthening of H1.
-4. Whether to rerun §12 on 360M ← 1.5B and 135M ← 3B at n = 1,259 before writing (about 45 min each).
-5. Multiple comparisons in §7: the absent-fact result is p ≈ 0.001–0.007 among 18 comparisons per pair (54 in total).
+1. **Framing of §12.** The dense port does not use the map W and is not chained. L gives one scalar per token
+   (its trigger value). A separate label-free LP re-expresses that scalar in S's MLP neurons. The payload is
+   S's own loop direction. So §12 is not evidence for the map. The report presents the loop result in two
+   parts: (a) through the map (§13): the detector transfers, the behaviour change does not pass; (b) through
+   a direct neuron-level fit with S's payload (§12): passes for 135M ← 1.5B.
+2. **§13 goes in as a finding**, as part (a) above.
+3. **§4b goes into report §4.2** as a control that strengthens H1.
+4. **Rerun of §12 at n = 1,259 for 360M ← 1.5B:** done, fails the rule (§12). The wording is "one pair".
+   A follow-up test is running: `scripts/direction_transfer.py` (same trigger in every condition, only the
+   payload direction changes: own, mapped through an independent map, relabelled null, random null; layer and
+   strength tuned per condition on a separate slice).
+5. **Multiple comparisons in §7:** done, see §7. The absent-fact result survives Holm in one pair only.
+
+## Post update (draft; applied to the report on 2026-11-30)
+
+This draft was applied to the report (update box, abstract, short version, new §4.5, §5.5 and §6.5, figures U1
+and U2) and to the README. The applied text is longer than the draft below and includes the §14 result.
+
+**What changed against the published post (2026-11-27):**
+
+| Post claim | Status | Reason |
+|---|---|---|
+| (1) Map R² ≈ 0.65, token identity explains 54–82% | Holds, stronger | Same at 3B; stable over 5 splits (SD ≤ 0.01); holds on arXiv text where the embedding-only map falls to 0.10 / −0.005 (§1, §4) |
+| (2) Facts transfer partly, 56–82% of own-state ceiling | Holds, range wider | Qwen ladder gives 45–82%; lowest for 0.5B → 3B. Layer choice by CKA can lose up to 45%, so the published numbers can be underestimates (§6) |
+| (3) A steering direction does not transfer | Unchanged | Not retested |
+| (4) "A weight edit transfers in a dense form", 21% → 10% | **Narrowed** | Number replicates at n = 1,259 (22.5% → 10.1%, 5 nulls 18.6–30.6%). But it is one pair; other pairs are inconsistent at n = 200; the edit does not use the map; the map-based version fails (§12, §13) |
+| (5) Computation and ability do not transfer | Holds | 3B as L: MATH −2.7 [−9.1, +3.6], NQ −3.0 [−5.7, −0.3] (§9) |
+| §4.1 asymmetry is "weak evidence for containment" | **Withdrawn** | At equal width the gap is within 0.01 (§2) |
+| H5 composition, 3-step chain keeps 95% | Holds, stronger | 5 models, 4 hops, keeps 0.936; a trained middle model keeps 0.89–0.90 where its embedding keeps 0.59–0.66 (§3, §4c) |
+| Limitations: all models ≤ 1.5B | Updated | Now ≤ 3B |
+
+**Draft text.**
+
+*Box at the top of the post:*
+
+> **Update, 30 November 2026.** We repeated the main tests with Qwen2.5-3B and added controls. The map
+> results hold and are stronger: the fit is the same at 3B, it holds on text from another domain, and a chain
+> of five models keeps 94% of the direct fit. One claim is narrower. The dense weight edit of §6.4 replicates
+> on 1,259 problems for the original model pair, but it does not use the map, and a version that does use the
+> map changes no behaviour. One remark is withdrawn: the direction asymmetry of §4.1 comes from width.
+> Changed passages are marked. Full log: `docs/experiments/2026-11-29-3b-scale-and-controls.md`.
+
+*Abstract, claim (4), replace with:*
+
+> (4) A weight edit carries over in one dense form, for one model pair, and not through the map. Eight of the
+> small model's neurons cannot reproduce the large model's loop trigger (R² 0.05). Fitted directly onto 574 of
+> the small model's neurons and used to gate the small model's own loop direction, the trigger cuts loops
+> from 22.5% to 10.1% on 1,259 problems, where five unselective controls give 18.6% to 30.6%. For a second
+> pair (SmolLM2-360M) the same edit gives 10.2% against 19.1%, but two controls with no signal from the large
+> model give 4.9% and 9.5%, so the large model's trigger is not what removes the loops there. The same
+> program built through the map (trigger read through the map, direction mapped from the large model) detects
+> loops as well as the small model's own detector (AUC 0.93) and does not reduce them (19.2%, with a control
+> at 17.8%).
+
+*Findings table, last row:*
+
+> | Weight edits transfer | One pair, not through the map | Trigger in 8 neurons: no (R² 0.05). Trigger fitted onto 574 neurons, gating the small model's own direction: loops 22.5% to 10.1% (n = 1,259); controls 18.6–30.6%. Through the map: detector AUC 0.93, loops 19.2% against a control at 17.8% (§6.4) |
+
+*§4.1, replace the last paragraph:*
+
+> $L \to S$ beats $S \to L$ by 0.04 for the Qwen pair and by 0.07–0.12 for SmolLM2. This gap comes from
+> width. When both sides are reduced to the same number of dimensions (PCA to 512 or fewer), the two
+> directions are within 0.01. The asymmetry is not evidence for containment.
+
+*Abstract claim (2) and the facts row:* change "56–82%" to "45–82%" and add: "With Qwen2.5-3B the map beats
+the subject-token control in the swap test (34.0% against 17.3%, n = 197)."
+
+*Limitations:* "All six models have 1.5 billion parameters or fewer" becomes "All models have 3 billion
+parameters or fewer". Add: "The dense weight edit works for one model pair. Loop rates on 200 problems vary
+by about 10 points between runs, so loop results on 200 problems are not reliable."
+
+*New short subsection (after §4.4), "Scale and controls":* the ladder table (§1), the out-of-domain table
+(§4b), the chain control (§4c), neurons versus subspace (§5).
+
+*New negative results to report (not in the post, so no correction):* the dark-memory unlock ties the
+subject-token control on dark facts (§7); folding the unlock into weights does not generalise to new
+subjects (§8); per-token mapping during decoding does not help (§10).

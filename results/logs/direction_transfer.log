@@ -1,0 +1,62 @@
+W1130 19:58:27.373000 25944 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/npantha/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Nov 11 20:54:13 2026).
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6757.59it/s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5137.88it/s]
+19:59:21 loop texts 95 productive 305
+20:00:41 map [{"small_layer": 12, "large_layer": 2, "cka": 0.8398802876472473, "r2_large_to_small": 0.7385036087068085, "r2_small_to_large": 0.5501725016521666, "r2_shuffled_control": -0.23922847999029728, "n_tokens": 4237, "n_test_tokens": 936, "holdout_by": "text", "pair_by": "cka", "r2_small_prev_layer": 0.9468643753527464}, {"small_layer": 15, "large_layer": 4, "cka": 0.8319442868232727, "r2_large_to_small": 0.704186260651658, "r2_small_to_large": 0.49995771681625634, "r2_shuffled_control": -0.27204224493090257, "n_tokens": 4237, "n_test_tokens": 936, "holdout_by": "text", "pair_by": "cka", "r2_small_prev_layer": 0.9515929335115464}, {"small_layer": 18, "large_layer": 17, "cka": 0.8277127146720886, "r2_large_to_small": 0.6298417140570477, "r2_small_to_large": 0.5131282944713985, "r2_shuffled_control": -0.25447974451662425, "n_tokens": 4237, "n_test_tokens": 936, "holdout_by": "text", "pair_by": "cka", "r2_small_prev_layer": 0.921332999155805}, {"small_layer": 21, "large_layer": 23, "cka": 0.852954089641571, "r2_large_to_small": 0.6282694354042566, "r2_small_to_large": 0.45241331138365026, "r2_shuffled_control": -0.28569595108564627, "n_tokens": 4237, "n_test_tokens": 936, "holdout_by": "text", "pair_by": "cka", "r2_small_prev_layer": 0.9278451746434847}]
+20:01:45 layer 12 {"L_layer": 2, "dS_norm": 14.849, "cos_with_own": {"B_mapped": 0.8591, "C_relabelled": 0.0902, "D_random": -0.0098}}
+20:02:49 layer 15 {"L_layer": 4, "dS_norm": 17.912, "cos_with_own": {"B_mapped": 0.8713, "C_relabelled": 0.1044, "D_random": -0.0147}}
+20:03:53 layer 18 {"L_layer": 17, "dS_norm": 23.542, "cos_with_own": {"B_mapped": 0.8032, "C_relabelled": 0.0062, "D_random": -0.021}}
+20:04:57 layer 21 {"L_layer": 23, "dS_norm": 30.924, "cos_with_own": {"B_mapped": 0.7856, "C_relabelled": 0.1413, "D_random": -0.0327}}
+20:05:06 trigger tokens: loop 1140 productive 1220 held-out 480
+20:05:10 layer 12 S-own trigger AUC 0.6417
+20:05:15 layer 15 S-own trigger AUC 0.6494
+20:05:20 layer 18 S-own trigger AUC 0.6879
+20:05:25 layer 21 S-own trigger AUC 0.568
+20:06:06 TUNE base {'loop_rate': 0.245, 'accuracy': 0.005, 'early_nll': 1.4832}
+20:06:47 TUNE A_own L12 x2.0 {'loop_rate': 0.18, 'accuracy': 0.03, 'early_nll': 1.481}
+20:07:28 TUNE A_own L12 x4.0 {'loop_rate': 0.145, 'accuracy': 0.01, 'early_nll': 1.4024}
+20:08:09 TUNE A_own L15 x2.0 {'loop_rate': 0.25, 'accuracy': 0.01, 'early_nll': 1.5085}
+20:08:49 TUNE A_own L15 x4.0 {'loop_rate': 0.28, 'accuracy': 0.01, 'early_nll': 1.4907}
+20:09:30 TUNE A_own L18 x2.0 {'loop_rate': 0.255, 'accuracy': 0.015, 'early_nll': 1.5129}
+20:10:11 TUNE A_own L18 x4.0 {'loop_rate': 0.28, 'accuracy': 0.025, 'early_nll': 1.5535}
+20:10:52 TUNE A_own L21 x2.0 {'loop_rate': 0.21, 'accuracy': 0.02, 'early_nll': 1.5629}
+20:11:33 TUNE A_own L21 x4.0 {'loop_rate': 0.135, 'accuracy': 0.005, 'early_nll': 1.6632}
+20:12:14 TUNE B_mapped L12 x2.0 {'loop_rate': 0.265, 'accuracy': 0.03, 'early_nll': 1.4838}
+20:12:55 TUNE B_mapped L12 x4.0 {'loop_rate': 0.165, 'accuracy': 0.025, 'early_nll': 1.4606}
+20:13:35 TUNE B_mapped L15 x2.0 {'loop_rate': 0.255, 'accuracy': 0.015, 'early_nll': 1.5118}
+20:14:16 TUNE B_mapped L15 x4.0 {'loop_rate': 0.27, 'accuracy': 0.01, 'early_nll': 1.5107}
+20:14:57 TUNE B_mapped L18 x2.0 {'loop_rate': 0.235, 'accuracy': 0.01, 'early_nll': 1.5312}
+20:15:39 TUNE B_mapped L18 x4.0 {'loop_rate': 0.275, 'accuracy': 0.015, 'early_nll': 1.5746}
+20:16:19 TUNE B_mapped L21 x2.0 {'loop_rate': 0.37, 'accuracy': 0.035, 'early_nll': 1.5106}
+20:17:01 TUNE B_mapped L21 x4.0 {'loop_rate': 0.375, 'accuracy': 0.015, 'early_nll': 1.5721}
+20:17:41 TUNE C_relabelled L12 x2.0 {'loop_rate': 0.315, 'accuracy': 0.005, 'early_nll': 1.5168}
+20:18:22 TUNE C_relabelled L12 x4.0 {'loop_rate': 0.315, 'accuracy': 0.025, 'early_nll': 1.5724}
+20:19:03 TUNE C_relabelled L15 x2.0 {'loop_rate': 0.24, 'accuracy': 0.01, 'early_nll': 1.5118}
+20:19:44 TUNE C_relabelled L15 x4.0 {'loop_rate': 0.175, 'accuracy': 0.005, 'early_nll': 1.5195}
+20:20:24 TUNE C_relabelled L18 x2.0 {'loop_rate': 0.22, 'accuracy': 0.0, 'early_nll': 1.5253}
+20:21:05 TUNE C_relabelled L18 x4.0 {'loop_rate': 0.275, 'accuracy': 0.0, 'early_nll': 1.5521}
+20:21:46 TUNE C_relabelled L21 x2.0 {'loop_rate': 0.395, 'accuracy': 0.01, 'early_nll': 1.4845}
+20:22:27 TUNE C_relabelled L21 x4.0 {'loop_rate': 0.575, 'accuracy': 0.005, 'early_nll': 1.6408}
+20:23:08 TUNE D_random L12 x2.0 {'loop_rate': 0.32, 'accuracy': 0.015, 'early_nll': 1.5343}
+20:23:48 TUNE D_random L12 x4.0 {'loop_rate': 0.555, 'accuracy': 0.02, 'early_nll': 1.4993}
+20:24:29 TUNE D_random L15 x2.0 {'loop_rate': 0.255, 'accuracy': 0.025, 'early_nll': 1.4944}
+20:25:10 TUNE D_random L15 x4.0 {'loop_rate': 0.205, 'accuracy': 0.02, 'early_nll': 1.5151}
+20:25:50 TUNE D_random L18 x2.0 {'loop_rate': 0.24, 'accuracy': 0.005, 'early_nll': 1.5174}
+20:26:31 TUNE D_random L18 x4.0 {'loop_rate': 0.26, 'accuracy': 0.01, 'early_nll': 1.4975}
+20:27:12 TUNE D_random L21 x2.0 {'loop_rate': 0.345, 'accuracy': 0.005, 'early_nll': 1.5443}
+20:27:53 TUNE D_random L21 x4.0 {'loop_rate': 0.49, 'accuracy': 0.02, 'early_nll': 1.6707}
+20:27:53 chosen A_own {"layer": 21, "scale": 4.0, "tune_loop_rate": 0.135, "tune_early_nll": 1.6632, "within_nll_cap": true}
+20:27:53 chosen B_mapped {"layer": 12, "scale": 4.0, "tune_loop_rate": 0.165, "tune_early_nll": 1.4606, "within_nll_cap": true}
+20:27:53 chosen C_relabelled {"layer": 15, "scale": 4.0, "tune_loop_rate": 0.175, "tune_early_nll": 1.5195, "within_nll_cap": true}
+20:27:53 chosen D_random {"layer": 15, "scale": 4.0, "tune_loop_rate": 0.205, "tune_early_nll": 1.5151, "within_nll_cap": true}
+20:32:15 TEST base {'loop_rate': 0.2248, 'accuracy': 0.0127, 'early_nll': 1.4281}
+20:36:35 TEST A_own L21 x4.0 {'loop_rate': 0.166, 'accuracy': 0.0175, 'early_nll': 1.5811}
+20:40:55 TEST B_mapped L12 x4.0 {'loop_rate': 0.1851, 'accuracy': 0.0191, 'early_nll': 1.4102}
+20:45:14 TEST C_relabelled L15 x4.0 {'loop_rate': 0.2017, 'accuracy': 0.0119, 'early_nll': 1.4625}
+20:49:34 TEST D_random L15 x4.0 {'loop_rate': 0.2121, 'accuracy': 0.0143, 'early_nll': 1.432}
+20:49:35 bootstrap {"B_mapped-base": {"diff": -0.0397, "ci95": [-0.0675, -0.0119], "p_ge_0": 0.0036}, "B_mapped-C_relabelled": {"diff": -0.0167, "ci95": [-0.0437, 0.0111], "p_ge_0": 0.1252}, "B_mapped-D_random": {"diff": -0.027, "ci95": [-0.054, 0.0016], "p_ge_0": 0.0368}, "A_own-base": {"diff": -0.0588, "ci95": [-0.0866, -0.0302], "p_ge_0": 0.0}, "B_mapped-A_own": {"diff": 0.0191, "ci95": [-0.0103, 0.0469], "p_ge_0": 0.9112}}
+20:49:35 passes rule: True wrote /Users/npantha/dev/impact/experiments/weightmap/results/direction_transfer.json
