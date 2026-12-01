@@ -14,6 +14,7 @@ Run:  caffeinate -i env HF_HUB_OFFLINE=1 PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.4 \
 """
 import gc
 import json
+import os
 import time
 from pathlib import Path
 
@@ -25,9 +26,10 @@ from weightmap.models import base_model, default_device, empty_cache
 
 HERE = Path(__file__).parent
 EXP1 = HERE.parent / "results" / "exp1"
-OUT = HERE.parent / "results" / "rotation_vs_ridge_results.json"
-LARGE = "Qwen/Qwen2.5-1.5B-Instruct"
-SMALL = ["Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-135M"]
+# RVR_L / RVR_S / RVR_TAG: the same comparison for another large model (defaults = the original run)
+OUT = HERE.parent / "results" / f"rotation_vs_ridge_results{os.environ.get('RVR_TAG', '')}.json"
+LARGE = os.environ.get("RVR_L", "Qwen/Qwen2.5-1.5B-Instruct")
+SMALL = os.environ.get("RVR_S", "Qwen/Qwen2.5-0.5B-Instruct,HuggingFaceTB/SmolLM2-135M").split(",")
 GRID = (1e-3, 1e-2, 1e-1, 1.0)
 K, BS, MAXLEN, CAP = 32, 4, 512, 12000
 DEV = default_device()
@@ -115,14 +117,28 @@ def both(X, Y, tr_in, va_in, tr, te):
 
 
 res = {"setup": {"large": LARGE, "k": K, "cap_tokens": CAP, "grid": GRID}, "pairs": []}
-Lt, tokL = load(LARGE)
-Lr, _ = load(LARGE, random_init=True)
+# RVR_SEQ=1: hold one copy of L at a time (trained, then random-init), for an L too large to load twice
+SEQ = os.environ.get("RVR_SEQ") == "1"
+if SEQ:
+    tokL = AutoTokenizer.from_pretrained(LARGE)
+else:
+    Lt, tokL = load(LARGE)
+    Lr, _ = load(LARGE, random_init=True)
 for name in SMALL:
     t0 = time.time()
     S, tokS = load(name)
     n = len(base_model(S).layers) - 1
     s_layers = sorted({round(0.4 * n), round(0.6 * n)})
-    XS, XL, groups = collect(S, tokS, {"trained": Lt, "random": Lr}, tokL, s_layers)
+    if SEQ:
+        XL = {}
+        for key, rnd in (("trained", False), ("random", True)):
+            Lm, _ = load(LARGE, random_init=rnd)
+            XS, xl, groups = collect(S, tokS, {key: Lm}, tokL, s_layers)   # same seeded positions in both passes
+            XL.update(xl)
+            del Lm, xl
+            gc.collect(); empty_cache(torch.device(DEV))
+    else:
+        XS, XL, groups = collect(S, tokS, {"trained": Lt, "random": Lr}, tokL, s_layers)
     mS, mL = XS[s_layers[0]].norm(dim=1), XL["trained"][XL["trained"].shape[0] // 2].norm(dim=1)
     keep = ((mS < 5 * mS.median()) & (mL < 5 * mL.median())).nonzero().squeeze(-1)
     keep = keep[torch.randperm(len(keep), generator=torch.Generator().manual_seed(0))][:CAP]

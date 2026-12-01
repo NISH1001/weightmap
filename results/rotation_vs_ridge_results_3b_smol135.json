@@ -1,0 +1,67 @@
+{
+ "setup": {
+  "large": "Qwen/Qwen2.5-3B-Instruct",
+  "k": 32,
+  "cap_tokens": 12000,
+  "grid": [
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ]
+ },
+ "pairs": [
+  {
+   "small": "HuggingFaceTB/SmolLM2-135M",
+   "n_tokens": 4238,
+   "layers": [
+    {
+     "small_layer": 12,
+     "trained_layer": 4,
+     "random_layer": 0,
+     "trained_best": {
+      "ridge": 0.7441,
+      "rotation": 0.5802
+     },
+     "L_embedding": {
+      "ridge": 0.6034,
+      "rotation": 0.3894
+     },
+     "random_best": {
+      "ridge": 0.5005,
+      "rotation": 0.2438
+     },
+     "S_to_L_trained": {
+      "ridge": 0.5671,
+      "rotation": 0.4787
+     },
+     "shared_part_ridge": 0.1407,
+     "shared_part_rotation": 0.1908
+    },
+    {
+     "small_layer": 17,
+     "trained_layer": 6,
+     "random_layer": 0,
+     "trained_best": {
+      "ridge": 0.6918,
+      "rotation": 0.5389
+     },
+     "L_embedding": {
+      "ridge": 0.4952,
+      "rotation": 0.3055
+     },
+     "random_best": {
+      "ridge": 0.409,
+      "rotation": 0.191
+     },
+     "S_to_L_trained": {
+      "ridge": 0.517,
+      "rotation": 0.4269
+     },
+     "shared_part_ridge": 0.1966,
+     "shared_part_rotation": 0.2334
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+W1130 21:18:02.415000 44954 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+21:18:02 175 texts
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5179.86it/s]
+21:18:59 L bits/byte 0.1936
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6020.98it/s]
+21:22:48 ATLAS Qwen/Qwen2.5-1.5B-Instruct [228s] {'params_M': 1543.7, 'bits_per_byte': 0.171, 'mean_r2_L_to_S': 0.6287, 'mean_r2_S_to_L': 0.5963, 'shared_vocab': True}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7229.97it/s]
+21:25:26 ATLAS Qwen/Qwen2.5-0.5B-Instruct [158s] {'params_M': 494.0, 'bits_per_byte': 0.2216, 'mean_r2_L_to_S': 0.6265, 'mean_r2_S_to_L': 0.5527, 'shared_vocab': True}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5764.63it/s]
+21:28:22 ATLAS HuggingFaceTB/SmolLM2-360M [176s] {'params_M': 361.8, 'bits_per_byte': 0.466, 'mean_r2_L_to_S': 0.6805, 'mean_r2_S_to_L': 0.5403, 'shared_vocab': False}
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 4873.68it/s]
+21:30:42 ATLAS HuggingFaceTB/SmolLM2-135M [140s] {'params_M': 134.5, 'bits_per_byte': 0.5883, 'mean_r2_L_to_S': 0.7226, 'mean_r2_S_to_L': 0.5314, 'shared_vocab': False}
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 7420.65it/s]
+22:02:51 ATLAS google/gemma-3-270m [1929s] {'params_M': 268.1, 'bits_per_byte': 0.5505, 'mean_r2_L_to_S': 0.6419, 'mean_r2_S_to_L': 0.4803, 'shared_vocab': False}
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:20,  7.23it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 947.20it/s]
+22:04:45 ATLAS EleutherAI/pythia-160m [113s] {'params_M': 162.3, 'bits_per_byte': 1.0123, 'mean_r2_L_to_S': 0.4995, 'mean_r2_S_to_L': 0.4756, 'shared_vocab': False}
+22:04:45 wrote /Users/npantha/dev/impact/experiments/weightmap/results/atlas_3b_results.json

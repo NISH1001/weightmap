@@ -1,0 +1,7 @@
+W1130 22:23:16.166000 52428 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 5143.53it/s]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6386.40it/s]
+22:42:04 HuggingFaceTB/SmolLM2-135M {"small_layer": 12, "trained_layer": 4, "random_layer": 0, "trained_best": {"ridge": 0.7441, "rotation": 0.5802}, "L_embedding": {"ridge": 0.6034, "rotation": 0.3894}, "random_best": {"ridge": 0.5005, "rotation": 0.2438}, "S_to_L_trained": {"ridge": 0.5671, "rotation": 0.4787}, "shared_part_ridge": 0.1407, "shared_part_rotation": 0.1908}
+22:42:34 HuggingFaceTB/SmolLM2-135M {"small_layer": 17, "trained_layer": 6, "random_layer": 0, "trained_best": {"ridge": 0.6918, "rotation": 0.5389}, "L_embedding": {"ridge": 0.4952, "rotation": 0.3055}, "random_best": {"ridge": 0.409, "rotation": 0.191}, "S_to_L_trained": {"ridge": 0.517, "rotation": 0.4269}, "shared_part_ridge": 0.1966, "shared_part_rotation": 0.2334}
+22:42:34 done HuggingFaceTB/SmolLM2-135M [1158s]
+22:42:34 wrote /Users/npantha/dev/impact/experiments/weightmap/results/rotation_vs_ridge_results_3b_smol135.json
