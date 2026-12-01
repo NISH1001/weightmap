@@ -6,9 +6,7 @@ When two language models read the same text, each turns every token into a vecto
 
 The short answer: whole hidden states and some facts transfer, a large part of the map is the shared token, and compact objects do not transfer. A single steering direction and an 8-neuron weight edit do not carry over. A dense weight edit beats its controls for one pair of models and fails them for a second.
 
-**Update, 30 November 2026.** The tests were repeated with Qwen2.5-3B and more controls, and the loop edits were rerun on 1,259 problems. The map results hold; the claim about the dense weight edit is narrower. See [Update](#update-30-november-2026-3b-scale-and-controls) below and the dated log [`docs/experiments/2026-11-29-3b-scale-and-controls.md`](docs/experiments/2026-11-29-3b-scale-and-controls.md).
-
-**Write-up:** the technical report, with interactive figures and a short plain-language version, is at <https://nishparadox.com/research/weightmap/>. The full experiment log, with every table and the threats to validity, is [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+**Write-up:** the technical report, with interactive figures and a short plain-language version, is at <https://nishparadox.com/research/weightmap/>. The full experiment log, with every table and the threats to validity, is [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md). The runs with Qwen2.5-3B, the added controls and the 1,259-problem edit tests are in [`docs/experiments/2026-11-29-3b-scale-and-controls.md`](docs/experiments/2026-11-29-3b-scale-and-controls.md).
 
 ## Background
 
@@ -28,10 +26,11 @@ Despite the name, the map is in **activation space**: hidden states at tokens th
 
 | Claim | Result | Evidence |
 |---|---|---|
-| H1, H2: a map exists | Yes, for representations | Held-out R² 0.64–0.73. L's input embeddings alone give 0.35–0.59 (Figure 1). Same with Qwen2.5-3B; the part beyond the embeddings holds on another domain (Figure 5) |
+| H1, H2: a map exists | Yes, for representations | Held-out R² 0.62–0.74. L's input embeddings alone give 0.35–0.60 (Figure 1). The fit is the same with Qwen2.5-3B as L, and the part beyond the embeddings holds on another domain (Figure 5) |
 | H3: containment | Mostly, in behaviour | L solves 82% of S's MATH problems and 62% of its NQ answers. Its overall accuracy is 42% and 12% |
 | H4: ability transfers | No | MATH −0.9 points [95% CI −7.3, +5.5]. 0 of 9 problems that S never solves were fixed. With Qwen2.5-3B as L: MATH −2.7 [−9.1, +3.6], NQ −3.0 [−5.7, −0.3] |
 | H5: composition | Yes for prediction, unclear for behaviour | R² keeps 95% along a 3-step chain and 94% along a 4-step chain from Qwen2.5-3B. Fact swap through the chain keeps 53–78% of the direct result, not significant at n = 86 |
+| A more capable small model maps better | Yes | Across five small models mapped into Qwen-1.5B, Spearman 0.90 between capability and R². Across six mapped into Qwen2.5-3B, 0.94 (p = 0.017) |
 | Facts transfer | Partly | 56–82% of the own-state ceiling (45–82% on the Qwen ladder with 3B). The subject's tokens alone give 26–62% (Figure 2) |
 | A steering direction transfers | No | Through a map fitted on other texts: loops 18.5% against 21% with no edit (Figure 3) |
 | A transplanted block transfers | No | A block mapped in from L is worse than deleting the block |
@@ -64,15 +63,11 @@ We take the "looping minus productive" direction from Qwen-1.5B and map it into 
 
 A rank-1 edit `ΔW = δ u vᵀ` fires when the trigger `v·a` is large, and writes S's own loop direction `u`. A linear program finds S's own sparse trigger, in 8 neurons, which reduces loops. Porting L's trigger into 8 of S's neurons does nothing (a). Porting it with no limit on the number of neurons gives 574 neurons and cuts loops from 21% to 10%. Three controls over the same neurons do not (b): the same program on shuffled targets, the real weights shuffled over the neurons, and the real weights with random signs. The selective information is spread over many neurons. Figure 6 repeats panel (b) on 1,259 problems and for a second pair of models, where it fails. ([`scripts/lp_port.py`](scripts/lp_port.py), `DENSE=1` and `FOLLOWUP=1..3`)
 
-### Update, 30 November 2026: 3B scale and controls
-
-Every run is in the dated log [`docs/experiments/2026-11-29-3b-scale-and-controls.md`](docs/experiments/2026-11-29-3b-scale-and-controls.md).
-
 ### Figure 5. The map holds at 3B and on another domain
 
 ![scale and domain](docs/figures/fig13_scale_and_domain.png)
 
-With Qwen2.5-3B as L the map scores the same as with Qwen-1.5B (R² 0.62–0.65), and the part that L computes beyond its input embeddings is 0.22–0.29 for both (a). Over five text-level splits the standard deviation is 0.01 or less. The same maps, scored on 300 arXiv abstracts, keep 0.36–0.38, and the embedding-only maps fall to 0.10 or less (b). A chain of five models, 3B → 1.5B → 0.5B → SmolLM2-360M → SmolLM2-135M, keeps 94% of the direct fit. With the middle model replaced by its input embeddings, a two-step chain keeps 59–66% against 89–90% for the trained model. The gap between the two map directions (L → S above S → L) disappears at equal width, so it is not evidence for containment. ([`scripts/qwen_ladder.py`](scripts/qwen_ladder.py), [`scripts/robustness.py`](scripts/robustness.py), [`scripts/chain5.py`](scripts/chain5.py), [`scripts/asym_control.py`](scripts/asym_control.py))
+With Qwen2.5-3B as L the map scores the same as with Qwen-1.5B (R² 0.62–0.65), and the part that L computes beyond its input embeddings is 0.22–0.29 for both (a). SmolLM2-135M from Qwen2.5-3B gives 0.69–0.74, of which the trained model adds 0.14–0.20, against 0.13–0.18 from Qwen-1.5B. Over five text-level splits the standard deviation is 0.01 or less. The same maps, scored on 300 arXiv abstracts, keep 0.36–0.38, and the embedding-only maps fall to 0.10 or less (b). A chain of five models, 3B → 1.5B → 0.5B → SmolLM2-360M → SmolLM2-135M, keeps 94% of the direct fit. With the middle model replaced by its input embeddings, a two-step chain keeps 59–66% against 89–90% for the trained model. The gap between the two map directions (L → S above S → L) disappears at equal width, so it is not evidence for containment. ([`scripts/qwen_ladder.py`](scripts/qwen_ladder.py), [`scripts/robustness.py`](scripts/robustness.py), [`scripts/chain5.py`](scripts/chain5.py), [`scripts/asym_control.py`](scripts/asym_control.py), [`scripts/atlas_3b.py`](scripts/atlas_3b.py))
 
 ### Figure 6. Loop edits on 1,259 problems
 
@@ -80,7 +75,7 @@ With Qwen2.5-3B as L the map scores the same as with Qwen-1.5B (R² 0.62–0.65)
 
 Loop rates on 200 problems move by about 10 points between runs, so the edits were rerun on 1,259 problems with a rule fixed in advance: below no edit and below every control, with early NLL within 1.15× of the unedited model. The dense port of Figure 4 passes for SmolLM2-135M (a) and fails for SmolLM2-360M, where two controls with no signal from L do as well or better (b). In (c) the trigger is S's own in every bar and only the direction of the edit changes. L's direction, through a map fitted on other texts, reduces loops by 4.0 points (95% CI 1.2 to 6.8) and is not separated from the relabelled control (1.7 points, p = 0.13). A loop detector fitted in L and read through the map separates looping from productive tokens as well as S's own (AUC 0.93 for both), but the gated program built from it does not pass the rule. ([`scripts/lp_port.py`](scripts/lp_port.py) with `FOLLOWUP=3`, [`scripts/direction_transfer.py`](scripts/direction_transfer.py), [`scripts/subspace_loop.py`](scripts/subspace_loop.py))
 
-Other results of the update: individual neurons do not line up between models (a unit of L is predicted 7 to 9 times better by all of S's units than by its best single partner); on the Qwen ladder the fact swap from 3B to 1.5B is about twice the subject-token control (34.0% against 17.3%); and an unlock of facts the recipient misses beats a random map but not the subject-token control.
+Three further results: individual neurons do not line up between models (a unit of L is predicted 7 to 9 times better by all of S's units than by its best single partner); on the Qwen ladder the fact swap from 3B to 1.5B is about twice the subject-token control (34.0% against 17.3%); and an unlock of facts the recipient misses beats a random map but not the subject-token control.
 
 ### Earlier figures
 
@@ -222,6 +217,7 @@ tests/                  pytest suite (tiny random models, CPU, ~5 s)
 scripts/                one-off experiments; each writes its *_results.json to results/
   exp1_qwen_0.5b_1.5b/  experiment 1: stages s1–s5 and figures
   atlas_recursion.py    five small models, composed maps
+  atlas_3b.py           six smaller models mapped into Qwen2.5-3B
   rotation_vs_ridge.py  rotation vs ridge, with the token-identity controls (Figure 1)
   fact_swap.py          fact transfer by hidden-state swap (Figure 2)
   loop_controls.py      controls for the mapped loop direction (Figure 3)
@@ -248,7 +244,7 @@ uv run pytest -q
 
 ## Status
 
-Research code, run on a laptop. The models are small (135M–3B parameters). The first loop tests use 200 prompts (the update uses 1,259) and the fact swaps 86–198 facts per pair, and several pairwise differences are not significant alone. The limitations and next steps are in the [report](https://nishparadox.com/research/weightmap/) and in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+Research code, run on a laptop. The models are small (135M–3B parameters). The first loop tests use 200 prompts and the main edit tests 1,259, and the fact swaps 86–198 facts per pair, and several pairwise differences are not significant alone. The limitations and next steps are in the [report](https://nishparadox.com/research/weightmap/) and in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
 ## Citation
 
