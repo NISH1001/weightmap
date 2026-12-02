@@ -1,0 +1,221 @@
+\section{Transferring Ability, Behaviour and Facts}
+\label{sec:transfer}
+
+This section uses the map to transfer task ability, a single behaviour and individual facts, from the
+broadest object to the narrowest. Between the first two, \cref{sec:overlap} compares which problems
+each model solves.
+
+\subsection{Steering Towards the Large Model's Solved Problems}
+\label{sec:ability}
+
+Qwen-1.5B solves 38.7\% of 150 held-out MATH problems and Qwen-0.5B solves 20.7\%. Of the problems
+that only $L$ solves, 62\% are \emph{blocked}: $S$ solves them in at least one of eight sampled
+attempts (temperature 0.8, top-$p$ 0.95). The rest are \emph{absent}: $S$ never does.
+
+We computed a direction in $L$ for ``solved minus failed'': the mean answer-token state on the correct
+answers of $L$ minus the mean on the wrong answers of $S$ to the same problems. We mapped it into $S$
+and steered $S$ with it during generation, at the norm of the equivalent direction built from the
+states of $S$. Because the texts are identical, any advantage of the mapped direction must come from
+the representation of $L$. We also wrote the mapped states of $L$ directly into $S$ at the prompt
+positions. Settings were chosen on a tuning slice of the test split (40 MATH and 100 NQ problems) and
+are reported on the remainder. Intervals are a paired bootstrap over problems \citep{efron1979bootstrap}
+with 5,000 resamples. \Cref{tab:ability} gives the results for both large models.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Edit applied to $S$ & MATH ($n=110$) & NQ ($n=300$) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{$L$ = Qwen-1.5B} (unedited $S$: 25.5\%, 11.0\%)} \\
+Direction of $L$, mapped   & $-0.9$ $[-7.3, +5.5]$   & $-3.7$ $[-6.0, -1.3]$ \\
+States of $L$, written & $0.0$ $[-6.4, +6.4]$    & $-1.3$ $[-4.0, +1.3]$ \\
+Own direction of $S$       & $-13.6$ $[-21.8, -5.5]$ & $-3.3$ $[-6.0, -1.0]$ \\
+Random direction           & $-3.6$ $[-10.9, +3.6]$  & $-1.3$ $[-4.0, +1.3]$ \\
+$L$ itself                 & $+12.7$ $[+4.5, +20.9]$ & $+1.3$ $[-2.3, +5.0]$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{$L$ = Qwen-3B}} \\
+Direction of $L$, mapped   & $-2.7$ $[-9.1, +3.6]$   & $-3.0$ $[-5.7, -0.3]$ \\
+States of $L$, half wt. & $-5.5$ $[-11.8, 0.0]$   & $-1.0$ $[-3.7, +1.7]$ \\
+Random direction           & $-0.9$ $[-7.3, +4.5]$   & $-1.3$ $[-3.3, +0.7]$ \\
+$L$ itself                 & $+16.4$ $[+7.3, +26.4]$ & $+6.7$ $[+2.7, +10.7]$ \\
+\bottomrule
+\end{tabular}
+\caption{Change in the accuracy of Qwen-0.5B, in points, with 95\% intervals. No edit raises accuracy.
+The last row of each block is the large model answering by itself, which shows the room that there was
+to gain.}
+\label{tab:ability}
+\end{table}
+
+Nothing improved. Of the 12 absent MATH problems, 9 fall in the evaluation set, and no edit solved any
+of them. With 9 problems this test has little power: zero successes is compatible with a true rate of
+up to about 30\%. On the blocked problems the rate was 30.8\% before and after steering with the
+mapped direction. Writing the mapped states of $L$ over the prompt states of $S$ leaves $S$ solving
+problems at its usual rate. The mapped states are usable by the later layers of $S$, and they add
+nothing.
+
+A larger donor does not change the result. With Qwen-3B as $L$ no edit raises accuracy, and the NQ
+direction lowers it. We also let the two models decode together, with the mapped state of Qwen-3B
+blended into $S$ at every step. On 27 MATH problems that Qwen-3B solves and $S$ fails in a plain greedy
+run, the decoding loop of $S$ alone solves 37.0\%. No blend weight raised that (25.9--29.6\%), and
+full replacement reduced it to 3.7\%. H4 fails with a 3B donor as it does with a 1.5B donor.
+
+\subsection{Solved-Problem Overlap Across Model Sizes}
+\label{sec:overlap}
+
+The ability result is easier to read next to a simpler measurement: which held-out problems each model
+answers correctly. We scored a tiny model (SmolLM2-135M-Instruct), a small model (Qwen-0.5B) and a
+large model (Qwen-1.5B) on the same MATH and NQ prompts and compared the sets of solved problems
+(\cref{fig:overlap}). The
+tiny model never writes a boxed answer, so MATH is graded leniently for all three models in this
+comparison (\cref{app:ability}).
+
+On MATH the large model solves 28 of the 34 problems that the small model solves (82\%), and four of
+the five that the tiny model solves. On NQ it answers 25 of the 40 questions that the small model
+answers (62\%), and each model also answers questions that the others miss. Both overlaps are well
+above the overall accuracy of the large model on the task, 42\% on MATH and 12\% on NQ, so on both
+tasks the models largely succeed on the same items. The same holds one size up. With the strict
+grader, Qwen-0.5B, Qwen-1.5B and Qwen-3B solve 31, 58 and 66 of the 150 MATH problems, and Qwen-3B
+solves 24 of the 31 and 47 of the 58. On NQ it answers 30 of the 40 questions that Qwen-0.5B answers
+and 32 of the 48 that Qwen-1.5B answers.
+
+The overlap is closer to complete on MATH. With five tiny-model problems and substring grading on NQ,
+the data do not establish a difference in kind between reasoning and recall. For \cref{sec:ability}
+the relevant point is narrower: most of what the small model solves, the large model solves too, so
+the useful direction of transfer is from large to small.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{p_overlap.pdf}
+\caption{Solved-problem overlap. Blue: the share of the problems solved by the smaller model that the
+larger model also solves, with the counts above each bar. Grey: the accuracy of the larger model on
+all problems. The overlap is well above that accuracy in every pair. (a) MATH. (b) Natural Questions.
+The pairs with SmolLM2-135M use the lenient MATH grader.}
+\label{fig:overlap}
+\end{figure*}
+
+\subsection{Transferring a Loop Direction}
+\label{sec:loopdir}
+
+Here $S$ is SmolLM2-135M and $L$ is Qwen-1.5B. $S$ falls into repetition loops on 21\% of 200 held-out
+GSM8K prompts, as marked by a repetition detector (\cref{app:loop}). $L$ loops on none of them. We
+built the loop direction
+\begin{equation}
+u = \operatorname{mean}(h \mid \text{looping}) - \operatorname{mean}(h \mid \text{productive})
+\label{eq:loopdir}
+\end{equation}
+twice, from the states of $S$ and from the states of $L$ mapped into $S$, and steered $S$ against each
+at layer 18: $h \leftarrow h - \alpha \lVert u_S \rVert \hat{u}$, where $u_S$ is the direction built
+from $S$, $\hat{u} = u / \lVert u \rVert$ and $\alpha$ is the strength.
+
+How the map is fitted decides the result. Consider a map fitted on the outputs of $S$, the same texts
+that define the two groups. A map fitted to reproduce the states of $S$ on those texts returns group
+differences close to those of $S$ by construction. The mapped direction then has cosine 0.985 with the
+direction built from $S$, but random relabellings of the same texts, with the same group sizes, reach
+0.92 on average. We therefore compare three maps: that same-text map, an independent map fitted on
+unrelated text, and a map that reads only the input embeddings of $L$ (\cref{fig:loops}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig11_loop_controls.pdf}
+\caption{Loop rate of SmolLM2-135M on 200 held-out GSM8K prompts after steering against each direction
+at layer 18 with strength 2. The direction of $L$ removes loops only through the map fitted on the
+looping texts. Through a map fitted on unrelated text the loop rate is not distinguishable from no
+edit ($z = 0.63$, $p = 0.53$).}
+\label{fig:loops}
+\end{figure}
+
+Through the independent map, the cosine with the direction built from $S$ is 0.82. Random relabellings
+give 0.70 on average, with a range of 0.51 to 0.85, so this cosine is not evidence of loop-specific
+content. Steering with the mapped direction does not work: the loop rate is 18.5\% against 21\%
+unedited, and no other strength does better. The loop direction of the large model therefore does not
+transfer as a working steering vector, and the reduction to 11\% through the same-text map is produced
+by the choice of fitting texts. The same caution applies to \cref{sec:ability}, where the mapped
+direction has cosine 0.85 with the direction built from $S$ under a map fitted on texts that include
+the positive examples.
+
+Steering is fragile even inside $S$. Its own direction cuts loops to 5\% at strength 2, has no effect
+at strength 1, and breaks the output at strengths 3 and 4. At strength 2 its coherence cost is already
+above the limit that we apply to weight edits in \cref{sec:port}. Task accuracy stays between 1\% and
+3\% in every condition.
+
+\subsection{Fact Transfer by Hidden-State Swap}
+\label{sec:factswap}
+
+This is the swap test of \citet{cheng2026platoskey} on our models, with CounterFact prompts
+\citep{meng2022rome}. Let A be a fact that both models answer correctly. The hidden state of the donor
+at the last token of the subject of A is mapped into the recipient and written over the state of the
+recipient at the last subject token of a different fact B, from the same relation but with a different
+answer. The swap succeeds if the recipient then outputs the answer of A.
+
+We compare the ridge map and the rotation map against five references. The ceiling is the
+\emph{own state} of the recipient for A, written into the prompt for B. The main control,
+\emph{subject tokens only}, is a ridge map from the mean of the donor's \emph{input embeddings} of the
+subject's tokens. It knows which tokens spell the subject and nothing that the donor computed.
+\emph{Last token only} is the same control built from the embedding of the last subject token. A
+\emph{random rotation} and the state of the recipient for an \emph{unrelated fact} give the chance
+level. Layers are matched by relative depth and chosen per method on validation facts.
+\Cref{fig:swap} and \cref{tab:swap} show the results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{p_factswap.pdf}
+\caption{Fact swap for ten pairs of models (donor $\to$ recipient). A swap succeeds when the
+recipient outputs the answer of the donor fact. Bars show the success rate with Wilson 95\%
+intervals. The four pairs on the right use Qwen-3B. Test sets are small (86--198 facts), so
+differences under about ten points are within noise. \Cref{tab:swap} gives the numbers.}
+\label{fig:swap}
+\end{figure*}
+
+Over the six pairs without Qwen-3B, the ridge map transfers 56--82\% as many facts as the own states
+of the recipient, close to the median of 73\% reported for larger models \citep{cheng2026platoskey}. The
+subject-tokens control reaches 26--62\% of the ceiling, which is between a third and nine tenths of
+what the map achieves. The map is ahead of the control in every pair. By an unpaired test the gap is
+significant at $p \le 0.05$ in three of these six pairs, and it is under four points in two. A swap at
+the subject token moves the identity of the subject, and much of that identity is available before
+either model has done any computation.
+
+Over all ten pairs the ridge map transfers 45--82\% of the ceiling. Between Qwen-3B and Qwen-1.5B it
+transfers about twice as many facts as the subject-token control (34.0\% against 17.3\%, 197 facts),
+which is the clearest gap over that control in this paper. Transfer is lowest from the smallest model
+into the largest. The layer matters: choosing it by CKA or by the $\Rsq$ of the mapped states, and not
+by validation swaps, loses up to 45\% of the transfer (Qwen-3B to Qwen-1.5B: 34.0\% to 18.8\%). The
+advantage of the map over the subject-token control appears at relative depth 0.3 and beyond, where
+the donor has had time to compute something about the subject (\cref{app:swap}).
+
+\subsection{Unlocking Facts That the Recipient Misses}
+\label{sec:unlock}
+
+The swap moves a fact that both models know. A stronger test asks whether the map can make the
+recipient state a fact that it fails to state by itself. This is the unlock test of
+\citet{cheng2026platoskey}, on the three Qwen models, with 13,631 CounterFact prompts. A \emph{miss}
+is a fact that the donor answers and the recipient does not. On the recipient's own prompt for that
+fact, the mapped state of the donor is written over the state of the recipient at the last subject
+token. We call a miss \emph{dark} if the recipient answers it with three examples in the prompt, or
+ranks the answer first among the answers of the relation, and \emph{absent} otherwise.
+\Cref{fig:unlock} shows the share of misses that each method recovers, and \cref{tab:unlock} gives
+the numbers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{p_unlock.pdf}
+\caption{Fact unlock on the three Qwen models: the share of the facts that a recipient misses that it
+states after the mapped state of the donor is written in, with Wilson 95\% intervals. (a) All misses.
+(b) Dark misses. (c) Absent misses. On dark misses the subject's tokens alone recover as much as the
+maps.}
+\label{fig:unlock}
+\end{figure*}
+
+The map recovers 11--17\% of the misses. With a Holm correction \citep{holm1979simple} over all 54
+paired comparisons, it beats the random rotation in every pair and the last-token control in two of
+the three. It does not beat the subject-token control on dark facts in any pair. On absent facts the
+rotation map beats that control in one pair (3B to 0.5B, $+6.5$ points $[2.1, 11.6]$, adjusted
+$p = 0.04$). Most of the unlock is therefore available from the tokens that spell the subject.
+
+\paragraph{Writing the unlock into weights.}
+One closed-form edit of the MLP of the recipient at the unlock layer, fitted on the training misses,
+removes the need for the donor at run time. It stores part of the facts that it was fitted on: for
+Qwen-0.5B, 5.7\% of the training misses against 1.2\% for an edit with shuffled targets. It does not
+generalise to new subjects: 2.7\% against 1.6\% for Qwen-0.5B, and 7.1\% against 8.2\% for Qwen-1.5B.

@@ -1,0 +1,794 @@
+\section{Setup Details}
+\label{app:setup}
+
+\paragraph{Checkpoints and hardware.}
+All models are the public Hugging Face checkpoints, run in bfloat16 on one MacBook through PyTorch
+MPS. The base SmolLM2-135M is used for the loop and edit experiments; its Instruct variant is used
+once, in \cref{sec:overlap}, because the base model has no chat template. The experiments were sized
+to run in about 15 minutes each.
+
+\paragraph{Tasks.}
+\Cref{tab:tasks} lists the data, prompts and grading for each task.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.08\textwidth}p{0.30\textwidth}Lp{0.22\textwidth}@{}}
+\toprule
+Task & Data & Prompt & Grading \\
+\midrule
+Reasoning & MATH: 120 problems sampled from the training set for directions; 150 sampled from
+MATH-500 for evaluation & System prompt: ``Please reason step by step, and put your final answer
+within \texttt{\textbackslash boxed\{\}}.'' Up to 512 new tokens & Last boxed answer compared with
+\texttt{math-verify} \\
+Facts & NQ-Open: 400 training and 400 validation questions & System prompt: ``Answer the question with
+a short factual answer (a few words). Do not explain.'' Up to 24 new tokens & Normalised; correct if
+any gold alias is a substring of the first output line \\
+Looping & GSM8K: 400 training prompts for directions, 60 for tuning, 200 or 1,259 test prompts & Plain
+question, up to 256 new tokens & Repetition detector (\cref{app:loop}) \\
+Fact swap & CounterFact: 6,555 prompts from 34 relations & Raw completion prompt & First answer
+token \\
+\bottomrule
+\end{tabularx}
+\caption{Tasks, prompts and grading.}
+\label{tab:tasks}
+\end{table}
+
+\paragraph{Details of the fit.}
+The penalty is $\lambda = \lambda_{\text{rel}}$ times the mean feature variance times $n$, with
+$\lambda_{\text{rel}}$ taken from a grid of four values between $10^{-4}$ and $1$. The controls of
+\cref{sec:tokenid} and the chains of \cref{sec:atlas} choose $\lambda$ on an inner split of the
+training texts. The fits of \cref{sec:heldout}, the capability comparison, the first map of
+\cref{sec:loopdir} and the map of \cref{sec:port} choose it on the same held-out fifth that is
+reported, which is slightly optimistic with a four-value grid. Computation is float64 on CPU.
+
+\paragraph{Holdout and text format.}
+\Cref{tab:holdout} separates the two choices of \cref{sec:scoring}. Holding out whole texts costs
+0.02--0.03. Removing the chat template costs 0.17: every chat-formatted text contains the same system
+prompt and template tokens, both models encode them almost identically, and they raise the average.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Text used to fit and score & Token-level & Text-level \\
+\midrule
+Answers only           & 0.693 / 0.707 & 0.664 / 0.673 \\
+Chat prompt + answer   & 0.848 / 0.851 & 0.829 / 0.828 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out $\Rsq$ of the map from Qwen-1.5B to Qwen-0.5B under two holdout schemes and two text
+formats, for the layer pairs 10--13 / 14--17.}
+\label{tab:holdout}
+\end{table}
+
+\paragraph{CKA and layer correspondence.}
+With centred $X$ and $Y$,
+\begin{equation}
+\operatorname{CKA}(X, Y) = \frac{\lVert X^\top Y \rVert_F^2}{\lVert X^\top X \rVert_F \,
+\lVert Y^\top Y \rVert_F} .
+\end{equation}
+It is unchanged by a rotation or a uniform scaling of either side, so layers of different widths can
+be compared. CKA on 5,000 tokens for all layer pairs of Qwen-0.5B and Qwen-1.5B gives a best layer of
+$L$ for each layer of $S$ that follows depth order: 0$\to$0, 1$\to$2, 2$\to$3, 3$\to$6, 4$\to$7,
+5$\to$7, 6$\to$7, 7$\to$12, 8$\to$12, 9$\to$13, 10$\to$13, 11$\to$16, 12$\to$17, 13$\to$15,
+14$\to$17, 15$\to$18, 16$\to$19, 17$\to$20, 18$\to$21, 19$\to$21, 20$\to$21, 21$\to$25 and
+22$\to$25. Peak CKA is 0.92--0.94 for layers 0--15 and falls to 0.81 at layer
+22: the models agree most in early and middle layers. Choosing the layer of $L$ by held-out $\Rsq$
+instead of CKA picks different layers and gives the same quality. For SmolLM2-360M from Qwen-1.5B, the
+CKA pairing gives 0.663, 0.680 and 0.672 at layers 10, 15 and 20, and the $\Rsq$ pairing gives 0.655,
+0.680 and 0.670.
+
+\section{Additional Results for the Mapping Function}
+\label{app:map}
+
+\paragraph{Width control.}
+\Cref{fig:width} plots the gap between the two map directions at each matched width, for the six
+layer pairs of \cref{tab:width}, including $k = 256$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{p_width.pdf}
+\caption{The gap between the two map directions when both models are reduced to their top $k$
+principal components. Solid lines are the earlier layer of each pair and dashed lines the later
+layer. The gap is within about 0.01 of zero up to $k = 512$.}
+\label{fig:width}
+\end{figure}
+
+\paragraph{Held-out fit.}
+On the answer texts, with 6,193 tokens of which 1,302 are held out, the pair Qwen-0.5B layer 10 and
+Qwen-1.5B layer 13 gives $\Rsq$ 0.664 for $\LtoS$ and 0.62 for $\StoL$; layers 14 and 17 give 0.673
+and 0.63. SmolLM2-360M layer 15 from Qwen-1.5B layer 6 gives 0.680, with the reverse direction lower
+by 0.07--0.12. With a different token subsample the Qwen pair scores 0.64--0.65.
+
+\paragraph{Token-identity control, all conditions.}
+\Cref{tab:tokenid-full} gives the numbers behind \cref{fig:tokenid}. For the untrained copy the best
+layer is always its embedding layer: random blocks add nothing. The small model's own embedding
+predicts its mid layer about as well as the embedding of $L$ does, which confirms that this part is
+token identity and not something specific to $L$. For SmolLM2-135M from Qwen-3B, the trained,
+embedding-only and untrained scores are 0.744 / 0.603 / 0.501 at layer 12 and 0.692 / 0.495 / 0.409 at
+layer 17 under ridge, and 0.580 / 0.389 / 0.244 and 0.539 / 0.306 / 0.191 under the rotation map.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Ridge} & \multicolumn{3}{c}{Rotation + scale} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-9}
+Small model, layer & Trained (layer) & Embed. & Untrained & $S$ embed. & $\StoL$ &
+Trained & Embed. & Untrained \\
+\midrule
+Qwen-0.5B, 9      & 0.651 (L10) & 0.419 & 0.344 & 0.402 & 0.606 & 0.554 & 0.253 & 0.164 \\
+Qwen-0.5B, 14     & 0.641 (L19) & 0.346 & 0.278 & 0.334 & 0.603 & 0.557 & 0.190 & 0.114 \\
+SmolLM2-135M, 12  & 0.727 (L4)  & 0.594 & 0.488 & 0.582 & 0.566 & 0.562 & 0.386 & 0.236 \\
+SmolLM2-135M, 17  & 0.664 (L8)  & 0.489 & 0.401 & 0.468 & 0.544 & 0.527 & 0.303 & 0.184 \\
+\bottomrule
+\end{tabular}
+\caption{Token-identity control with Qwen-1.5B as $L$: held-out $\Rsq$ for predicting a layer of the
+small model from the trained $L$, from the input embeddings of $L$ (``Embed.''), from an untrained copy
+of $L$, and from the input embeddings of the small model itself (``$S$ embed.'').}
+\label{tab:tokenid-full}
+\end{table}
+
+\paragraph{Text from another domain.}
+\Cref{tab:ood} gives the numbers behind \cref{fig:ood}. The last column is a map fitted on 300 other
+abstracts and scored on the same test abstracts.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Answer & \multicolumn{3}{c}{arXiv abstracts} & Fitted \\
+\cmidrule(lr){3-5}
+$\LtoS$ ($S$ layer) & texts & Trained & Embed. & Comp. & on arXiv \\
+\midrule
+3B $\to$ 0.5B (9)    & 0.649 & 0.378 & 0.099    & 0.279 & 0.629 \\
+1.5B $\to$ 0.5B (9)  & 0.652 & 0.379 & 0.099    & 0.280 & 0.653 \\
+3B $\to$ 0.5B (14)   & 0.625 & 0.362 & $-0.005$ & 0.367 & 0.681 \\
+1.5B $\to$ 0.5B (14) & 0.638 & 0.380 & $-0.004$ & 0.384 & 0.701 \\
+\bottomrule
+\end{tabular}
+\caption{Maps fitted on the answer texts and scored on 300 arXiv abstracts.}
+\label{tab:ood}
+\end{table}
+
+\paragraph{Form of the map.}
+With 4,096 random Fourier features that approximate a Gaussian kernel, and the bandwidth swept over
+0.5, 1 and 2 times the median distance, the best held-out $\Rsq$ is 0.605 against 0.638 for the linear
+map at layers 10--13, and 0.620 against 0.650 at layers 14--17. \Cref{tab:subsets} gives the subsets
+of the coordinates of $L$. Axis selection keeps the $k$ coordinates with the largest weight in the
+full map, computed on training data. The principal-component baseline is unsupervised while selection
+uses the target, so the safe statement is that selection reaches the optimum, and not that axes beat
+rotations. For the embedding tables, with one row per token and an 80/20 split over tokens, the map
+from Qwen-1.5B to Qwen-0.5B (40,000 rows) gives 0.31 for $\LtoS$, 0.21 for $\StoL$ and $-0.04$ for
+shuffled pairs; from Qwen-1.5B to SmolLM2-360M (39,237 shared token strings) the scores are 0.42, 0.30
+and $-0.04$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$k$ of 1536 & Axis selection & Top-$k$ PCs & Random axes \\
+\midrule
+896 & 0.641 / 0.650 & 0.626 / 0.641 & 0.577 / 0.588 \\
+448 & 0.620 / 0.625 & 0.584 / 0.607 & -- \\
+224 & 0.557 / 0.563 & 0.530 / 0.560 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Predicting Qwen-0.5B from a subset of the coordinates of Qwen-1.5B, for the layer pairs
+10--13 / 14--17. All 1,536 coordinates give 0.638 / 0.650.}
+\label{tab:subsets}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Bits/ & \multicolumn{2}{c}{$L$ = 1.5B} & \multicolumn{2}{c}{$L$ = 3B} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Small model & byte & $\StoL$ & $\LtoS$ & $\StoL$ & $\LtoS$ \\
+\midrule
+Qwen2.5-1.5B   & 0.171 & --    & --    & 0.596 & 0.629 \\
+Qwen2.5-0.5B   & 0.222 & 0.605 & 0.645 & 0.553 & 0.627 \\
+SmolLM2-360M   & 0.466 & 0.567 & 0.676 & 0.540 & 0.681 \\
+Gemma-3-270M   & 0.551 & 0.510 & 0.632 & 0.480 & 0.642 \\
+SmolLM2-135M   & 0.588 & 0.544 & 0.705 & 0.531 & 0.723 \\
+Pythia-160M    & 1.012 & 0.451 & 0.455 & 0.476 & 0.500 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out $\Rsq$ between small models and two large models, at 40\% and 60\% depth with CKA
+pairing. Lower bits per byte means a more capable model.}
+\label{tab:atlas}
+\end{table}
+
+\paragraph{Rank correlation by counting.}
+Ranking the five models by capability and by $\Rsq$ into Qwen-1.5B gives the same order except that
+Gemma-3-270M and SmolLM2-135M swap, so $\sum d^2 = 2$ and $\rho = 1 - 6 \cdot 2 / (5 \cdot 24) = 0.9$.
+Of the $5! = 120$ orderings, one has $\rho = 1$ and four have $\rho = 0.9$, so the one-sided $p$ is
+$5/120 = 0.042$ and the two-sided $p$ is 0.083. Into Qwen-3B the six models show the same single swap,
+so $\rho = 0.943$. Of the $6! = 720$ orderings, one has $\rho = 1$ and five have $\rho = 0.943$, so
+the one-sided $p$ is $6/720 = 0.008$ and the two-sided $p$ is 0.017. The fitting texts were generated
+by Qwen-1.5B, which favours that model on bits per byte: it scores lower than Qwen-3B (0.171 against
+0.194).
+
+\paragraph{Chains.}
+\Cref{tab:chain} gives the step maps and the composed maps. Layers are at about 45\% depth (16, 12,
+10, 14 and 13), with tokens aligned across both tokenizers, 3,300 training tokens and 936 test tokens.
+The product of the step scores is listed for scale. It is not what independent errors would predict
+for a composed linear map, so we draw no conclusion from the gap.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+End to end & Steps & Direct & Composed & Ratio & Product \\
+\midrule
+3B $\to$ 1.5B     & 1 & 0.635 & --    & --    & -- \\
+1.5B $\to$ 0.5B   & 1 & 0.645 & --    & --    & -- \\
+0.5B $\to$ 360M   & 1 & 0.647 & --    & --    & -- \\
+360M $\to$ 135M   & 1 & 0.730 & --    & --    & -- \\
+\midrule
+3B $\to$ 0.5B     & 2 & 0.631 & 0.634 & 1.005 & 0.41 \\
+1.5B $\to$ 360M   & 2 & 0.653 & 0.637 & 0.975 & 0.42 \\
+0.5B $\to$ 135M   & 2 & 0.657 & 0.649 & 0.988 & 0.47 \\
+3B $\to$ 360M     & 3 & 0.650 & 0.623 & 0.959 & 0.26 \\
+1.5B $\to$ 135M   & 3 & 0.659 & 0.629 & 0.955 & 0.30 \\
+3B $\to$ 135M     & 4 & 0.657 & 0.615 & 0.936 & 0.19 \\
+\bottomrule
+\end{tabular}
+\caption{Direct and composed maps along the chain Qwen-3B, Qwen-1.5B, Qwen-0.5B, SmolLM2-360M,
+SmolLM2-135M. ``Product'' is the product of the step scores.}
+\label{tab:chain}
+\end{table}
+
+\section{Ability Transfer and Overlap Details}
+\label{app:ability}
+
+\paragraph{Partition of problems.}
+\Cref{tab:partition} gives the greedy accuracy of both models and the overlap of their solved
+problems. Absolute MATH accuracy is below published figures because of the 512-token cap, which is the
+same in every condition. Qwen-0.5B does not loop on these prompts; its failures are truncations and
+wrong answers. For each test problem that only $L$ solves, $S$ is sampled eight times. On MATH-500, 20
+of 32 such problems are blocked and 12 are absent. On NQ, 13 of 23 are blocked; this is an upper
+bound, because a short answer can be hit by chance in eight samples.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Split & $n$ & $S$ & $L$ & Both & $L$ only & $S$ only & Neither \\
+\midrule
+MATH train & 120 & 29.2\% & 40.8\% & 28 & 21 & 7  & 64 \\
+MATH test  & 150 & 20.7\% & 38.7\% & 26 & 32 & 5  & 87 \\
+NQ train   & 400 & 5.2\%  & 10.0\% & 15 & 25 & 6  & 354 \\
+NQ test    & 400 & 10.0\% & 12.0\% & 25 & 23 & 15 & 337 \\
+\bottomrule
+\end{tabular}
+\caption{Greedy accuracy of Qwen-0.5B ($S$) and Qwen-1.5B ($L$), and the partition of problems.}
+\label{tab:partition}
+\end{table}
+
+\paragraph{Directions and edits.}
+From the training problems that only $L$ solves (21 MATH, 25 NQ) we form a positive text, the prompt
+plus the correct answer of $L$, and a negative text, the prompt plus the wrong answer of $S$. We
+average states over the answer tokens and then over problems, and subtract. $u_S$ encodes the texts
+with $S$; $u_{\LtoS}$ encodes the same texts with $L$ and maps the difference. The cosine between the
+two is 0.85 on MATH and 0.73--0.75 on NQ. At layer 10, $\lVert u_S \rVert$ is 0.55 on MATH against a
+median state norm of about 15. All edits are applied at the output of one block of $S$. The own and
+mapped directions are added at every position as $\alpha \lVert u_S \rVert \hat{u}$, and a random
+direction of the same norm is the control. Written-in states use
+$h \leftarrow (1 - \beta) h + \beta\,F(h_L)$ at prompt positions, which needs $L$ at inference. The
+grid is layer in $\{10, 14\}$, $\alpha$ in $\{1, 2, 4\}$ and $\beta$ in $\{0.5, 1\}$. The own
+direction of $S$ does more damage than the mapped one in \cref{tab:ability}, but the two were selected
+at different strengths (4 and 2), so this reflects strength more than direction. A grid at larger
+strengths, 25--50\% of the state norm, reduced MATH accuracy to 2.5--5\% and is not used.
+
+\paragraph{A larger donor.}
+\Cref{fig:donor} plots the change in accuracy with Qwen-3B as $L$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{p_donor3b.pdf}
+\caption{Change in the accuracy of Qwen-0.5B, in points, with Qwen-3B as the donor. Each point is one
+edit with its 95\% interval. The dashed line is no change. No edit is above zero.}
+\label{fig:donor}
+\end{figure}
+
+\paragraph{Subgroups.}
+\Cref{tab:subgroups} gives the held-out MATH accuracy by subgroup, with Qwen-1.5B as $L$. No edit
+solves an absent problem.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Group & $n$ & None & Mapped & Written & Own & Random \\
+\midrule
+Blocked           & 13 & 30.8 & 30.8 & 23.1 & 15.4 & 23.1 \\
+Absent            & 9  & 0    & 0    & 0    & 0    & 0 \\
+$S$ already correct & 23 & 91.3 & 87.0 & 87.0 & 43.5 & 69.6 \\
+\bottomrule
+\end{tabular}
+\caption{MATH accuracy of Qwen-0.5B in percent, by subgroup and edit. ``Mapped'' is the mapped
+direction of $L$, ``Written'' is the written-in states of $L$, and ``Own'' is the direction built
+from $S$.}
+\label{tab:subgroups}
+\end{table}
+
+\paragraph{Overlap regions.}
+\Cref{tab:venn} gives the regions of the solved-problem overlap. The tiny model answers the same
+prompts with the same system prompts, token budgets and greedy decoding. It never writes a boxed
+answer, so the strict grader gives it 0\% for format alone. The lenient grader takes the boxed answer
+if present and otherwise the last number in the output. It is applied to all three models. It gives
+5, 34 and 63 solved MATH problems against 0, 31 and 58 for the strict grader. The one tiny-only MATH
+problem has a small-integer answer and may be a lucky last number. Some single-model NQ hits are
+chance under substring grading.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\hskip 1.2em}lrr@{}}
+\toprule
+\multicolumn{3}{c}{Tiny, small, large} & \multicolumn{3}{c}{Qwen 0.5B, 1.5B, 3B} \\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+Region & MATH & NQ & Region & MATH & NQ \\
+\midrule
+All three       & 4  & 13  & All three     & 21 & 23 \\
+Small, large    & 24 & 12  & 1.5B, 3B      & 26 & 9 \\
+Tiny, small     & 0  & 6   & 0.5B, 1.5B    & 5  & 2 \\
+Tiny, large     & 0  & 5   & 0.5B, 3B      & 3  & 7 \\
+Tiny only       & 1  & 10  & 0.5B only     & 2  & 8 \\
+Small only      & 6  & 9   & 1.5B only     & 6  & 14 \\
+Large only      & 35 & 18  & 3B only       & 16 & 28 \\
+None            & 80 & 327 & None          & 71 & 309 \\
+\bottomrule
+\end{tabular}
+\caption{Number of held-out problems solved by each combination of models (150 MATH, 400 NQ). Left:
+SmolLM2-135M-Instruct, Qwen-0.5B and Qwen-1.5B, with the lenient MATH grader. Right: the three Qwen
+models, with the strict grader.}
+\label{tab:venn}
+\end{table}
+
+\section{Loop Direction Details}
+\label{app:loop}
+
+\paragraph{Protocol.}
+SmolLM2-135M answers 400 GSM8K training prompts greedily, with 256 new tokens. A detector slides
+16-token windows over the output and marks it as looping if a suffix of at least 64 tokens is at least
+80\% repeats. It labels 95 outputs looping and 305 productive. The loop direction is the mean state
+over loop regions minus the mean state over productive completions, at block 18 of $S$ and block 10 of
+$L$. Qwen-1.5B answered the same 200 test prompts. The detector marked none of its outputs as looping,
+and 25\% of its answers were correct.
+
+\paragraph{Maps.}
+We use three ridge maps into block 18 of $S$ (\cref{tab:loopmaps}). The same-text map is fitted on the
+400 outputs of $S$. The independent map is fitted on 175 unrelated texts, which are answers of
+Qwen-1.5B to MATH and NQ prompts. The embedding-only map reads the input embeddings of $L$ and is
+fitted on the same unrelated texts. For each map we compare the loop direction with 20 random
+relabellings of the same texts. A random relabelling has cosine 0.04 with the true loop direction on
+average. The map therefore transfers arbitrary group differences almost as well as the loop direction.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Held-out & Loop & Random relabelling, \\
+Map & $\Rsq$ & direction & mean (range) \\
+\midrule
+Same-text       & 0.77 & 0.985 & 0.92 (0.86--0.97) \\
+Independent     & 0.65 & 0.82  & 0.70 (0.51--0.85) \\
+Embedding-only  & 0.47 & 0.64  & 0.49 (0.22--0.76) \\
+\bottomrule
+\end{tabular}
+\caption{The three maps into block 18 of SmolLM2-135M. The last two columns are the cosine between a
+mapped direction and the direction built from $S$.}
+\label{tab:loopmaps}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Direction & $\alpha$ & Loop rate [95\% CI] & Acc. & NLL \\
+\midrule
+None                         & -- & 21.0\% [15.9, 27.2] & 2.0\% & 1.44 \\
+Own, $S$                     & 1  & 23.0\% [17.7, 29.3] & 2.0\% & 1.43 \\
+Own, $S$                     & 2  & 5.0\% [2.7, 9.0]    & 2.5\% & 1.85 \\
+Own, $S$                     & 3  & 19.0\% [14.2, 25.0] & 3.0\% & 2.60 \\
+Own, $S$                     & 4  & 58.5\% [51.6, 65.1] & 1.0\% & 3.07 \\
+$L$, same-text map           & 2  & 11.0\% [7.4, 16.1]  & 3.0\% & 1.70 \\
+$L$, independent map         & 1  & 28.0\% [22.2, 34.6] & 2.0\% & 1.35 \\
+$L$, independent map         & 2  & 18.5\% [13.7, 24.5] & 3.0\% & 1.57 \\
+$L$, independent map         & 3  & 31.5\% [25.5, 38.2] & 2.0\% & 2.25 \\
+$L$, independent map         & 4  & 60.5\% [53.6, 67.0] & 0.0\% & 2.94 \\
+$L$ embeddings, indep. map   & 2  & 26.5\% [20.9, 33.0] & 2.0\% & 1.51 \\
+Random                       & 2  & 23.5\% [18.2, 29.8] & 1.0\% & 1.45 \\
+\bottomrule
+\end{tabular}
+\caption{Steering SmolLM2-135M against a loop direction at layer 18, on 200 held-out GSM8K prompts.
+$\alpha$ is the strength, ``Acc.'' is task accuracy and NLL is early NLL. The coherence limit is 1.65.}
+\label{tab:loopfull}
+\end{table}
+
+\paragraph{Steering strength.}
+\Cref{fig:strength} plots the loop rate against the steering strength.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{p_strength.pdf}
+\caption{Loop rate of SmolLM2-135M on 200 held-out GSM8K prompts against steering strength, with
+Wilson 95\% intervals. A hollow point has an early NLL above the limit of 1.65. The own direction of
+$S$ removes loops at strength 2 only, and that point is above the limit.}
+\label{fig:strength}
+\end{figure}
+
+\paragraph{Statistics.}
+Intervals on rates are Wilson intervals \citep{wilson1927interval}. Two rates on $n$ problems each are
+compared with $z = (p_1 - p_2) / \sqrt{2\bar{p}(1 - \bar{p})/n}$, where $\bar{p}$ is their mean. For
+21\% against 18.5\% this gives $z = 0.63$ and $p = 0.53$; for 21\% against 11\%, $z = 2.73$ and
+$p = 0.006$. Every condition uses the same 200 prompts, so a paired test would be sharper; per-prompt
+outcomes were not saved for this experiment. A second run of the same comparison gave 6.5\% for the
+own direction, 10\% for the same-text map and 37\% for a different random direction. Generation
+differs slightly between runs, and a random direction is one draw.
+
+\paragraph{Caveats.}
+The unrelated texts are fewer and of a different kind than the looping texts, so the independent map
+is a weaker map as well as an independent one ($\Rsq$ 0.65 against 0.77). We did not fit a map on
+other GSM8K outputs of $S$, which would separate the two.
+
+\section{Fact Swap Details}
+\label{app:swap}
+
+\paragraph{Data.}
+We take up to 200 prompts from each of the 34 CounterFact relations, 6,555 in total. A model ``knows''
+a fact if its greedy next token equals the first token of the true answer. The number of known facts
+is 986 for Qwen-1.5B, 718 for SmolLM2-360M, 611 for Gemma-3-270M, 597 for Qwen-0.5B and 409 for
+SmolLM2-135M. Subjects are split 60 / 15 / 25 into training, validation and test. Facts whose subject
+state would fall on position 0 are dropped.
+
+\paragraph{Maps and swaps.}
+The state of a fact in a model is its hidden state at the last token of the subject. States are read
+at relative depths 0.1 to 0.5 of each model, and the donor and recipient layers are paired at the same
+relative depth. Maps are fitted on the training facts that both models know (214 to 307 per pair).
+Ridge chooses $\lambda$ by validation $\Rsq$. The depth of each method is chosen by validation swap
+accuracy and reported on test facts. For a test fact A, the host is a fact B in the same relation that
+the recipient knows, with a different subject and a different first answer token.
+\Cref{tab:swapdepth} gives the result by depth for one pair.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Depth & Layers & Own & Ridge & Rotation & Subj. tokens \\
+\midrule
+0.1 & L3 $\to$ L2   & 17.9 & 9.4  & 6.8  & 7.7 \\
+0.2 & L6 $\to$ L5   & 29.9 & 18.8 & 15.4 & 16.2 \\
+0.3 & L8 $\to$ L7   & 33.3 & 28.2 & 17.9 & 15.4 \\
+0.4 & L11 $\to$ L10 & 31.6 & 27.4 & 20.5 & 14.5 \\
+0.5 & L14 $\to$ L12 & 29.1 & 24.8 & 17.9 & 17.1 \\
+\bottomrule
+\end{tabular}
+\caption{Fact swap from Qwen-1.5B to Qwen-0.5B by relative depth, test accuracy in percent.}
+\label{tab:swapdepth}
+\end{table}
+
+\paragraph{All pairs.}
+\Cref{tab:swap} gives the test accuracy for all ten pairs, and \cref{tab:unlock} gives the unlock
+results of \cref{sec:unlock}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Donor $\to$ recipient & Facts & Own state & Ridge & Rotation & Subj. tokens & Last token & Rand. rot. & Unrelated \\
+\midrule
+Qwen-1.5B $\to$ Qwen-0.5B       & 117 & 33.3 & 27.4 & 20.5 & 16.2 & 11.1 & 6.0  & 0.9 \\
+Qwen-0.5B $\to$ SmolLM2-360M    & 91  & 46.2 & 36.3 & 30.8 & 23.1 & 13.2 & 6.6  & 0.0 \\
+SmolLM2-360M $\to$ SmolLM2-135M & 87  & 28.7 & 20.7 & 21.8 & 10.3 & 12.6 & 8.0  & 4.6 \\
+Qwen-1.5B $\to$ SmolLM2-135M    & 86  & 30.2 & 22.1 & 20.9 & 18.6 & 14.0 & 10.5 & 3.5 \\
+Qwen-1.5B $\to$ Gemma-3-270M    & 126 & 24.6 & 17.5 & 9.5  & 6.3  & 6.3  & 1.6  & 0.0 \\
+Qwen-0.5B $\to$ Qwen-1.5B       & 117 & 50.4 & 28.2 & 29.9 & 25.6 & 10.3 & 7.7  & 0.0 \\
+Qwen-3B $\to$ Qwen-1.5B         & 197 & 41.6 & 34.0 & 33.0 & 17.3 & 8.1  & 6.1  & 0.5 \\
+Qwen-1.5B $\to$ Qwen-3B         & 198 & 43.9 & 33.3 & 34.8 & 18.7 & 6.1  & 1.5  & 1.0 \\
+Qwen-3B $\to$ Qwen-0.5B         & 114 & 34.2 & 21.1 & 21.1 & 13.2 & 7.0  & 6.1  & 0.0 \\
+Qwen-0.5B $\to$ Qwen-3B         & 114 & 46.5 & 21.1 & 22.8 & 14.0 & 3.5  & 2.6  & 2.6 \\
+\bottomrule
+\end{tabular}
+\caption{Fact swap, test accuracy in percent: the share of swaps in which the recipient outputs the
+answer of the donor fact.}
+\label{tab:swap}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Donor $\to$ & Misses &  &  & Subj. & Last & Rand. \\
+recipient & (dark) & Ridge & Rot. & tokens & token & rot. \\
+\midrule
+3B $\to$ 0.5B   & 342 (235) & 11.1 & 11.7 & 11.7 & 6.4 & 2.1 \\
+3B $\to$ 1.5B   & 188 (153) & 16.5 & 17.0 & 12.8 & 6.4 & 8.0 \\
+1.5B $\to$ 0.5B & 250 (188) & 14.0 & 16.8 & 14.8 & 5.6 & 6.4 \\
+\bottomrule
+\end{tabular}
+\caption{Share of misses, in percent, that the recipient states after the mapped state of the donor is
+written in. Depth is chosen per method on validation misses.}
+\label{tab:unlock}
+\end{table}
+
+\paragraph{Caveats.}
+Even the own state of a model transfers only 25--50\% of the time, so the test is noisy. Success is a
+first-token match. The Qwen models are Instruct variants given raw completion prompts. The ridge maps
+are fitted from a few hundred facts in up to 2,048 dimensions and rely on the penalty. The random
+rotation keeps the mean state of the recipient, which explains why it scores above the unrelated-fact
+control.
+
+\section{Block Transplant Details}
+\label{app:block}
+
+$S$ is Qwen-0.5B (24 blocks) and $L$ is Qwen-1.5B (28 blocks), with the same tokenizer, so every token
+aligns. Blocks are paired at matched relative depth: 6 with 7, 12 with 14 and 18 with 21. Maps are
+fitted on 140 texts with 64 positions each and evaluated on 35 held-out texts. Position 0 keeps the
+output of $S$ in every condition. The block of $L$ is called with the rotary position embeddings of
+$L$; running a block of $L$ again on its own input reproduces its output exactly. \Cref{tab:blockfull}
+gives the loss and the output $\Rsq$ for every condition. Recovery is
+$(\text{NLL}_{\text{deleted}} - \text{NLL}) / (\text{NLL}_{\text{deleted}} -
+\text{NLL}_{\text{intact}})$, with an intact NLL of 0.4075. A deleted block already scores $\Rsq$
+0.63--0.78 because a block changes its input only modestly. The validation $\Rsq$ of the maps is
+0.60--0.64 for $A$ and 0.62--0.70 for $B$, against 0.84--0.90 for the linear stand-in. At block 12 the
+refitted transplant beats the random block (30\% against 11\%), so the block of $L$ contributes
+something there. At blocks 6 and 18 it does not.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccr@{}}
+\toprule
+Block & Condition & NLL & Output $\Rsq$ & Recovery \\
+\midrule
+6  & Deleted             & 0.5871 & 0.628 & 0\% \\
+   & Linear stand-in     & 0.4785 & 0.864 & $+60.5\%$ \\
+   & Strict transplant   & 0.6045 & 0.772 & $-9.7\%$ \\
+   & Output map refit    & 0.5104 & 0.823 & $+42.7\%$ \\
+   & Random block, refit & 0.5177 & 0.815 & $+38.6\%$ \\
+\midrule
+12 & Deleted             & 0.5299 & 0.777 & 0\% \\
+   & Linear stand-in     & 0.4658 & 0.905 & $+52.4\%$ \\
+   & Strict transplant   & 0.8767 & 0.648 & $-283\%$ \\
+   & Output map refit    & 0.4931 & 0.856 & $+30.1\%$ \\
+   & Random block, refit & 0.5167 & 0.831 & $+10.8\%$ \\
+\midrule
+18 & Deleted             & 0.5367 & 0.745 & 0\% \\
+   & Linear stand-in     & 0.4830 & 0.883 & $+41.6\%$ \\
+   & Strict transplant   & 0.9766 & 0.631 & $-341\%$ \\
+   & Output map refit    & 0.5591 & 0.804 & $-17.3\%$ \\
+   & Random block, refit & 0.5448 & 0.810 & $-6.3\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Block transplant into Qwen-0.5B: next-token NLL on 35 held-out texts, $\Rsq$ of the block
+output against the true block, and recovery of the deletion damage.}
+\label{tab:blockfull}
+\end{table}
+
+\section{Rank-1 Edit Details}
+\label{app:edit}
+
+\paragraph{Linear programs.}
+The absolute values in \cref{eq:lp} are made linear by writing $v = v^+ - v^-$ with both parts
+non-negative. The solver is HiGHS \citep{huangfu2018highs}. The settings are 400 looping and 400
+productive tokens, $\varepsilon = 0.1$ and $\mu = 1$. To keep the program small, neurons are first
+screened to the 1,000 with the largest standardised difference between the looping and productive
+means, in both models. Tokens are taken after the start of the region in each text, 12 per looping text
+and 4 per productive text: 1,888 from training texts and 472 from held-out texts. The port program
+uses 800 tokens and the ridge fits all 1,888. With $y_t = v_L \cdot a_t^L$ the trigger value of $L$ on
+token $t$, the ported trigger $v'$ over the neurons of $S$ solves
+\begin{equation}
+\min_{v'} \; \lVert v' \rVert_1 + \mu \sum_t \xi_t \quad \text{s.t.} \quad
+\lvert v' \cdot a_t^S - y_t \rvert \le \varepsilon + \xi_t .
+\end{equation}
+In the eight-column edits it is followed by the same reduction to eight neurons as in
+\cref{sec:rank1}. The eight neurons are chosen by that heuristic and are not a best-subset search.
+
+\paragraph{Strength.}
+The strength is $\delta = \alpha \lVert u_S \rVert$, with $\alpha$ chosen on 60 tuning problems using
+the own eight-column edit of $S$ (\cref{tab:strength}). The limit on early NLL is $1.15\times$ the
+unedited value, which is 1.567. Strength 4 has the lowest loop rate within the limit and is chosen.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Strength $\alpha$ & Loop rate & Early NLL & Within limit \\
+\midrule
+Unedited & 23.3\% & 1.362 & -- \\
+2        & 18.3\% & 1.396 & yes \\
+4        & 8.3\%  & 1.507 & yes, chosen \\
+8        & 6.7\%  & 2.414 & no \\
+16       & 40.0\% & 3.450 & no \\
+\bottomrule
+\end{tabular}
+\caption{Choice of the edit strength on 60 GSM8K tuning problems.}
+\label{tab:strength}
+\end{table}
+
+\paragraph{How many neurons does the trigger need?}
+\Cref{tab:neuroncount} fits the trigger of $L$ from the neurons of $S$ and scores it on held-out
+tokens. \Cref{tab:dense200} gives the dense edit and its controls on 200 problems.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Fit & Neurons & $\Rsq$ & AUC \\
+\midrule
+Port program, reduced              & 8     & 0.05 & 0.61 \\
+Ridge on the same 8                & 8     & 0.12 & 0.63 \\
+Ridge, top neurons of dense fit    & 8     & 0.12 & 0.58 \\
+Ridge, top neurons of dense fit    & 32    & 0.25 & 0.68 \\
+Ridge, top neurons of dense fit    & 128   & 0.40 & 0.72 \\
+Ridge, top neurons of dense fit    & 512   & 0.45 & 0.75 \\
+Ridge, all neurons                 & 1,536 & 0.46 & 0.76 \\
+Port program, no limit             & 574   & 0.16 & 0.67 \\
+\midrule
+Reference: trigger of $L$ in $L$   & 8     & --   & 0.77 \\
+Reference: own trigger of $S$      & 8     & --   & 0.72 \\
+\bottomrule
+\end{tabular}
+\caption{The trigger of Qwen-1.5B fitted from the neurons of SmolLM2-135M. $\Rsq$ is against the
+trigger values of $L$ and AUC is for looping against productive tokens.}
+\label{tab:neuroncount}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Trigger & Neurons & $\alpha$ & Loop rate & NLL \\
+\midrule
+Own, $S$                         & 8   & 2 & 15.5\% & 1.45 \\
+Own, $S$                         & 8   & 4 & 8.5\%  & 1.60 \\
+Ported from $L$                  & 8   & 2 & 21.5\% & 1.41 \\
+Ported from $L$                  & 8   & 4 & 28.0\% & 1.42 \\
+Ported from $L$                  & 574 & 2 & 10.0\% & 1.48 \\
+Ported from $L$                  & 574 & 4 & 7.0\%  & 1.85 \\
+Control: shuffled targets        & 596 & 2 & 30.0\% & 2.56 \\
+Control: weights shuffled        & 574 & 2 & 32.0\% & 1.56 \\
+Control: random signs            & 574 & 2 & 21.5\% & 1.87 \\
+\bottomrule
+\end{tabular}
+\caption{Rank-1 edits of SmolLM2-135M on 200 held-out GSM8K problems. The payload is the loop
+direction of $S$. The unedited model loops on 21.0\% at an early NLL of 1.44.}
+\label{tab:dense200}
+\end{table}
+
+\paragraph{Selectivity.}
+\Cref{tab:selectivity} gives the mean trigger value on held-out looping and productive tokens. Every
+trigger also fires on productive tokens, so each edit includes a constant push as well as a selective
+one. A constant push of the same average size does not remove loops (\cref{tab:loopfull}, strength 1).
+The effect of the dense edit is therefore not explained by its constant part. The random-columns
+control of \cref{tab:eight} is not neutral. Its weights have random signs and are scaled to the size
+of the trigger of $S$ on looping tokens, so it fires on every token.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Trigger & Looping & Productive \\
+\midrule
+Own trigger of $S$, 8 neurons    & $-0.68$ & $-0.37$ \\
+Trigger of $L$, ported to 8      & $-0.43$ & $-0.32$ \\
+Trigger of $L$, ported to 574    & $-0.62$ & $-0.29$ \\
+Trigger of $L$ in $L$            & $-0.79$ & $-0.24$ \\
+\bottomrule
+\end{tabular}
+\caption{Mean trigger value on held-out tokens.}
+\label{tab:selectivity}
+\end{table}
+
+\paragraph{The dense edit on 1,259 problems.}
+\Cref{tab:bignfull} gives the numbers behind panels (a) and (b) of \cref{fig:bign}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Loop rate & Early NLL \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{SmolLM2-135M with Qwen-1.5B}} \\
+Unedited                              & 22.5\% & 1.43 \\
+Trigger of $L$, 574 neurons           & 10.1\% & 1.48 \\
+Control: shuffled targets             & 30.6\% & 2.49 \\
+Control: weights shuffled (2 seeds)   & 29.2\%, 25.7\% & 1.51, 1.55 \\
+Control: random signs (2 seeds)       & 18.6\%, 19.7\% & 1.85, 1.67 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{SmolLM2-360M with Qwen-1.5B}} \\
+Unedited                              & 19.1\% & 1.22 \\
+Trigger of $L$, 567 neurons           & 10.2\% & 1.26 \\
+Control: shuffled targets             & 4.9\%  & 1.26 \\
+Control: weights shuffled (2 seeds)   & 33.0\%, 40.1\% & 1.24, 1.34 \\
+Control: random signs (2 seeds)       & 26.7\%, 9.5\%  & 1.27, 1.36 \\
+\bottomrule
+\end{tabular}
+\caption{The dense edit on 1,259 GSM8K problems at strength 2, for two pairs of models.}
+\label{tab:bignfull}
+\end{table}
+
+\paragraph{Caveats.}
+The dense result on 200 problems comes from one setting, strength 2, reported after both strengths
+were run on the held-out prompts. The trigger of $L$ was fitted with loop labels from the outputs of
+$S$, and the port is fitted on the same texts. The own trigger of $S$ before the reduction to eight
+neurons (450 neurons, AUC 0.83) works worse as an edit than after it, 20.5\% at strength 2, which we
+do not have an explanation for. At block 18 with a new sample of tokens for the trigger, the own
+eight-neuron edit did not reduce loops on the tuning problems of \cref{sec:bign} (25.5\% and 28.0\%
+against 24.5\%). Accuracy is 0.5\% to 3\% in every condition: removing loops does not make this model
+solve GSM8K.
+
+\section{Scripts}
+\label{app:scripts}
+
+\Cref{tab:scripts} lists the script that produces each result. All paths are relative to the
+repository root.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.16\columnwidth}L@{}}
+\toprule
+Section & Scripts (in \code{scripts/}) \\
+\midrule
+\ref{sec:heldout}, \ref{sec:ability} & \code{exp1\_qwen\_0.5b\_1.5b/} (\code{s1\_generate.py} to
+\code{s5\_fold.py}, \code{q3b\_quick.py}, \code{q3b\_nq.py}, \code{per\_token.py});
+\code{asym\_control.py} \\
+\ref{sec:align} & \code{alignment\_stats.py} \\
+\ref{sec:tokenid} & \code{controls\_baselines.py}, \code{rotation\_vs\_ridge.py},
+\code{qwen\_ladder.py}, \code{robustness.py} \\
+\ref{sec:form} & \code{quick\_tests.py}, \code{neuron\_match.py} \\
+\ref{sec:atlas} & \code{atlas\_recursion.py}, \code{atlas\_3b.py}, \code{chain5.py},
+\code{robustness.py} \\
+\ref{sec:overlap} & \code{tiny\_venn.py} \\
+\ref{sec:loopdir} & \code{loop\_controls.py}, \code{loop\_diagnostic.py}, \code{loop\_stats.py} \\
+\ref{sec:factswap} & \code{fact\_swap.py}, \code{fact\_swap\_ladder.py} \\
+\ref{sec:unlock} & \code{dark\_memory.py}, \code{fold\_unlock.py} \\
+\ref{sec:block} & \code{block\_transplant.py} \\
+\ref{sec:port}, \ref{sec:bign} & \code{lp\_port.py}, \code{subspace\_loop.py},
+\code{direction\_transfer.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts for each section.}
+\label{tab:scripts}
+\end{table}

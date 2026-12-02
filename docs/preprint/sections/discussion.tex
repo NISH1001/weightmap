@@ -1,0 +1,210 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The results divide by how compactly an object is expressed more than by where it lives in the model.
+\Cref{tab:objects} sets this out as a reading of the experiments.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.27\columnwidth}p{0.17\columnwidth}L@{}}
+\toprule
+Object & Form & Transfers across models? \\
+\midrule
+Token state & distributed & Yes, $\Rsq \approx 0.65$; 54--82\% of that from input embeddings under
+ridge \\
+Fact state at the subject token & distributed & Partly; the subject's tokens alone give a third to
+nine tenths of it \\
+Loop detector read through the map & distributed & Yes: AUC 0.93, equal to the detector of $S$ \\
+Trigger in 574 neurons & distributed & One pair: 22.5\% to 10.1\% as an edit. Fails its controls for a
+second pair \\
+Steering direction & compact & No as a steering vector. Weakly as an edit payload: 22.5\% to 18.5\% \\
+Trigger in 8 neurons & compact & No, $\Rsq$ 0.05 \\
+A whole block & structural & No, worse than deletion \\
+Ability & not localised & No \\
+\bottomrule
+\end{tabularx}
+\caption{Objects moved through the map, by form.}
+\label{tab:objects}
+\end{table}
+
+\paragraph{Distributed and compact objects.}
+A state of several hundred numbers transfers well enough to predict the state of the other model and
+to carry a fact. A summary of that state in one direction does not work as a steering vector in the
+other model. In neuron space, eight neurons do not reproduce the trigger of the large model, and
+several hundred partly do. In both spaces the distributed object transferred and its compact summary
+did not. The edit through several hundred neurons beat its controls for one pair of models and not
+for a second (\cref{sec:bign}). The neuron-space half of this reading therefore rests on the readout,
+where a fit from all neurons of $S$ recovers about half of the trigger of $L$, and on the detector
+read through the map. It does not rest on the edit.
+
+This is a reading of two cases and it has competitors. The steering result has a narrower explanation:
+the direction of $S$ works only at one strength, and a mapped direction with cosine 0.82 puts part of
+its push off that axis, which may be enough to miss the window. The state and fact results are largely
+token identity. And the eight-neuron edit of $S$ works inside $S$, so what fails across models is the
+correspondence between compact objects, and not compactness itself.
+
+That last point connects to how weight-space programming finds its edits. The edits of
+\citet{takehi2026sparks}, \citet{barry2026lp} and \citet{lin2026trigger} are derived from the
+activations of the target model. The activations identify which neurons to change, and the change is
+then written into the weights. Such an edit is small enough to read and to write by hand. Neurons can
+be permuted without changing the function of a model \citep{ainsworth2023rebasin}, and models of
+different widths have no one-to-one correspondence between neurons (\cref{sec:form}), so a particular
+handful in one model has no reason to match a handful in another. A dense readout does not need such a
+match.
+
+\paragraph{Why the block transplant fails.}
+These experiments do not isolate the reason. The maps into and out of the block of $L$ have held-out
+$\Rsq$ of 0.60--0.70, comparable to the other maps in this paper, yet the result is worse than
+removing the block. One reading is that agreement between the states of two models at the input and
+output of a block does not make the function of the block exchangeable. Another is that the input map
+is too lossy for any block to work on its output. A condition that feeds the block of $L$ its true
+input and maps only the output would separate the two, and we did not run it.
+
+\paragraph{Token identity as a baseline.}
+The token-identity control changes how the first row of \cref{tab:objects} should be read. An $\Rsq$
+of 0.65 between two models is often taken as evidence of shared structure. Under ridge, more than half
+of it is available from an embedding lookup, and the same holds behaviourally: in the fact swap, the
+token embeddings of the subject alone recover a third to nine tenths of what the full map transfers.
+Results that report cross-model similarity or transfer at a token position should include this
+baseline. The loop direction shows a second way for a transfer result to be produced by the setup: a
+map fitted on the texts under study returns the statistics of the target model.
+
+\paragraph{Unlocking versus adding ability.}
+\citet{takehi2026sparks} conclude that their edits could remove an obstacle that hides an ability but
+could not add an ability that the model lacked. Our results are consistent with that conclusion.
+\Cref{sec:unlock} tests it directly for facts. Writing the mapped state of a donor into the recipient
+recovers 11--17\% of the facts that the recipient misses. That is more than a random map recovers, and
+no more than the tokens of the subject alone recover on facts that the recipient already holds. A
+small unlock exists for facts, and most of it does not need what the donor computed. No edit here
+improved accuracy on any task. That includes the problems that $S$ solves in some sampled attempts,
+and it includes the loop edits, which removed loops and left GSM8K accuracy between 0\% and 3\%. No
+MATH problem that $S$ never solves was solved.
+
+The overlap in solved problems matters for the original motivation. Most of what a small model solves,
+a large model solves too (\cref{sec:overlap}), so the useful transfer is from large to small, and that
+is the direction in which nothing moved. What the map delivered to the small model was, in each case,
+something that the small model could already produce.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Every model here has 3 billion parameters or fewer. Representation similarity is reported to grow with
+model capability \citep{huh2024platonic}, and the concurrent work finds usable maps up to 27 billion
+parameters \citep{cheng2026platoskey}, so larger models may share more than these do. Our negative
+results on blocks and neurons are for small models and should not be read as limits on large ones.
+
+The samples are small. The loop tests of \cref{sec:loopdir,sec:port} use 200 problems, where loop
+rates move by about 10 points between runs. \Cref{sec:bign} uses 1,259. The fact swaps use 86 to 198
+facts per pair, the block transplant 35 held-out texts, and the capability comparison five or six
+models. The capability correlation and the chain $\Rsq$ come from single runs. Several comparisons
+that the text describes as differences, including the hybrid edit against no edit and the map against
+the subject-token control in individual pairs, are not significant by themselves.
+
+Only one behaviour, looping, was tested as a portable edit, at one layer in \cref{sec:port} and at
+four in \cref{sec:bign}. Two positive results lack a control with independent texts: the cosine of
+0.85 in \cref{sec:ability} comes from a map fitted on texts that include the positive examples, and
+the dense trigger port is fitted on the looping texts. Directions for tone or refusal
+\citep{arditi2024refusal} may behave differently.
+
+Three choices affect comparability. The tiny model in \cref{sec:overlap} is the Instruct variant of
+SmolLM2-135M, while the loop and edit experiments use the base model. \Cref{sec:overlap} grades MATH
+leniently for the comparison with the tiny model, while the other MATH numbers use the strict grader.
+And the token-identity share depends on the map: it is larger under ridge than under a rotation
+(\cref{sec:tokenid}), so it is a property of the pair of models and the map together.
+
+Finally, the embedding-only baseline is a lower bound on token identity, and early NLL is a proxy for
+coherence. Neither was validated against human judgement.
+
+\section{Future Work}
+\label{sec:future}
+
+Five next steps follow from the results. The first is to test the hypotheses with weight-space
+programming itself. Every map here is a closed-form linear fit, and the one weight edit that we ported
+was a linear program. An agent that reads weights \citep{takehi2026sparks} could be given two models
+and asked to port an edit between them, which would test H2 and H4 with a much less constrained
+search. The open test is a detector that only the large model can supply, for a failure that the
+activations of the small model do not reveal, transferred in the dense form of \cref{sec:port}.
+
+The second is scale. The open question is whether the negative results change with larger models:
+whether a block of a 30-billion-parameter model can stand in for a block of a 7-billion-parameter one,
+and whether neuron-level triggers begin to correspond. The token-identity control should be repeated
+at that scale, since it is cheap and decides how the positive results are read.
+
+The third is to compare a model with its fine-tuned version. There a neuron has the same address in
+both models, so an edit written for one may transfer to the other with no map. Measuring how quickly
+that breaks down as fine-tuning proceeds would separate two explanations for our negative results:
+that neurons fail to correspond because the architectures differ, or because training moved them.
+
+The fourth is to set a fine-tuned small model against a general large one. A small model fine-tuned on
+one domain may know things in that domain that a general large model does not, in which case its
+solved problems would no longer be a subset of those of the large model. Fitting and scoring the map
+per domain, before and after fine-tuning, would show whether containment is a property of model size
+or of training data.
+
+The fifth is a weaker version of H4: whether the weights of the large model, sent through the map, can
+initialise a small model so that training then needs fewer steps or less data than training from
+scratch or distillation \citep{hinton2015distilling}. If a mapped start gives no head start, the map
+transfers descriptions of states and not the computation that produces them.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked whether a training-free map between a small and a large language model exists, and what it
+can transfer. A linear map exists, composes along chains of models for prediction, and works across
+model families. It holds with a 3B model and on text from another domain. Its headline score
+overstates what the models share. Under ridge, more than half of it is available from the input
+embeddings of the large model, and the same control accounts for much of the fact transfer.
+
+In these experiments, what transferred was distributed. Whole states predict each other. The state
+that encodes a fact transfers between models at 45--82\% of the rate of a model's own state. A
+detector for a failure mode, read through the map, works as well as the detector of the small model.
+Expressed through several hundred neurons, it works as a weight edit for one pair of models and fails
+its controls for a second. What did not transfer was compact or structural: a single steering
+direction, a trigger held in eight neurons, a transplanted block. Task ability did not transfer in any
+form that we tried. We offer the distinction as a reading of a small number of experiments.
+
+Two results depend on a choice in the setup. A map fitted on the texts under study returns the loop
+direction of the small model, so it appears to transfer a direction when it does not. A limit of eight
+neurons hides a trigger that a readout over all neurons partly recovers. We report both controls next
+to the numbers that they qualify.
+
+In its compact form, weight-space programming remains a per-model activity. In these tests, an edit
+small enough to read and write by hand stayed specific to the model in which it was found.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+\paragraph{Code and results.}
+The code is public at \url{https://github.com/NISH1001/weightmap}. The repository holds the library,
+the script for every experiment, and the stored result of every run as a JSON file in
+\code{results/}, with the run logs in \code{results/logs/}. Every number in this paper comes from
+those files. \Cref{app:scripts} lists the script for each section.
+
+\paragraph{Figures.}
+The script \code{scripts/fig\_preprint.py} draws the data figures of this paper from the stored
+results. It does not run a model. The scripts \code{fig\_readme.py} and \code{fig\_update.py} draw
+\cref{fig:ood,fig:loops,fig:port,fig:bign} in the same way.
+
+\paragraph{Models and data.}
+All models are public checkpoints (\cref{tab:models}). All datasets are public: MATH, MATH-500,
+NQ-Open, GSM8K and CounterFact. \Cref{app:setup} gives the prompts, the token budgets and the grading
+rules.
+
+\paragraph{Compute.}
+Every experiment runs on one laptop with PyTorch MPS, in about 15 minutes for the runs on 200
+problems. No GPU cluster is needed. The maps are solved in float64 on CPU.
+
+\paragraph{Environment.}
+The repository pins Python 3.12 and its dependencies in \code{pyproject.toml}. A script is run with
+\code{uv run python scripts/<name>.py}. Options are set through environment variables, which the header of each
+script gives. The library has a test suite on small random
+models (\code{uv run pytest}).
+
+\paragraph{Randomness.}
+Decoding is greedy except for the eight sampled attempts of \cref{sec:ability}. Token subsamples,
+text splits and random controls use fixed seeds. Generation on MPS differs slightly between runs, so
+a rerun can change a loop rate on 200 problems by a few points (\cref{app:loop}).
+
+\paragraph{Interactive figures.}
+An interactive version of the main figures is at \url{https://nishparadox.com/research/weightmap/}.

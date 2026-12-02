@@ -1,0 +1,43 @@
+\section{Related Work}
+\label{sec:related}
+
+Weight-space programming starts with \citet{takehi2026sparks}, who show an LLM agent that reads and
+edits the weights of Qwen3.5-0.8B without training. Their main edit raises MATH-500 accuracy from 7.9\%
+to 48.1\% by reducing repetition loops. \citet{barry2026lp} shows that this edit can be written with a
+single ``looping minus productive'' direction, and that a linear program finds an equivalent edit
+confined to eight columns in each of two layers. \citet{lin2026trigger} writes a new conditional rule into the weights of
+a model in closed form. These edits are related to rank-1 model editing for factual associations
+\citep{meng2022rome,meng2023memit}. SliceGPT \citep{ashkboos2024slicegpt} edits weights for a different
+purpose: it reduces the residual width of a model by deleting rows and columns of its weight matrices.
+\Cref{sec:form} asks the reverse question of two independently trained models: does the small one look
+like a slice of the large one? All of these methods work on one model at a time. None maps between
+models or ports an edit.
+
+On the representation side, the Platonic Representation Hypothesis \citep{huh2024platonic} argues that
+models converge to a shared representation. SVCCA \citep{raghu2017svcca} and CKA
+\citep{kornblith2019cka} measure similarity between layers of different widths. Model stitching
+\citep{lenc2015equivalence,bansal2021stitching,csiszarik2021matching} joins the bottom of one network
+to the top of another through a small trained layer. Our block transplant (\cref{sec:block}) is a
+training-free stitch of a single block. Linear maps between embedding spaces have a long history in
+cross-lingual word translation \citep{mikolov2013exploiting,conneau2018word}. Linear maps also connect
+vision encoders to language models \citep{merullo2023linearly}. Relative representations
+\citep{moschella2023relative} avoid the map by re-expressing states against shared anchors. Neurons can
+be permuted without changing the function of a model \citep{ainsworth2023rebasin}, which is one reason
+why neuron-level edits may not correspond across models (\cref{sec:discussion}). These studies report
+similarity or stitching accuracy. Our token-identity control (\cref{sec:tokenid}) asks how much of
+such a score the shared input explains.
+
+Closest to our behaviour experiment, \citet{oozeer2025transfer} transfer steering vectors between LLMs
+with learned mappings. Our loop-direction result (\cref{sec:loopdir}) differs from theirs. Through a
+map fitted on unrelated text, the mapped direction does not reduce loops. We also compare it with the
+small model's own direction and with random relabellings of the same texts. Patching a hidden state
+from one forward pass into another is an established tool for inspecting models
+\citep{ghandeharioun2024patchscopes}, and the fact swap of \cref{sec:factswap} patches across models.
+In concurrent work, \citet{cheng2026platoskey} fit a rotation plus one scale between twelve LLMs
+(1.5B--27B) and transfer factual recall by swapping hidden states.\footnote{\citet{cheng2026platoskey}
+appeared on 25 November 2026, while this study was in progress. Our map, atlas and chain experiments
+were committed to the project repository on 7--8 November 2026 and the loop-transfer experiment on 11
+November. The two projects are independent. Theirs covers larger models and a functional test that we
+did not have. Our fact-swap and unlock experiments adapt their protocol to CounterFact prompts.} We adopt their swap test in
+\cref{sec:factswap} and their unlock test in \cref{sec:unlock}, and we add token-identity controls to
+both.

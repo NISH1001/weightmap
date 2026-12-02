@@ -1,0 +1,241 @@
+\section{The Mapping Function}
+\label{sec:map}
+
+We first establish how well the map predicts the states of one model from those of another. We then
+ask how much of that is explained by the two models receiving the same token. The remaining
+subsections test the form of the map, and whether it holds across model families and along chains of
+models.
+
+\subsection{Held-Out Fit}
+\label{sec:heldout}
+
+Predicting the mid-layer state of $S$ from $L$ gives held-out $\Rsq$ of 0.64--0.67 for Qwen-0.5B and
+0.66--0.73 for SmolLM2-135M. A map fitted on shuffled pairs scores $-0.15$, so the fit depends on the
+token-level pairing. The map works across families: SmolLM2-360M is predicted from Qwen-1.5B with
+0.66--0.68. The fit does not change with a larger $L$: from Qwen-3B, Qwen-0.5B is predicted with
+0.62--0.65, Qwen-1.5B with 0.62--0.64 and SmolLM2-135M with 0.69--0.74. Pythia-160M, the least
+capable small model, is predicted less well, with a mean of 0.46--0.50 over the paired layers
+(\cref{tab:atlas}). As a reference for closely related states, a layer of $S$ is
+predicted from the previous layer of $S$ with 0.86--0.91.
+
+The reverse direction scores lower: 0.60--0.63 for Qwen-0.5B and 0.54--0.57 for SmolLM2-135M. This
+asymmetry looks like support for H3, but it is a width effect. We reduced both models to their top $k$
+principal components and fitted the same ridge map in both directions (\cref{tab:width}). Up to
+$k = 512$ the two directions agree within about 0.01 for every pair. At $k = 896$ a gap of 0.01--0.03
+remains, against 0.03--0.10 at full width, where the two models have different widths. A wider target
+is harder to predict in any case, so the asymmetry is not evidence that $S$ is contained in $L$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pair ($S$ layer) & Full width & $k=64$ & $k=512$ & $k=896$ \\
+\midrule
+1.5B, 0.5B (9)  & .652 / .597 & .805 / .802 & .691 / .679 & .668 / .635 \\
+1.5B, 0.5B (14) & .638 / .603 & .836 / .836 & .687 / .687 & .652 / .639 \\
+3B, 0.5B (9)    & .649 / .570 & .786 / .787 & .676 / .670 & .658 / .625 \\
+3B, 0.5B (14)   & .625 / .521 & .800 / .794 & .662 / .653 & .628 / .596 \\
+3B, 1.5B (11)   & .639 / .607 & .820 / .823 & .712 / .716 & .684 / .678 \\
+3B, 1.5B (16)   & .625 / .580 & .833 / .826 & .701 / .695 & .664 / .648 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out $\Rsq$ of $\LtoS$ / $\StoL$ when both models are reduced to their top $k$ principal
+components. The gap between the two directions appears only when the widths differ.}
+\label{tab:width}
+\end{table}
+
+\subsection{Token-Identity Control}
+\label{sec:tokenid}
+
+Both models see the same token at an aligned position. Part of each state is therefore predictable
+from that alone, with no shared understanding of context. To measure this part we refit the map from
+two weaker inputs. The first is the embedding layer of $L$ alone, which knows which token is present
+and nothing else. The second is an untrained copy of $L$, with the same architecture and tokenizer but
+random weights, which mixes in neighbouring tokens without having learned anything. For every
+condition the layer of $L$ and the penalty $\lambda$ are chosen on an inner split of the training
+texts, so the weaker inputs get the same tuning as the real map. \Cref{fig:tokenid} shows the result.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{p_tokenid.pdf}
+\caption{The token-identity control. Each bar is the held-out $\Rsq$ for predicting one layer of a
+smaller model from a larger model: four rows from Qwen-1.5B and six from Qwen-3B. The grey part is
+what the input embedding of $L$ alone explains. The blue part is what the trained $L$ adds. The red
+line is an untrained copy of $L$. (a) Ridge map. (b) Rotation map. The embedding-only map explains
+more than half of the ridge score in every row. About 4,250 tokens per pair, of which 937 are in
+held-out texts.}
+\label{fig:tokenid}
+\end{figure*}
+
+With ridge, the embedding-only map explains 0.35--0.60 and the trained model adds 0.13--0.29. The
+embedding of $L$ is a learned table, so it also encodes which tokens are similar to each other. It is a
+generous version of ``token identity''. The embedding of the untrained copy, which carries identity
+and nothing learned, still explains 0.28--0.50, and no later layer of the untrained copy does better
+than its embedding. The rotation map fits less overall (0.51--0.58) but credits the embedding less
+(0.18--0.39), so its shared part is slightly larger (0.18--0.37). The embedding-only share of the
+headline number is 54--82\% under ridge and 34--69\% under the rotation map.
+
+\paragraph{Scale.}
+The split is the same with Qwen-3B as $L$ (\cref{tab:ladder}). For each small model the trained model
+adds about the same over the embedding from either large model: 0.22--0.29 for Qwen-0.5B and
+0.13--0.20 for SmolLM2-135M. This part does not grow from 1.5B to 3B. Over five text-level splits the
+standard deviation of every score is 0.01 or less.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\LtoS$ ($S$ layer) & Trained & Embed. & Computed & Rotation \\
+\midrule
+1.5B $\to$ 0.5B (9)  & 0.652 & 0.419 & 0.233 & 0.554 \\
+1.5B $\to$ 0.5B (14) & 0.638 & 0.347 & 0.291 & 0.555 \\
+3B $\to$ 0.5B (9)    & 0.649 & 0.426 & 0.222 & 0.547 \\
+3B $\to$ 0.5B (14)   & 0.625 & 0.351 & 0.274 & 0.523 \\
+3B $\to$ 1.5B (11)   & 0.639 & 0.393 & 0.246 & 0.531 \\
+3B $\to$ 1.5B (16)   & 0.625 & 0.350 & 0.275 & 0.508 \\
+\bottomrule
+\end{tabular}
+\caption{Token-identity control for the three Qwen models. ``Trained'' is the ridge map from the
+trained $L$, ``Embed.'' the ridge map from the input embeddings of $L$, and ``Computed'' their
+difference. The layers of $S$ are at 40\% and 60\% depth.}
+\label{tab:ladder}
+\end{table}
+
+\paragraph{Another domain.}
+The fitting texts could favour either part of the split, so we scored the same maps on text from
+another domain: 300 arXiv abstracts (\cref{fig:ood}). There the embedding-only map explains 0.10 or
+less, and the map from the trained model explains 0.36--0.38. The part that $L$ computes is 0.28--0.38
+on the new domain, at least as large as on the fitting texts, so it is not tied to those texts. The
+embedding-only map depends on which tokens it saw during fitting, so part of its drop is a change of
+vocabulary.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig13_scale_and_domain.pdf}
+\caption{Held-out $\Rsq$ of maps into Qwen-0.5B from Qwen-1.5B and Qwen-3B. (a) Held-out answer texts
+from the fitting domain. (b) The same maps scored on 300 arXiv abstracts. The embedding-only map
+explains 0.10 or less on the new domain, and the map from the trained model keeps 0.36--0.38.}
+\label{fig:ood}
+\end{figure*}
+
+\paragraph{Caveat.}
+The embedding-only baseline is a lower bound on what token identity explains. A mid-layer state also
+encodes which tokens came before, and a model with no understanding could still mix neighbouring token
+identities. The share that reflects shared processing of context could therefore be smaller than the
+computed part reported here.
+
+\subsection{Form of the Map}
+\label{sec:form}
+
+\paragraph{A nonlinear map does not help at this data size.}
+Adding 4,096 random Fourier features \citep{rahimi2007random} to the input lowers held-out $\Rsq$ from
+0.638 to 0.605. The extra features overfit. With far more tokens a nonlinear map could still do
+better. At this scale the unexplained third is not structure that a richer map recovers.
+
+\paragraph{A subset of the coordinates of $L$ predicts $S$ as well as all of them.}
+Keeping 896 of the 1,536 coordinates of $L$, chosen by their weight in the fitted map, predicts $S$ as
+well as the full map (0.641 against 0.638). A random 896 give 0.577, and the top 896 principal
+components give 0.626. This is coordinate selection on activations and not pruning: Qwen-0.5B was not
+produced by slicing Qwen-1.5B as SliceGPT \citep{ashkboos2024slicegpt} would. It does suggest that
+individual residual coordinates are not interchangeable, consistent with a few coordinates carrying
+outsized values \citep{sun2024massive}.
+
+\paragraph{A weights-only map is weak.}
+A map fitted between the embedding tables of the two models, with no forward passes, gives $\Rsq$
+0.31 (Qwen-1.5B to Qwen-0.5B) and 0.42 (Qwen-1.5B to SmolLM2-360M, on shared token strings). The
+models agree about half as well in their input tables as after computation.
+
+\paragraph{Individual neurons do not correspond, and subspaces do.}
+We compared units of Qwen-1.5B at about 60\% depth with the units of a smaller model, on 2,309 aligned
+tokens (\cref{tab:neurons}). ``Best single'' is the held-out score of each unit of $L$ with its best
+partner unit in $S$. ``All units'' is a ridge fit from every unit of $S$. All units of $S$ together
+predict a unit of $L$ about 7 to 9 times better than its best single partner does, and under 1.5\% of
+units have a mutual partner with correlation above 0.5. The shared information is in subspaces and not
+in matched neurons. The dense fit has 2,309 tokens for up to 4,864 inputs, so its scores are
+underestimates.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Median & Mutual & \multicolumn{2}{c}{Median $\Rsq$} & \\
+\cmidrule(lr){4-5}
+$S$, unit type & $|r|$ & $r>0.5$ & single & all & Ratio \\
+\midrule
+Qwen-0.5B, MLP      & 0.137 & 0.3\% & 0.020 & 0.137 & 6.8 \\
+Qwen-0.5B, residual & 0.180 & 1.4\% & 0.032 & 0.283 & 8.8 \\
+SmolLM2-135M, MLP   & 0.118 & 0.2\% & 0.014 & 0.101 & 7.1 \\
+SmolLM2-135M, resid. & 0.159 & 0.6\% & 0.025 & 0.182 & 7.3 \\
+Untrained 0.5B, MLP & 0.039 & 0\%   & 0.001 & $<0$ & -- \\
+\bottomrule
+\end{tabular}
+\caption{Predicting single units of Qwen-1.5B from a smaller model. ``Median $|r|$'' is the
+correlation with the best single partner unit. ``Mutual'' is the share of units of $L$ with a mutual
+best partner at $r > 0.5$.}
+\label{tab:neurons}
+\end{table}
+
+\subsection{Model Capability and Composed Maps}
+\label{sec:atlas}
+
+\paragraph{Capability.}
+To see whether the quality of the map depends on the small model, we fitted it for five small models
+from four families, each mapped into Qwen-1.5B and into Qwen-3B (\cref{fig:atlas}a, \cref{tab:atlas}). For Qwen-3B,
+Qwen-1.5B is a sixth small model. Capability is measured as bits per byte on the fitting texts, which
+does not depend on the tokenizer. A more capable model predicts the large model better. Into
+Qwen-1.5B, Spearman $\rho = 0.90$ with five models (exact two-sided permutation $p = 0.083$). Into
+Qwen-3B, $\rho = 0.94$ with six models ($p = 0.017$). Only the small-to-large direction follows
+capability. The large-to-small direction is highest for the weakest SmolLM2, whose states are the
+easiest to predict.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{p_atlas_chain.pdf}
+\caption{(a) Small models mapped into a large model: five into Qwen-1.5B and six into Qwen-3B. A more
+capable small model (lower bits per byte) predicts the large model better. (b) Direct maps and
+composed step maps along the chain Qwen-3B, Qwen-1.5B, Qwen-0.5B, SmolLM2-360M, SmolLM2-135M. The
+percentage is the share of the direct fit that the composed map keeps.}
+\label{fig:atlas}
+\end{figure*}
+
+\paragraph{Composition.}
+For the chain Qwen-3B $\to$ Qwen-1.5B $\to$ Qwen-0.5B $\to$ SmolLM2-360M $\to$ SmolLM2-135M we
+composed the step maps by matrix product and compared the result with a map fitted directly
+(\cref{fig:atlas}b, \cref{tab:chain}). The four-step chain from Qwen-3B to SmolLM2-135M keeps 94\% of the direct fit, and
+every shorter chain keeps 95\% or more.
+
+A chain could keep its score by passing token identity alone. To test this we replaced the middle
+model of the chain 3B $\to$ 1.5B $\to$ 0.5B, at the layers of \cref{sec:tokenid}
+(\cref{tab:chainmid}). A middle model that carries only token identity keeps 59--66\% of the direct
+fit, and the trained middle model keeps 89--90\%. The chain passes what the models computed and not
+only the token.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Middle of the chain & $S$ layer 9 & $S$ layer 14 \\
+\midrule
+Trained Qwen-1.5B              & 0.578 (0.89) & 0.560 (0.90) \\
+Qwen-1.5B, input embeddings    & 0.431 (0.66) & 0.370 (0.59) \\
+Untrained Qwen-1.5B            & 0.270 (0.42) & 0.268 (0.43) \\
+\bottomrule
+\end{tabular}
+\caption{Composed $\Rsq$ for the chain 3B $\to$ 1.5B $\to$ 0.5B with three versions of the middle
+model. The share of the direct fit (0.649 and 0.625) is in parentheses.}
+\label{tab:chainmid}
+\end{table}
+
+Composition is weaker in behaviour. In the fact swap of \cref{sec:factswap} from Qwen-1.5B to
+SmolLM2-135M, the direct ridge map transfers 22.1\% of 86 facts and the composed three-step map
+11.6\% ($p \approx 0.07$). For the rotation map the rates are 20.9\% and 16.3\% ($p \approx 0.43$).
+Neither difference is significant at this sample size. A map can keep nearly all of the variance and
+still lose the specific directions that a downstream computation reads.

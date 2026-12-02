@@ -1,0 +1,240 @@
+\section{Transferring Computation: Blocks and Weight Edits}
+\label{sec:edits}
+
+The results so far operate on activations. Weight-space programming changes weights. This section
+tests whether $F$ relates the computation of the two models. The link between the two settings is
+direct: adding a fixed vector $c$ to the residual stream after a block is the same arithmetic as giving
+the output matrix of that block a bias $c$. We verified this on Qwen-0.5B, where the steered model and
+the model with the folded bias differ by at most $1.4 \times 10^{-4}$ in float32 logits. A constant
+steering vector is therefore already a weight edit, of 896 parameters in this model.
+
+\subsection{Block Transplant}
+\label{sec:block}
+
+If $F$ translated between the computation of the two models, a block of $L$ could run inside $S$:
+\begin{equation}
+x_S \xrightarrow{\;A\;} x_L \xrightarrow{\;\text{block}_L\;} x_L' \xrightarrow{\;B\;} x_S' ,
+\label{eq:transplant}
+\end{equation}
+where $A$ is a ridge map from the coordinates of $S$ to those of $L$, and $B$ is a ridge map back. We replace one block of Qwen-0.5B in this way, with the block of
+Qwen-1.5B at the same relative depth, and measure next-token loss on 35 held-out texts. The score is
+the share of the deletion damage that is recovered: 0\% is as bad as deleting the block, and 100\%
+matches the original block. We compare four replacements. The \emph{strict transplant} fits $A$ and
+$B$ on natural activations. The \emph{refit output} version refits $B$ on what the block of $L$
+produces from mapped inputs. The \emph{random block} is a random-weight block of the architecture of
+$L$ with $B$ refitted. The \emph{linear stand-in} is a ridge map from the input of the block to its
+output, built from $S$ alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{p_block.pdf}
+\caption{Block transplant into Qwen-0.5B: the share of the deletion damage that each replacement
+recovers. A deleted block is 0\% and the intact block is 100\%. Bars below $-100\%$ are cut and
+labelled.}
+\label{fig:block}
+\end{figure}
+
+The strict transplant is worse than deleting the block at every depth (\cref{fig:block},
+\cref{tab:blockfull}). Refitting
+$B$ helps, but a random block does nearly as well at blocks 6 and 18, so most of the recovery comes
+from the refitted output map and not from the block of $L$. A linear stand-in that never touches $L$
+beats every version. The map $A$ captures about 60\% of the input variance of $L$. Whether the failure
+comes from that loss or from the block itself is not separated here (\cref{sec:discussion}). At block
+6 the output of the strict transplant is \emph{closer} to the true output than that of the deleted
+block ($\Rsq$ 0.77 against 0.63), yet its loss is worse: the model is sensitive to errors in a few
+directions that $\Rsq$ weights equally with the rest.
+
+\subsection{The Rank-1 Edit as Trigger and Payload}
+\label{sec:rank1}
+
+Following \citet{barry2026lp}, we write the edit as a rank-1 change to the MLP output matrix of one
+block:
+\begin{equation}
+\Delta W = \delta\, u v^\top, \quad \text{so the block adds} \quad \delta\, u\, (v \cdot a) ,
+\label{eq:rank1}
+\end{equation}
+where $a$ is the vector of MLP neuron activations for a token and $\delta$ sets the strength. The
+scalar $\tau = v \cdot a$ is a \emph{trigger} and $u$ is the \emph{payload}. If $v$ is chosen so that
+$\tau \approx -1$ on looping tokens and $\tau \approx 0$ elsewhere, and $u$ is the loop direction, the
+edit applies the steering push of \cref{sec:loopdir}, but only on tokens that look like looping. The
+trigger comes from a linear program over the neuron activations of the model itself:
+\begin{equation}
+\begin{aligned}
+\min_v \;& \lVert v \rVert_1 + \mu \sum_t \xi_t \\
+\text{s.t.}\;& v \cdot a_t \le -1 + \xi_t && (\text{looping}), \\
+& |v \cdot a_t| \le \varepsilon + \xi_t && (\text{productive}),
+\end{aligned}
+\label{eq:lp}
+\end{equation}
+where $t$ indexes tokens, $\xi_t \ge 0$ is a slack that lets a token violate its constraint at a cost
+$\mu$, and $\varepsilon$ is the tolerance on productive tokens. The $\ell_1$ objective makes $v$
+sparse, so the program selects neurons as well as weights. We keep the eight neurons with the largest
+$|v_j| \cdot \operatorname{std}(a_j)$ and solve again on those. With eight columns of a
+$576 \times 1536$ matrix, the edit changes 4,608 weights of SmolLM2-135M.
+
+\subsection{Porting the Rank-1 Edit From the Large Model}
+\label{sec:port}
+
+$S$ is SmolLM2-135M and $L$ is Qwen-1.5B, at block 18 of $S$ and block 10 of $L$. We first compare four
+edits of eight neurons each. The \emph{own} edit takes both trigger and payload from $S$. The
+\emph{hybrid} keeps the trigger of $S$ and uses the loop direction of $L$, mapped into $S$, as the
+payload. The \emph{fully ported} edit takes both halves from $L$: the mapped direction, and the
+trigger of $L$ ported to the neurons of $S$ by a second linear program, which is fitted so that eight
+neurons of $S$ reproduce the trigger values of $L$ on the same text. The fourth edit writes to eight
+\emph{random} columns with random signs. The strength is chosen on 60 tuning problems as the lowest
+loop rate whose early negative log-likelihood (NLL) stays within $1.15\times$ of the unedited model.
+Early NLL is the average NLL that Qwen-1.5B assigns to the first 48 generated tokens, a proxy for
+coherence. Without this condition, loops could be removed by an edit strong enough to produce text
+that neither repeats nor makes sense.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Edit (8 neurons) & Loop rate [95\% CI] & vs none & AUC \\
+\midrule
+None           & 21.0\% [15.9, 27.2] & --               & -- \\
+Own            & 8.5\% [5.4, 13.2]   & $p \approx 0.0004$ & 0.72 \\
+Hybrid         & 14.0\% [9.9, 19.5]  & $p \approx 0.07$ & 0.72 \\
+Fully ported   & 28.0\% [22.2, 34.6] & no help          & 0.61 \\
+Random columns & 60.5\% [53.6, 67.0] & harmful          & 0.57 \\
+\bottomrule
+\end{tabular}
+\caption{Eight-neuron rank-1 edits of SmolLM2-135M on 200 held-out GSM8K problems at strength 4, with
+Wilson intervals \citep{wilson1927interval}. AUC is the separation of looping from productive tokens
+by the trigger on held-out tokens.}
+\label{tab:eight}
+\end{table}
+
+Weight-space programming works inside $S$: an eight-neuron edit cuts loops by more than half
+(\cref{tab:eight}). The fully ported edit does nothing useful. Two controls decide how the rest should
+be read.
+
+The first concerns the payload. The mapped direction used in the hybrid and ported edits comes from
+the map fitted on the looping texts, which returns the direction of $S$ almost exactly
+(\cref{sec:loopdir}). The hybrid is therefore close to the own edit, and it is not evidence that the
+payload transfers.
+
+The second concerns the trigger. It fails under the eight-neuron limit, and not because the neurons of
+$S$ lack the information. A ridge fit from all 1,536 neurons of $S$ reproduces the trigger values of
+$L$ with $\Rsq$ 0.46, and separates looping from productive tokens as well as the trigger of $L$ does
+in $L$ (AUC 0.76 against 0.77). About half of the trigger is linearly present in the neurons of $S$.
+With eight neurons the port reaches $\Rsq$ 0.05.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig12_weight_edit_port.pdf}
+\caption{Rank-1 edits of SmolLM2-135M on 200 held-out GSM8K problems. (a) The model's own eight-neuron
+trigger, the trigger of Qwen-1.5B ported to eight neurons, and the same trigger ported to 574 neurons,
+at strengths 2 and 4. (b) Three controls of the same size as the 574-neuron port, at strength 2.}
+\label{fig:port}
+\end{figure*}
+
+The dense edit uses the port program with no limit on neurons, which keeps 574. That version follows
+the trigger values of $L$ less closely ($\Rsq$ 0.16, AUC 0.67). Used as a rank-1 edit that gates the
+loop direction of $S$, it cuts loops from 21\% to 10\% at strength 2, at a small coherence cost (early
+NLL 1.48 against 1.44). Three controls of the same size, fired through the same payload at the same
+strength, do not (\cref{fig:port}): the port program fitted to shuffled trigger values (30\%), the
+real weights shuffled among the same 574 neurons (32\%), and the real weights with random signs
+(21.5\%). The trigger of the large model can therefore be expressed in $S$ as a working edit through
+574 neurons, which changes 330,624 weights, and not through eight. The trigger was fitted with loop
+labels from the outputs of $S$ and the payload is the direction of $S$, so this does not show that $L$
+supplies information that $S$ lacks.
+
+\subsection{Weight Edits on 1,259 Problems}
+\label{sec:bign}
+
+A loop rate measured on 200 problems is too noisy for these comparisons. Edits that carry no
+information gave between 6\% and 55\% in our runs, and two payloads with cosine 0.99 gave 14.5\% and
+23.5\% under the same gate. The tests in this section use 1,259 problems, which is every GSM8K test
+problem outside the 60-problem tuning slice. The rule was fixed before each run: the edit must loop
+less than the unedited model and less than every control, with early NLL within $1.15\times$ of the
+unedited model. \Cref{fig:bign} shows the three tests of weight edits under this rule.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig14_loop_edits_1259.pdf}
+\caption{Loop rate on 1,259 held-out GSM8K problems, with Wilson 95\% intervals. The dashed line is
+the unedited model. (a) Dense edit of SmolLM2-135M: the ported trigger is below all five controls.
+(b) Dense edit of SmolLM2-360M: two controls with no signal from the large model are at or below the
+ported trigger. (c) Direction of the edit. The trigger is the same in every bar. The mapped direction
+is below both controls, by a margin that is not significant against the relabelled one.}
+\label{fig:bign}
+\end{figure*}
+
+\paragraph{The dense edit, first pair.}
+For SmolLM2-135M with Qwen-1.5B, at the settings of \cref{sec:port} and strength 2, the ported trigger
+gives 10.1\% against 22.5\% unedited. The five controls give 18.6--30.6\%. The edit passes the rule.
+It is 8.5 points below the best control, at an early NLL 3\% above the unedited model.
+
+\paragraph{The dense edit, second pair.}
+For SmolLM2-360M with Qwen-1.5B, at block 19 with the same settings, the ported trigger (567 neurons)
+gives 10.2\% against 19.1\% unedited. The edit fails the rule. It halves the loop rate, but two
+controls that carry no signal from $L$ do as well or better (4.9\% and 9.5\%), and one of them has the
+same early NLL. The controls range from 4.9\% to 40.1\%. For this pair the result depends on details
+of the gate and not on the trigger of $L$. On 200 problems, three further pairs gave no consistent
+result, including two with Qwen-3B as $L$.
+
+The dense edit also does not use the map of \cref{sec:fit}. It fits the neurons of $S$ to one number
+per token, the trigger value of $L$, and its payload is the direction of $S$. The next two tests use
+the map.
+
+\paragraph{The edit through the map.}
+We rebuilt the edit with no neurons, as a gated push on the residual stream of $S$. The trigger is a
+linear detector of looping tokens. In the mapped version the detector is fitted in $L$ and read
+through the map from $S$ to $L$, and the payload is the loop direction of $L$ mapped into $S$. The
+mapped detector separates looping from productive tokens as well as the detector fitted in $S$: AUC
+0.927 against 0.930 for SmolLM2-135M, and 0.91--0.93 against 0.90--0.93 over four pairs of models. As
+an edit it does not pass. On 1,259 problems the gated edit built from $S$ gives 17.6\%, the mapped
+edit 19.2\%, and one control with shuffled labels 17.8\%, against 22.5\% unedited. The detector
+transfers through the map and the change in behaviour does not. This map was fitted on the looping
+texts, so the test favoured the mapped edit.
+
+\paragraph{The direction of the edit.}
+The last test isolates the payload. The trigger is the eight-neuron trigger of $S$ in every condition,
+and the payload direction changes at equal norm: the loop direction of $S$; the loop direction of $L$
+through a map fitted on unrelated text; the same with loop labels shuffled over texts; and a random
+direction. The mapped direction has cosine 0.79--0.87 with the direction of $S$ at the four blocks
+tested, and the relabelled direction has 0.01--0.14. The block (12, 15, 18 or 21) and the strength (2
+or 4) were chosen for each condition, controls included, on 200 GSM8K training problems.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Payload direction & Block, str. & Loop rate & Early NLL \\
+\midrule
+Unedited                        & --    & 22.5\% & 1.43 \\
+Own direction of $S$            & 21, 4 & 16.6\% & 1.58 \\
+Direction of $L$, indep. map    & 12, 4 & 18.5\% & 1.41 \\
+Control: shuffled labels        & 15, 4 & 20.2\% & 1.46 \\
+Control: random                 & 15, 4 & 21.2\% & 1.43 \\
+\midrule
+Paired comparison & \multicolumn{2}{c}{Difference [95\% CI]} & $p$ \\
+\midrule
+Mapped $-$ unedited        & \multicolumn{2}{c}{$-4.0$ $[-6.8, -1.2]$} & 0.004 \\
+Mapped $-$ shuffled labels & \multicolumn{2}{c}{$-1.7$ $[-4.4, +1.1]$} & 0.13 \\
+Mapped $-$ random          & \multicolumn{2}{c}{$-2.7$ $[-5.4, +0.2]$} & 0.04 \\
+Own $-$ unedited           & \multicolumn{2}{c}{$-5.9$ $[-8.7, -3.0]$} & $<0.001$ \\
+Mapped $-$ own             & \multicolumn{2}{c}{$+1.9$ $[-1.0, +4.7]$} & -- \\
+\bottomrule
+\end{tabular}
+\caption{The direction of the edit on 1,259 GSM8K problems, with the eight-neuron trigger of $S$ in
+every condition. Differences are in points of loop rate, with one-sided $p$-values.}
+\label{tab:direction}
+\end{table}
+
+The mapped direction passes the rule on the point estimates (\cref{tab:direction}). It removes about
+two thirds as many loops as the direction of $S$, with no cost in early NLL. Its margin over the
+relabelled control is not significant, so we count this as weak support that the direction of an edit
+can come from another model, for one pair.
+
+Two further points limit these results. The own edit of $S$ is modest at this sample: 16.6\% against
+22.5\%, at an early NLL 11\% above the unedited model. And all of this section is one behaviour in two
+small models of one family. Taken together: the detector transfers through the map. The dense edit is
+not established, since it passed for one pair and failed for a second. The direction of the edit has
+weak support.

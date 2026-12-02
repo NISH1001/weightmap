@@ -1,0 +1,248 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+Every experiment shares four ingredients: a set of models, a way to align their tokens, a closed-form
+map between their states, and a held-out score. This section defines each. Individual experiments add
+their own tasks and controls where they are reported, and \cref{app:setup} gives the remaining
+details.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{p_alignment.pdf}
+\caption{Token alignment. Each row is the tokenization of the same text by one tokenizer, drawn to
+character position; \texttt{\char32} marks a leading space. The markers between two rows compare
+their token ends. A position is usable for fitting a map between two models only where both
+tokenizers end a token at the same character. The first token of a text is not used.}
+\label{fig:align}
+\end{figure*}
+
+\subsection{Models and Tasks}
+\label{sec:models}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Role & Model & Layers & $d$ & MLP \\
+\midrule
+Larger $L$ & Qwen2.5-3B-Instruct & 36 & 2048 & 11008 \\
+Large $L$ & Qwen2.5-1.5B-Instruct & 28 & 1536 & 8960 \\
+Small $S$ & Qwen2.5-0.5B-Instruct & 24 & 896 & 4864 \\
+Small & SmolLM2-360M & 32 & 960 & 2560 \\
+Small & Gemma-3-270M (base) & 18 & 640 & 2048 \\
+Small & Pythia-160M & 12 & 768 & 3072 \\
+Tiny & SmolLM2-135M & 30 & 576 & 1536 \\
+\bottomrule
+\end{tabular}
+\caption{Models, from the largest to the smallest by parameter count. $d$ is the width of the residual
+stream and MLP is the number of MLP neurons per block. Pythia-160M is used only in \cref{sec:atlas}.}
+\label{tab:models}
+\end{table}
+
+\Cref{tab:models} lists the models
+\citep{qwen25,allal2025smollm2,gemma3,biderman2023pythia}. The three Qwen models share a tokenizer.
+The others use different ones. Unless stated otherwise, $S$ is Qwen2.5-0.5B-Instruct and $L$ is
+Qwen2.5-1.5B-Instruct, written Qwen-0.5B and Qwen-1.5B below. Qwen2.5-3B-Instruct, written Qwen-3B,
+is a second and larger $L$ in \cref{sec:map,sec:ability,sec:overlap,sec:factswap,sec:unlock}. In
+\cref{sec:loopdir} and \cref{sec:rank1,sec:port,sec:bign} the small model is SmolLM2-135M, with
+SmolLM2-360M as a second small model in \cref{sec:bign}. All models are the public checkpoints, run in
+bfloat16 on one laptop.
+
+We use four tasks. Reasoning is measured on MATH \citep{hendrycks2021math}, with 150 problems sampled
+from MATH-500 for evaluation. Factual question answering is measured on the open version of Natural
+Questions (NQ) \citep{kwiatkowski2019nq,lee2019latent}, with 400 validation questions. Repetition
+loops are measured on GSM8K \citep{cobbe2021gsm8k}. Fact transfer uses CounterFact
+\citep{meng2022rome}. Decoding is greedy unless stated otherwise. Unless stated otherwise, maps are
+fitted on the greedy answers of Qwen-1.5B to 120 MATH and 400 NQ training prompts: 520 texts, answers
+only, with no chat template. Both models then read the same text.
+
+\subsection{Token Alignment}
+\label{sec:align}
+
+Two models can only be compared where both have read the same text. Different tokenizers split the
+same text into different tokens, so token $i$ of one model and token $i$ of the other do not cover the
+same text in general. We align by character offset. For each token we record the character offset at
+which it ends, and we keep the positions where both tokenizers end a token at the same character. At
+such a position both models have read exactly the same prefix, so their states can be compared.
+\Cref{alg:align} gives the procedure.
+
+\begin{algorithm}[H]
+\caption{Token alignment by character offset}
+\label{alg:align}
+\small
+\begin{algorithmic}[1]
+\Require text $x$; tokenizers $\tau_A$, $\tau_B$ that return the character span $(s_i, e_i)$ of each token $i$
+\Ensure pairs $(i, j)$: token $i$ of $A$ and token $j$ of $B$ end at the same character
+\Function{Ends}{$\tau, x$}
+  \State $E \gets$ empty map from character offset to token index
+  \For{each token $i$ of $\tau(x)$ after the first, in order}
+    \If{$e_i > s_i$} \Comment{not a special token}
+      \State $E[e_i] \gets i$ \Comment{the last token wins}
+    \EndIf
+  \EndFor
+  \State \Return $E$
+\EndFunction
+\State $E_A \gets \Call{Ends}{\tau_A, x}$; \quad $E_B \gets \Call{Ends}{\tau_B, x}$
+\State $C \gets \operatorname{keys}(E_A) \cap \operatorname{keys}(E_B)$, sorted
+\State \Return $[(E_A[c],\, E_B[c]) : c \in C]$
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{fig:align} shows two examples under the three tokenizers that we use. Common words split in the
+same way. Rarer words do not: Qwen2.5 splits ``discriminant'' as \texttt{discrimin|ant}, SmolLM2 as
+\texttt{discrim|inant}, and Gemma-3 keeps it whole. The offsets inside such a word are skipped, and
+the offset at the end of the word is kept. Digits are single tokens under all three tokenizers.
+
+Most positions align (\cref{tab:align}). On the 520 fitting texts, 92\% of the Qwen2.5 tokens and 88\%
+of the SmolLM2 tokens end at a shared offset. For two models with the same tokenizer every position
+aligns. From the aligned positions we sample up to 32 per text and cap the total at 12,000 or
+15,000, depending on the experiment.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrcc@{}}
+\toprule
+ & \multicolumn{2}{c}{Tokens} & & \multicolumn{2}{c}{Share aligned} \\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+Tokenizers A, B & A & B & Shared & of A & of B \\
+\midrule
+Qwen2.5, SmolLM2 & 52,185 & 54,134 & 47,868 & 91.7\% & 88.4\% \\
+Qwen2.5, Gemma-3 & 52,185 & 51,965 & 47,604 & 91.2\% & 91.6\% \\
+SmolLM2, Gemma-3 & 54,134 & 51,965 & 47,976 & 88.6\% & 92.3\% \\
+\bottomrule
+\end{tabular}
+\caption{Aligned positions on the 520 fitting texts. ``Shared'' is the number of character offsets at
+which both tokenizers end a token. The first token of each text is excluded.}
+\label{tab:align}
+\end{table}
+
+Two kinds of position are excluded. Position 0 is excluded because models place very large
+activations there \citep{xiao2024sinks,sun2024massive}: in Qwen-0.5B the state of the first token has
+norm 1,556 against about 15 for the rest. States whose norm exceeds five times the median state norm
+are dropped for the same reason.
+
+\subsection{Fitting the Mapping Function}
+\label{sec:fit}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4pt]},
+  box/.style={draw=black!45, fill=black!4, rounded corners=1.5pt, align=center, inner sep=3pt},
+  mat/.style={draw=#1!80!black, fill=#1!18},
+  stp/.style={font=\small\bfseries, anchor=west}]
+
+% ---- step 1: the two models read the same texts
+\node[stp] at (-0.1,3.55) {1. Read};
+\node[box, minimum width=1.5cm, minimum height=1.9cm] (txt) at (0.75,1.55) {fitting\\texts};
+\node[draw=wmblue!80!black, fill=wmblue!18, rounded corners=2pt, minimum width=1.25cm,
+      minimum height=0.75cm] (L) at (2.85,2.2) {$L$};
+\node[draw=wmorange!80!black, fill=wmorange!18, rounded corners=2pt, minimum width=1.25cm,
+      minimum height=0.6cm] (S) at (2.85,0.9) {$S$};
+\draw[->] (txt.east) -- (L.west);
+\draw[->] (txt.east) -- (S.west);
+
+% ---- step 2: aligned states, one row per token
+\node[stp] at (4.3,3.55) {2. Pair the states};
+\draw[mat=wmblue] (4.45,1.75) rectangle (6.75,3.05);
+\foreach \y in {2.01,2.27,2.53,2.79} {\draw[wmblue!55] (4.45,\y) -- (6.75,\y);}
+\node[fill=wmblue!18, inner sep=1.5pt] at (5.6,2.4) {$X$};
+\node[anchor=west] at (6.8,2.4) {$n \times d_L$};
+\draw[mat=wmorange] (4.45,0.2) rectangle (5.8,1.5);
+\foreach \y in {0.46,0.72,0.98,1.24} {\draw[wmorange!55] (4.45,\y) -- (5.8,\y);}
+\node[fill=wmorange!18, inner sep=1.5pt] at (5.12,0.85) {$Y$};
+\node[anchor=west] at (5.85,0.85) {$n \times d_S$};
+\draw[->] (L.east) -- (4.4,2.4);
+\draw[->] (S.east) -- (4.4,0.85);
+\node[anchor=north west, text=black!70, font=\scriptsize, align=left] at (6.0,0.6)
+  {row $t$: the same\\aligned token};
+
+% ---- step 3: one linear solve
+\node[stp] at (8.35,3.55) {3. Solve once};
+\node[box, minimum width=4.0cm, minimum height=1.55cm] (solve) at (10.45,2.25)
+  {centre the columns of $X$, $Y$\\[2pt]$W = (X^\top X + \lambda I)^{-1} X^\top Y$\\[2pt]
+   $b = \bar{y} - \bar{x}W$};
+\draw[mat=black] (9.7,0.2) rectangle (10.9,1.15);
+\node at (10.3,0.67) {$W$};
+\node[anchor=west] at (10.95,0.67) {$d_L \times d_S$};
+\draw[->] (7.9,2.4) -- (solve.west|-0,2.4);
+\draw[->] (7.1,0.85) -- (7.75,0.85) -- (7.75,2.1) -- (solve.west|-0,2.1);
+\draw[->] (10.3,1.47) -- (10.3,1.17);
+
+% ---- step 4: score on held-out texts
+\node[stp] at (13.0,3.55) {4. Score on held-out texts};
+\node[box, minimum width=4.1cm, minimum height=1.55cm] (score) at (15.25,2.25)
+  {$\hat{y}_t = x_t W + b$\\[2pt]compare $\hat{y}_t$ with $y_t$\\[2pt]$\Rsq$ (\cref{eq:r2})};
+\draw[->] (solve.east) -- (score.west);
+\node[anchor=north, text=black!70, font=\scriptsize, align=center] at (15.25,1.35)
+  {texts that were not used in steps 1--3};
+\end{tikzpicture}
+\caption{Fitting the mapping function. (1) Both models read the same fitting texts. (2) The states at
+the aligned tokens (\cref{sec:align}) form two matrices with one row per token: $X$ from a layer of
+$L$ and $Y$ from a layer of $S$. (3) One linear solve gives $W$ and $b$. No gradient step is used.
+(4) The map is scored on texts that were held out. The figure is a schematic and is not drawn from
+data.}
+\label{fig:fit}
+\end{figure*}
+
+Let $X \in \mathbb{R}^{n \times d_L}$ and $Y \in \mathbb{R}^{n \times d_S}$ hold the paired states.
+Row $t$ of $X$ is the state of $L$ at aligned token $t$, and row $t$ of $Y$ is the state of $S$ at the
+same token. For Qwen-1.5B and Qwen-0.5B, $d_L = 1536$, $d_S = 896$, and $n$ is between a few thousand
+and 15,000 tokens. We want a matrix $W$ for which $XW$ is close to $Y$. Minimising the squared error
+with a penalty on the size of $W$,
+\begin{equation}
+\min_W \; \lVert Y - XW \rVert_F^2 + \lambda \lVert W \rVert_F^2 ,
+\label{eq:ridge-obj}
+\end{equation}
+is ridge regression \citep{hoerl1970ridge}, and its minimiser has a closed form:
+\begin{equation}
+W = (X^\top X + \lambda I)^{-1} X^\top Y, \qquad \hat{y} = xW + b .
+\label{eq:ridge}
+\end{equation}
+\Cref{fig:fit} shows the procedure. No iteration is involved. $W$ is obtained by solving one linear system of size $d_L \times d_L$, which
+takes under a second. This is what ``closed form'' and ``training-free'' mean in this paper.
+
+Before fitting, the mean of each column is subtracted from $X$ and from $Y$, and
+$b = \bar{y} - \bar{x}W$ restores the means. The penalty $\lambda$ stops $W$ from fitting noise along
+directions in which $X$ barely varies. It is chosen on a held-out fifth of the training texts
+(\cref{app:setup}). The same $W$ is applied to every token.
+
+We use two properties of a linear map later. First, a difference between two states maps without the
+offset, since $(x_1 W + b) - (x_2 W + b) = (x_1 - x_2)W$. A \emph{direction}, such as the difference
+between the mean states of two groups of tokens, is therefore transferred by a single matrix product
+(\cref{sec:ability,sec:loopdir}). Second, maps compose by multiplication: applying $W_{12}$ and then
+$W_{23}$ is the single map $W_{12} W_{23}$ (\cref{sec:atlas}).
+
+For comparison we also use a more constrained map, orthogonal Procrustes
+\citep{schonemann1966procrustes}. It allows only a rotation $R$ of the coordinates, a matrix with
+orthonormal columns that cannot stretch or re-weight individual coordinates, followed by one scale
+factor $s$:
+\begin{equation}
+\hat{y} = \bar{y} + s\,(x - \bar{x})R .
+\label{eq:rotation}
+\end{equation}
+With the singular value decomposition $X^\top Y = U \Sigma V^\top$ of the centred data, $R = UV^\top$
+and $s = \operatorname{tr}(\Sigma) / \lVert XR \rVert_F^2$. A rotation can relate two spaces only if
+they have the same shape up to orientation, so it is a stricter test of similarity than ridge.
+
+\subsection{Scoring and Layer Pairing}
+\label{sec:scoring}
+
+Map quality is $\Rsq$ on held-out \emph{texts}:
+\begin{equation}
+\Rsq = 1 - \frac{\sum_t \lVert y_t - \hat{y}_t \rVert^2}{\sum_t \lVert y_t - \bar{y} \rVert^2} .
+\label{eq:r2}
+\end{equation}
+Neighbouring tokens in one text have near-identical states, so we split by text and not by token. The
+choice of text also matters. Scored on chat-formatted text, the same map gives 0.85. Most of that
+excess comes from the chat-template tokens, which every text shares and which both models encode
+alike. On answer text with whole texts held out the score is 0.66 (\cref{tab:holdout}). All numbers
+below use answer text only, with whole texts held out.
+
+Layers are paired by linear CKA \citep{kornblith2019cka} in
+\cref{sec:heldout,sec:atlas,sec:ability,sec:loopdir}. The matches roughly follow depth order, for
+example layer 10 of Qwen-0.5B with layer 13 of Qwen-1.5B. Choosing the layer of $L$ by held-out $\Rsq$
+instead picks different layers and gives the same quality (\cref{app:setup}).

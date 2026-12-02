@@ -22,3 +22,14 @@ docs/report/*.out
 docs/report/*.fls
 docs/report/*.fdb_latexmk
 docs/report/*.synctex.gz
+
+# Preprint build artifacts
+docs/preprint/*.aux
+docs/preprint/*.log
+docs/preprint/*.out
+docs/preprint/*.bbl
+docs/preprint/*.blg
+docs/preprint/*.fls
+docs/preprint/*.fdb_latexmk
+docs/preprint/*.synctex.gz
+docs/preprint/arxiv-source.tar.gz

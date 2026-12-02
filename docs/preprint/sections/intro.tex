@@ -1,0 +1,152 @@
+\section{Introduction}
+\label{sec:intro}
+
+Activation steering changes the behaviour of a language model by adding a direction to its hidden
+states during generation \citep{turner2023actadd,zou2023repe,rimsky2024caa}. Steering works because
+many concepts are represented linearly \citep{park2024linear}. A direction is usually estimated and
+applied inside one model, as in our previous work on few-shot concept directions
+\citep{pantha2026conceptgate}. Two observations make a cross-model version plausible. First, the
+representations of different models become more alike as the models improve
+\citep{huh2024platonic}. Second, steering vectors have been transferred between models through
+learned maps \citep{oozeer2025transfer}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4pt]},
+  layer/.style={draw=#1!70!black, fill=#1!18, minimum height=0.26cm, inner sep=0pt},
+  model/.style={draw=#1!80!black, fill=#1!6, rounded corners=2pt, thick},
+  obj/.style={draw=black!45, fill=black!4, rounded corners=1.5pt, minimum width=2.55cm,
+              minimum height=0.36cm, inner sep=1pt}]
+
+% ---------------- (a) the map ----------------
+\begin{scope}
+\node[anchor=west, font=\small\bfseries] at (-0.1,3.95) {(a) The map};
+% large model
+\draw[model=wmblue] (0,0.75) rectangle (2.5,3.45);
+\node[anchor=south, text=wmblue!80!black] at (1.25,3.42) {large model $L$};
+\foreach \y in {0.95,1.35,2.15,2.55,2.95} {\node[layer=wmblue, minimum width=2.2cm] at (1.25,\y+0.13) {};}
+\node[layer=wmblue, fill=wmblue!45, minimum width=2.2cm, minimum height=0.32cm] (hl) at (1.25,1.88)
+  {$h^L_t \in \mathbb{R}^{d_L}$};
+% small model
+\draw[model=wmorange] (3.75,1.05) rectangle (5.55,3.05);
+\node[anchor=south, text=wmorange!80!black] at (4.65,3.02) {small model $S$};
+\foreach \y in {1.25,2.25,2.6} {\node[layer=wmorange, minimum width=1.5cm] at (4.65,\y+0.13) {};}
+\node[layer=wmorange, fill=wmorange!45, minimum width=1.5cm, minimum height=0.32cm] (hs) at (4.65,1.88)
+  {$h^S_t \in \mathbb{R}^{d_S}$};
+\draw[->, very thick] (hl.east) -- node[above] {$F$} (hs.west);
+% shared text
+\node[draw=black!45, fill=black!4, rounded corners=1.5pt, minimum width=5.55cm, minimum height=0.4cm,
+      anchor=south west] (txt) at (0,0) {the same text: \texttt{Tom has 3 apples .}};
+\draw[->] (1.25,0.42) -- (1.25,0.73);
+\draw[->] (4.65,0.42) -- (4.65,1.03);
+\end{scope}
+
+% ---------------- (b) composition ----------------
+\begin{scope}[xshift=6.55cm]
+\node[anchor=west, font=\small\bfseries] at (-0.1,3.95) {(b) Composition};
+\node[circle, draw=wmblue!80!black, fill=wmblue!18, minimum size=1.5cm] (m1) at (0.75,1.9) {$M_1$};
+\node[circle, draw=wmorange!80!black, fill=wmorange!18, minimum size=1.05cm] (m2) at (2.55,1.9) {$M_2$};
+\node[circle, draw=black!60, fill=black!10, minimum size=0.7cm] (m3) at (4.0,1.9) {$M_3$};
+\draw[->, very thick] (m1) -- node[above] {$F_{12}$} (m2);
+\draw[->, very thick] (m2) -- node[above] {$F_{23}$} (m3);
+\draw[->, thick, dashed] (m1.north) to[out=50, in=130] node[above] {direct map $F_{13}$} (m3.north);
+\node at (2.3,0.45) {$F_{23} \circ F_{12} \;\overset{?}{\approx}\; F_{13}$};
+\end{scope}
+
+% ---------------- (c) objects ----------------
+\begin{scope}[xshift=11.55cm]
+\node[anchor=west, font=\small\bfseries] at (-0.1,3.95) {(c) Objects moved through $F$};
+\node[anchor=west, text=wmblue!80!black] at (0,3.52) {defined in $L$};
+\node[anchor=east, text=wmorange!80!black] at (5.6,3.52) {same effect in $S$?};
+\foreach \name [count=\i] in {token state, fact state, loop detector, steering direction,
+                              rank-1 weight edit, transformer block} {
+  \node[obj, anchor=west] (o\i) at (0,3.68-0.5*\i) {\name};
+  \draw[->] (o\i.east) -- node[above, inner sep=1pt, font=\scriptsize] {$F$} (4.75,3.68-0.5*\i);
+  \node[anchor=west] at (4.8,3.68-0.5*\i) {\textbf{?}};
+}
+\node[anchor=west] at (0,0.12) {strongest form: does $S$ gain an ability?};
+\end{scope}
+\end{tikzpicture}
+\caption{The problem. (a) A large model $L$ and a small model $S$ read the same text. A map $F$,
+fitted in closed form, predicts the state of $S$ at a token from the state of $L$ at the same token.
+(b) Maps between three models compose. We ask whether the composed map matches a map fitted directly.
+(c) Given $F$, an object defined in $L$ can be moved into $S$. We ask, for each kind of object, whether
+the moved object has the effect in $S$ that the original has in $L$. The figure is a schematic and is
+not drawn from data.}
+\label{fig:overview}
+\end{figure*}
+
+Weight-space programming \citep{takehi2026sparks} suggests a stronger use of a map between models. In
+that work an agent reads and edits the weights of a model directly, without training, and the edit
+changes a behaviour. If a behaviour can be written into weights, then a map between two models might
+do more than translate activations. It might translate \emph{edits}, or transfer part of a larger
+model's ability into a smaller one, without the training that distillation requires
+\citep{hinton2015distilling}.
+
+This paper tests that idea. We ask whether there is a training-free mapping function between a small
+and a large language model, and what it can transfer from the large model into the small one: states,
+facts, behaviours, weight edits or ability.
+
+\Cref{sec:problem} states the problem formally and gives five hypotheses, H1 to H5.
+\Cref{fig:overview} shows the setting.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item We show that a closed-form ridge map predicts the hidden states of a small model from those of a
+large model with held-out $\Rsq$ of 0.62--0.74, for small models from three families and for large
+models of 1.5 and 3 billion parameters. For the least capable small model, from a fourth family, the
+score is 0.46--0.50. We introduce a token-identity control that separates this score into a
+part available from the large model's input embeddings (0.35--0.60) and a part that the large model
+computes (0.13--0.29). The computed part is stable across seeds, holds on out-of-domain text and
+passes along chains of up to four maps.
+\item We move six kinds of object through the map and test each against controls
+(\cref{tab:findings}). Distributed objects transfer: whole states, fact-encoding states and a linear
+detector for repetition loops. Compact or structural objects do not: a steering direction, an
+eight-neuron rank-1 weight edit and a transformer block. No intervention raises task accuracy.
+\item We identify two ways in which a transfer result can be produced by the experimental setup. A map
+fitted on the texts under study returns the target model's own statistics, and loop rates measured on
+200 problems vary by about 10 points between uninformative edits. We give controls for both, and we
+repeat the weight-edit tests on 1,259 problems under a rule that was fixed before each run.
+\end{itemize}
+All experiments run on one laptop. The code and the stored results are public
+(\cref{sec:repro}).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.20\textwidth}L@{}}
+\toprule
+Claim & Result & Evidence \\
+\midrule
+H1, H2: a map exists & Yes, for representations & $\Rsq$ 0.62--0.74 on held-out text; the large
+model's input embeddings alone give 0.35--0.60. The same holds with Qwen2.5-3B as $L$, and the part
+beyond the embeddings holds on another domain (\cref{sec:tokenid}). \\
+H3: containment & Mostly, in behaviour & $L$ solves 82\% of the MATH problems and 62\% of the NQ
+questions that $S$ solves; its overall accuracy is 42\% and 12\% (\cref{sec:overlap}). The gap between
+the two map directions is a width effect (\cref{sec:heldout}). \\
+H4: ability transfer & No for adding ability; a small unlock for facts & MATH $-0.9$ points
+$[-7.3, +5.5]$; 0 of 9 ``absent'' MATH problems solved. With Qwen2.5-3B as $L$: MATH $-2.7$
+$[-9.1, +3.6]$, NQ $-3.0$ $[-5.7, -0.3]$ (\cref{sec:ability}). Unlock of facts that the recipient
+misses: 11--17\% recovered, not above the subject-token control (\cref{sec:unlock}). \\
+H5: composition & Yes for prediction; unclear for behaviour & $\Rsq$ keeps 95\% along a three-step
+chain and 94\% along a four-step chain; the fact swap keeps 53--78\%, not significant at $n=86$
+(\cref{sec:atlas}). \\
+A steering direction transfers & No & Through an independent map: cosine 0.82, within the range of
+random relabellings; loops 18.5\% against 21\% (\cref{sec:loopdir}). \\
+Facts transfer & Partly & 45--82\% of the own-state ceiling over ten pairs of models; the subject's
+tokens alone give 26--62\% (\cref{sec:factswap}). \\
+Blocks transfer & No & A transplanted block is worse than deletion (\cref{sec:block}). \\
+Weight edits transfer & Not shown & Trigger in 8 neurons: no ($\Rsq$ 0.05). Trigger in 574 neurons,
+gating the small model's own direction: loops 22.5\% to 10.1\% on 1,259 problems for one pair of
+models, with controls at 18.6--30.6\%; the same edit fails its controls for a second pair
+(\cref{sec:port,sec:bign}). \\
+The direction of an edit transfers & Weakly & The loop direction of $L$ through an independent map, as
+the payload of the edit of $S$: loops 22.5\% to 18.5\% on 1,259 problems; relabelled control 20.2\%,
+gap not significant (\cref{sec:bign}). \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of findings. $S$ is the small model and $L$ the large one. Intervals are 95\%
+confidence intervals.}
+\label{tab:findings}
+\end{table*}
+

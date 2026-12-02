@@ -1,0 +1,86 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=0.75in,right=0.75in,top=1in,bottom=1in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{wmblue}{HTML}{2A78D6}
+\definecolor{wmorange}{HTML}{EB6834}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{figures/}}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\Rsq}{R^{2}}
+\newcommand{\LtoS}{L\!\to\!S}
+\newcommand{\StoL}{S\!\to\!L}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\sloppy
+\raggedbottom
+
+\title{\textbf{Weightmap: Training-Free Linear Maps Between\\ Small and Large Language Models}}
+
+\author{Nishan Pantha\\[2pt]
+The University of Alabama in Huntsville\\
+\texttt{np0069@uah.edu}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Weight-space programming edits the weights of a language model directly, without training, but each
+edit is found in one model and applied to the same model. We test whether a training-free linear map
+between a small and a large language model can carry states, facts, behaviours and weight edits from
+the large model into the small one. A closed-form ridge map predicts a small model's
+mid-layer hidden states from a large model's with held-out $\Rsq$ of 0.62--0.74, for small models
+from three families and large models of up to 3 billion parameters. A token-identity control qualifies this number. A
+map that reads only the large model's input embeddings reaches 0.35--0.60, so the part that the large
+model computes is 0.13--0.29. That part holds on text from another domain, and composed maps keep 94\%
+of the direct fit along a four-step chain of models. We then move objects through the map, each with
+controls. Hidden states that encode a fact transfer at 45--82\% of the rate of the recipient's own
+states, and the subject's token embeddings alone account for much of this. A detector for repetition
+loops, read through the map, separates looping tokens as well as the small model's own detector (AUC
+0.93). A steering direction, an eight-neuron rank-1 weight edit and a transformer block do not
+transfer, and no intervention improves accuracy on MATH or Natural Questions. In these experiments
+distributed objects transfer and their compact summaries do not, and nothing that crosses the map gives
+the small model an ability it lacks. We recommend the token-identity baseline for studies of
+cross-model similarity and transfer.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/problem}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/map}
+\input{sections/transfer}
+\input{sections/edits}
+\input{sections/discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\onecolumn
+\appendix
+\input{sections/appendix}
+
+\end{document}

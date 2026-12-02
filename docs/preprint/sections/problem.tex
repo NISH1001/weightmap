@@ -1,0 +1,113 @@
+\section{Problem Statement}
+\label{sec:problem}
+
+We ask a simple question: is there a training-free mapping function between a small and a large
+language model? If there is, what can it transfer from the large model into the small one: states,
+facts, behaviours, weight edits or ability? \Cref{fig:overview} shows the three parts of the problem:
+the map, its composition, and the objects that we move through it.
+
+Let $S$ and $L$ be two pretrained language models. $S$ is the smaller and less capable of the two.
+Both models read the same text. For every token $t$ and every layer, each model produces a state
+vector:
+\begin{equation}
+h^S_t \in \mathbb{R}^{d_S}, \qquad h^L_t \in \mathbb{R}^{d_L}, \qquad d_S < d_L .
+\label{eq:states}
+\end{equation}
+These vectors form the residual stream of each model. A \emph{layer} $\ell$ is the residual stream
+after block $\ell$. A \emph{block} is the attention and MLP computation between two layers. We omit
+the layer index when the layer is fixed.
+
+The first part of the problem is existence. We look for a map between a layer of $L$ and a layer of
+$S$:
+\begin{equation}
+F : \mathbb{R}^{d_L} \to \mathbb{R}^{d_S}, \qquad F(x) = xW + b .
+\label{eq:map}
+\end{equation}
+We restrict $F$ to maps obtained without gradient training. In this paper these are linear maps, and
+$W$ and $b$ have a closed-form solution (\cref{sec:fit}). The restriction keeps the map cheap to
+compute and easy to analyse. It also matches the premise of weight-space programming, in which edits
+are derived and applied without training. The map must predict the states of $S$ on text that was not
+used to fit it:
+\begin{equation}
+F(h^L_t) \approx h^S_t \quad \text{for every token } t \text{ of the held-out texts.}
+\label{eq:heldout}
+\end{equation}
+We measure \cref{eq:heldout} with $\Rsq$ (\cref{sec:scoring}).
+
+A high score is not enough. Both models receive the same token, so part of the score needs no shared
+structure. Let $e^L_t$ be the input embedding of $L$ for token $t$, and let $F_{\text{emb}}$ be the
+same kind of map fitted from $e^L_t$ in place of $h^L_t$. The part of the score that $L$ computes is
+\begin{equation}
+\Delta = \Rsq(F) - \Rsq(F_{\text{emb}}) .
+\label{eq:computed}
+\end{equation}
+The task is to find $F$ and to measure $\Delta$.
+
+The second part of the problem is use. Given $F$, an object $o_L$ defined inside $L$ can be moved into $S$. We write the moved object as
+$o_{\LtoS}$. \Cref{tab:objects-def} gives the objects that we move and how each is moved.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{0.25\columnwidth}p{0.27\columnwidth}L@{}}
+\toprule
+Object & In $L$ & Moved into $S$ \\
+\midrule
+Token state & $h^L_t$ & $F(h^L_t)$ \\
+Direction & $u_L = \bar{h}^L_{A} - \bar{h}^L_{B}$ & $u_{\LtoS} = u_L W$ \\
+Fact state & $k^L$, the state at the last subject token & $F(k^L)$, written over the state of $S$ \\
+Detector & $w_L$, a linear readout of $h^L$ & $w_L$ applied to $G(h^S)$, with $G$ the map from $S$ to
+$L$ \\
+Block & $\text{block}_L$ & $B \circ \text{block}_L \circ A$, with maps $A$ and $B$ \\
+Rank-1 edit & $\delta\, u_L v_L^\top$ & trigger $v_L$ fitted to the neurons of $S$; payload $u_L W$ \\
+\bottomrule
+\end{tabularx}
+\caption{Objects defined in $L$ and their form in $S$. $\bar{h}_A$ and $\bar{h}_B$ are mean states
+over two groups of tokens.}
+\label{tab:objects-def}
+\end{table}
+
+For each object we ask two questions. The first is whether the moved object has the effect in $S$ that
+the original has in $L$, or that the equivalent object built from $S$ has in $S$:
+\begin{equation}
+\operatorname{effect}_S(o_{\LtoS}) \approx \operatorname{effect}_S(o_S) .
+\label{eq:effect}
+\end{equation}
+The second is the strongest form of the problem. Does the moved object give $S$ an ability that it
+does not have?
+\begin{equation}
+\operatorname{acc}\bigl(S \text{ with } o_{\LtoS}\bigr) > \operatorname{acc}(S) .
+\label{eq:ability}
+\end{equation}
+Here $\operatorname{acc}$ is task accuracy on held-out problems.
+
+The last part is composition. For three models $M_1$, $M_2$ and $M_3$, let $F_{ij}$ be the map from
+$M_i$ to $M_j$. Linear maps compose by matrix product. We ask whether the composed map matches the
+direct map:
+\begin{equation}
+F_{23} \circ F_{12} \approx F_{13}, \qquad \text{that is,} \quad x\,W_{12} W_{23} \approx x\,W_{13} .
+\label{eq:compose}
+\end{equation}
+
+We state the problem as five hypotheses, ordered from the weakest claim to the strongest.
+\begin{description}[leftmargin=1.2em,labelsep=0.4em]
+\item[H1, related representations.] At matched layers, the states of $S$ and $L$ on the same tokens
+are linearly related, beyond what the shared input explains: $\Delta > 0$ in \cref{eq:computed}. The
+claim fails if a map fitted from the input embeddings of $L$ alone does as well
+(\cref{sec:heldout,sec:tokenid}).
+\item[H2, a training-free map.] A single linear $F$, fitted in closed form, satisfies
+\cref{eq:heldout}, including when the two models come from different families. The claim fails if the
+fit depends on training, on a nonlinear map or on a shared tokenizer (\cref{sec:heldout,sec:form}).
+\item[H3, containment.] What $S$ represents and can do is a subset of what $L$ represents and can do.
+In representations, support would be $L$ predicting $S$ better than $S$ predicts $L$. In behaviour,
+support would be the problems that $S$ solves forming a subset of the problems that $L$ solves
+(\cref{sec:heldout,sec:overlap}).
+\item[H4, ability transfer.] Objects moved from $L$ into $S$ through $F$ make $S$ more accurate on
+tasks where $L$ is better, as in \cref{eq:ability}. The claim fails if accuracy is unchanged, or if
+only problems that $S$ could already solve some of the time are affected (\cref{sec:ability}).
+\item[H5, composition.] The composed map performs as well as the direct map, as in \cref{eq:compose}.
+The claim fails if error accumulates along the chain (\cref{sec:atlas}).
+\end{description}
+Weight-space programming adds two questions that these hypotheses do not cover. Does $F$ relate the
+\emph{computation} of the two models, so that a block of $L$ can run inside $S$? Can a sparse weight
+edit found in $L$ be transferred into $S$? \Cref{sec:edits} tests both.
